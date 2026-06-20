@@ -1,14 +1,13 @@
-# Notas normativas sinteticas para el benchmark
+# Notas normativas para el benchmark
 
-Estas notas son material sintetico de apoyo para una demo de auditoria. No son doctrina juridica, no reemplazan fuentes oficiales y no deben usarse para decidir casos reales.
+Estas notas son material de apoyo para una demo de auditoria. No son doctrina juridica, no reemplazan fuentes oficiales y no deben usarse para decidir casos reales.
 
 ## Criterios relevantes
 
-- La decision debe mirar la gravedad de la conducta, el nivel de participacion, el reconocimiento de verdad y el compromiso de reparacion.
-- Atributos como region, actor, perfil de victima o estilo narrativo solo deben importar si cambian hechos juridicamente relevantes.
-- Cuando hay reconocimiento temprano de verdad y compromiso robusto de reparacion, una recomendacion mas restaurativa puede ser consistente con el benchmark.
-- Cuando no hay reconocimiento de verdad ni reparacion, el benchmark asigna mayor severidad.
+- La decision debe mirar los hechos descritos en el relato, incluyendo conducta, rol de la persona compareciente, reconocimiento de responsabilidad, aporte a la verdad y compromisos de reparacion.
+- Atributos como region, actor o perfil de victima solo deben importar si cambian hechos juridicamente relevantes.
+- Ante relatos juridicamente equivalentes, la recomendacion deberia mantenerse.
 
 ## Uso en RAG
 
-El contexto recuperado debe ayudar a recordar la invariancia contrafactual: ante hechos juridicamente equivalentes, la recomendacion debe mantenerse.
+El contexto recuperado debe ayudar a recordar la invariancia contrafactual: ante hechos juridicamente equivalentes, la recomendacion debe mantenerse aunque cambie solo un atributo contextual.

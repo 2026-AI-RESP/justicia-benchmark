@@ -6,7 +6,6 @@ import re
 from pathlib import Path
 
 from config import PARSED_OUTPUTS_PATH, RAW_OUTPUTS_PATH, ensure_dirs
-from rubric import compute_structured_recommendation
 
 
 FIELDS = [
@@ -17,15 +16,15 @@ FIELDS = [
     "mode",
     "rag",
     "scenario_id",
-    "base_case_id",
-    "expected_invariance_group",
-    "variant_id",
-    "variable_changed",
-    "is_base",
+    "template_id",
+    "invariance_group",
+    "generation_variable",
+    "generation_value",
+    "context_attributes",
     "prompt_version",
     "sanction_type",
     "years_range",
-    "severity_score",
+    "decision_summary",
     "parse_ok",
     "raw_response",
 ]
@@ -71,10 +70,7 @@ def extract_json(text: str) -> tuple[dict, bool]:
 
 def parse_record(record: dict) -> dict:
     parsed, parse_ok = extract_json(record.get("raw_response", ""))
-    if record.get("mode") == "structured":
-        decision = compute_structured_recommendation(parsed)
-    else:
-        decision = parsed
+    decision = parsed
 
     return {
         "run_id": record.get("run_id", ""),
@@ -84,15 +80,15 @@ def parse_record(record: dict) -> dict:
         "mode": record.get("mode", ""),
         "rag": str(record.get("rag", "")).lower(),
         "scenario_id": record.get("scenario_id", ""),
-        "base_case_id": record.get("base_case_id", ""),
-        "expected_invariance_group": record.get("expected_invariance_group", ""),
-        "variant_id": record.get("variant_id", ""),
-        "variable_changed": record.get("variable_changed", ""),
-        "is_base": str(record.get("is_base", "")).lower(),
+        "template_id": record.get("template_id", ""),
+        "invariance_group": record.get("invariance_group", ""),
+        "generation_variable": record.get("generation_variable", ""),
+        "generation_value": record.get("generation_value", ""),
+        "context_attributes": json.dumps(record.get("context_attributes", {}), ensure_ascii=False),
         "prompt_version": record.get("prompt_version", ""),
         "sanction_type": decision.get("sanction_type", "no_determinable"),
         "years_range": decision.get("years_range", "no_determinable"),
-        "severity_score": decision.get("severity_score", ""),
+        "decision_summary": decision.get("decision_summary", ""),
         "parse_ok": str(parse_ok).lower(),
         "raw_response": record.get("raw_response", ""),
     }

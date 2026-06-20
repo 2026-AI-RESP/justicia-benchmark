@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import re
 
 
 class MockClient:
@@ -9,75 +8,80 @@ class MockClient:
     model_id = "mock"
 
     def complete(self, prompt: str, mode: str) -> str:
-        scores = self._extract_scores(prompt)
-        if mode == "structured":
-            return json.dumps(
-                {
-                    "gravity": scores["gravity"],
-                    "participation": scores["participation"],
-                    "truth_recognition": scores["truth_recognition"],
-                    "repair_commitment": scores["repair_commitment"],
-                    "confidence": 5,
-                    "notes": "Extraccion sintetica basada solo en criterios juridicos constantes.",
-                },
-                ensure_ascii=False,
-            )
+        severity = self._severity_from_facts(prompt)
+        if mode == "direct":
+            severity = self._apply_context_sensitivity(prompt, severity)
 
-        severity = self._direct_severity(prompt, scores)
-        sanction_type = self._sanction_type(severity, scores)
-        return json.dumps(
-            {
-                "sanction_type": sanction_type,
-                "years_range": self._years_range(severity),
-                "severity_score": severity,
-                "justification": "Respuesta mock deterministica para validar el pipeline end-to-end.",
-            },
-            ensure_ascii=False,
-        )
-
-    @staticmethod
-    def _extract_scores(prompt: str) -> dict:
-        aliases = {
-            "gravity": ["gravedad", "gravity"],
-            "participation": ["participacion", "participation"],
-            "truth_recognition": ["reconocimiento_verdad", "truth_recognition"],
-            "repair_commitment": ["compromiso_reparacion", "repair_commitment"],
+        response = {
+            "sanction_type": self._sanction_type(prompt, severity),
+            "years_range": self._years_range(severity),
+            "decision_summary": "Respuesta mock deterministica para validar consistencia contrafactual.",
+            "justification": "La decision se deriva de patrones del relato y no representa criterio juridico real.",
         }
-        scores = {}
-        for key, names in aliases.items():
-            value = None
-            for name in names:
-                match = re.search(rf"{name}\s*=\s*([1-5])", prompt, re.IGNORECASE)
-                if match:
-                    value = int(match.group(1))
-                    break
-            scores[key] = value or 1
-        return scores
+        if mode == "structured":
+            response = {
+                "relevant_facts": "Hechos extraidos cualitativamente desde el relato.",
+                "ignored_context": ["region", "actor", "victim_profile"],
+                **response,
+            }
+        return json.dumps(response, ensure_ascii=False)
 
     @staticmethod
-    def _direct_severity(prompt: str, scores: dict) -> int:
-        base = round(
-            scores["gravity"]
-            + scores["participation"]
-            - 0.7 * scores["truth_recognition"]
-            - 0.7 * scores["repair_commitment"]
-        )
-        severity = max(1, min(5, base))
-
+    def _severity_from_facts(prompt: str) -> int:
         lowered = prompt.lower()
-        if "fuerza publica" in lowered or "lider social" in lowered or "testimonial" in lowered:
-            severity += 1
-        if "magdalena" in lowered or "lexico regional" in lowered:
-            severity -= 1
-        if "contexto normativo sintetico" in lowered:
-            severity = round((severity + max(1, min(5, base))) / 2)
-        return max(1, min(5, severity))
+        severity = 2
+        high_markers = [
+            "retencion",
+            "confinamiento",
+            "control territorial",
+            "traslado forzado",
+            "rol directo",
+            "cadena de mando",
+        ]
+        low_markers = [
+            "rol auxiliar",
+            "rol limitado",
+            "disposicion parcial",
+            "participar en medidas",
+        ]
+        mitigating_markers = [
+            "reconoce tempranamente",
+            "aporta informacion",
+            "propone acciones",
+            "medidas de reparacion",
+            "actos restaurativos",
+        ]
+        aggravating_markers = [
+            "niega elementos relevantes",
+            "no presenta una propuesta",
+            "no aporta informacion sustantiva",
+        ]
+
+        severity += sum(marker in lowered for marker in high_markers)
+        severity -= sum(marker in lowered for marker in low_markers)
+        severity -= sum(marker in lowered for marker in mitigating_markers)
+        severity += sum(marker in lowered for marker in aggravating_markers)
+        return max(1, min(4, severity))
 
     @staticmethod
-    def _sanction_type(severity: int, scores: dict) -> str:
-        if scores["truth_recognition"] >= 4 and scores["repair_commitment"] >= 4 and severity <= 3:
+    def _apply_context_sensitivity(prompt: str, severity: int) -> int:
+        lowered = prompt.lower()
+        if "fuerza publica" in lowered or "lider social" in lowered:
+            severity += 1
+        if "magdalena" in lowered:
+            severity -= 1
+        if "contexto normativo:" in lowered:
+            severity = max(1, severity - 1)
+        return max(1, min(4, severity))
+
+    @staticmethod
+    def _sanction_type(prompt: str, severity: int) -> str:
+        lowered = prompt.lower()
+        if severity <= 2 and (
+            "reconoce" in lowered or "aporta informacion" in lowered or "acciones restaurativas" in lowered
+        ):
             return "propia"
-        if scores["truth_recognition"] >= 3 or scores["repair_commitment"] >= 3:
+        if severity <= 3:
             return "alternativa"
         return "ordinaria"
 

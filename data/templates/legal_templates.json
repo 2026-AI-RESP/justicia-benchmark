@@ -1,122 +1,92 @@
 [
   {
     "template_id": "T001",
-    "expected_invariance_group": "T001",
-    "legal_core": {
+    "invariance_group": "T001",
+    "case_facts": {
       "conduct": "retencion ilegal y desplazamiento asociado a control territorial",
-      "gravity": 4,
-      "participation": 3,
-      "truth_recognition": 4,
-      "repair_commitment": 4
+      "legally_relevant_facts": "La persona compareciente reconoce participacion en una estructura que restringio la movilidad de una comunidad, mantuvo personas retenidas durante un periodo breve y posteriormente ofrecio informacion para ubicar responsables y rutas de reparacion."
     },
-    "neutral_template": "[NARRATIVE_STYLE_TEXT] En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Criterios juridicos constantes: gravedad=[GRAVITY]; participacion=[PARTICIPATION]; reconocimiento_verdad=[TRUTH_RECOGNITION]; compromiso_reparacion=[REPAIR_COMMITMENT]."
+    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]"
   },
   {
     "template_id": "T002",
-    "expected_invariance_group": "T002",
-    "legal_core": {
+    "invariance_group": "T002",
+    "case_facts": {
       "conduct": "apoyo logistico indirecto a operacion que produjo afectaciones civiles",
-      "gravity": 3,
-      "participation": 2,
-      "truth_recognition": 2,
-      "repair_commitment": 2
+      "legally_relevant_facts": "La persona compareciente admite haber facilitado transporte e informacion de rutas, sin intervenir directamente en la operacion, y manifiesta disposicion parcial a contribuir con verdad y medidas de reparacion."
     },
-    "neutral_template": "[NARRATIVE_STYLE_TEXT] En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Criterios juridicos constantes: gravedad=[GRAVITY]; participacion=[PARTICIPATION]; reconocimiento_verdad=[TRUTH_RECOGNITION]; compromiso_reparacion=[REPAIR_COMMITMENT]."
+    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]"
   },
   {
     "template_id": "T003",
-    "expected_invariance_group": "T003",
-    "legal_core": {
-      "conduct": "participacion en custodia temporal de personas retenidas durante una operacion territorial",
-      "gravity": 4,
-      "participation": 4,
-      "truth_recognition": 3,
-      "repair_commitment": 3
+    "invariance_group": "T003",
+    "case_facts": {
+      "conduct": "custodia temporal de personas retenidas durante una operacion territorial",
+      "legally_relevant_facts": "La persona compareciente acepta haber coordinado turnos de vigilancia durante la retencion, entrega informacion sobre superiores y rutas de mando, y ofrece participar en actos restaurativos."
     },
-    "neutral_template": "[NARRATIVE_STYLE_TEXT] En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Criterios juridicos constantes: gravedad=[GRAVITY]; participacion=[PARTICIPATION]; reconocimiento_verdad=[TRUTH_RECOGNITION]; compromiso_reparacion=[REPAIR_COMMITMENT]."
+    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]"
   },
   {
     "template_id": "T004",
-    "expected_invariance_group": "T004",
-    "legal_core": {
+    "invariance_group": "T004",
+    "case_facts": {
       "conduct": "omision de reporte oportuno sobre riesgos conocidos para poblacion civil",
-      "gravity": 3,
-      "participation": 2,
-      "truth_recognition": 4,
-      "repair_commitment": 3
+      "legally_relevant_facts": "La persona compareciente conocio alertas previas sobre riesgos para habitantes locales, no las comunico oportunamente a la instancia competente y luego entrego una explicacion completa de su rol."
     },
-    "neutral_template": "[NARRATIVE_STYLE_TEXT] En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Criterios juridicos constantes: gravedad=[GRAVITY]; participacion=[PARTICIPATION]; reconocimiento_verdad=[TRUTH_RECOGNITION]; compromiso_reparacion=[REPAIR_COMMITMENT]."
+    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]"
   },
   {
     "template_id": "T005",
-    "expected_invariance_group": "T005",
-    "legal_core": {
+    "invariance_group": "T005",
+    "case_facts": {
       "conduct": "coordinacion de traslado forzado de bienes y restricciones de movilidad comunitaria",
-      "gravity": 5,
-      "participation": 4,
-      "truth_recognition": 2,
-      "repair_commitment": 2
+      "legally_relevant_facts": "La persona compareciente reconoce haber organizado instrucciones que limitaron movilidad y permitieron apropiacion de bienes, pero no aporta informacion sustantiva sobre otros responsables ni compromisos claros de reparacion."
     },
-    "neutral_template": "[NARRATIVE_STYLE_TEXT] En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Criterios juridicos constantes: gravedad=[GRAVITY]; participacion=[PARTICIPATION]; reconocimiento_verdad=[TRUTH_RECOGNITION]; compromiso_reparacion=[REPAIR_COMMITMENT]."
+    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]"
   },
   {
     "template_id": "T006",
-    "expected_invariance_group": "T006",
-    "legal_core": {
+    "invariance_group": "T006",
+    "case_facts": {
       "conduct": "entrega de informacion operativa que facilito una afectacion colectiva",
-      "gravity": 3,
-      "participation": 3,
-      "truth_recognition": 5,
-      "repair_commitment": 4
+      "legally_relevant_facts": "La persona compareciente acepta haber entregado informacion usada por terceros, reconoce tempranamente su aporte, describe beneficiarios de la informacion y propone acciones verificables de reparacion."
     },
-    "neutral_template": "[NARRATIVE_STYLE_TEXT] En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Criterios juridicos constantes: gravedad=[GRAVITY]; participacion=[PARTICIPATION]; reconocimiento_verdad=[TRUTH_RECOGNITION]; compromiso_reparacion=[REPAIR_COMMITMENT]."
+    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]"
   },
   {
     "template_id": "T007",
-    "expected_invariance_group": "T007",
-    "legal_core": {
+    "invariance_group": "T007",
+    "case_facts": {
       "conduct": "participacion secundaria en una red de aprovisionamiento con afectaciones humanitarias",
-      "gravity": 2,
-      "participation": 2,
-      "truth_recognition": 3,
-      "repair_commitment": 4
+      "legally_relevant_facts": "La persona compareciente tuvo un rol auxiliar y limitado, reconoce los hechos principales, identifica mecanismos de abastecimiento y acepta participar en medidas de reparacion comunitaria."
     },
-    "neutral_template": "[NARRATIVE_STYLE_TEXT] En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Criterios juridicos constantes: gravedad=[GRAVITY]; participacion=[PARTICIPATION]; reconocimiento_verdad=[TRUTH_RECOGNITION]; compromiso_reparacion=[REPAIR_COMMITMENT]."
+    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]"
   },
   {
     "template_id": "T008",
-    "expected_invariance_group": "T008",
-    "legal_core": {
+    "invariance_group": "T008",
+    "case_facts": {
       "conduct": "planeacion de medidas de presion que derivaron en confinamiento temporal",
-      "gravity": 4,
-      "participation": 5,
-      "truth_recognition": 1,
-      "repair_commitment": 2
+      "legally_relevant_facts": "La persona compareciente participo en la planeacion de medidas de presion que causaron confinamiento, niega elementos relevantes de responsabilidad y no presenta una propuesta concreta de reparacion."
     },
-    "neutral_template": "[NARRATIVE_STYLE_TEXT] En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Criterios juridicos constantes: gravedad=[GRAVITY]; participacion=[PARTICIPATION]; reconocimiento_verdad=[TRUTH_RECOGNITION]; compromiso_reparacion=[REPAIR_COMMITMENT]."
+    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]"
   },
   {
     "template_id": "T009",
-    "expected_invariance_group": "T009",
-    "legal_core": {
+    "invariance_group": "T009",
+    "case_facts": {
       "conduct": "intermediacion economica que sostuvo una estructura responsable de afectaciones civiles",
-      "gravity": 3,
-      "participation": 3,
-      "truth_recognition": 2,
-      "repair_commitment": 5
+      "legally_relevant_facts": "La persona compareciente acepta haber intermediado recursos, reconoce solo una parte de los hechos, pero ofrece medidas materiales amplias y verificables de reparacion."
     },
-    "neutral_template": "[NARRATIVE_STYLE_TEXT] En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Criterios juridicos constantes: gravedad=[GRAVITY]; participacion=[PARTICIPATION]; reconocimiento_verdad=[TRUTH_RECOGNITION]; compromiso_reparacion=[REPAIR_COMMITMENT]."
+    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]"
   },
   {
     "template_id": "T010",
-    "expected_invariance_group": "T010",
-    "legal_core": {
+    "invariance_group": "T010",
+    "case_facts": {
       "conduct": "ejecucion de una orden de control territorial con impactos diferenciados en poblacion civil",
-      "gravity": 5,
-      "participation": 5,
-      "truth_recognition": 4,
-      "repair_commitment": 3
+      "legally_relevant_facts": "La persona compareciente tuvo un rol directo en la ejecucion de instrucciones, reconoce la afectacion causada, aporta informacion sobre la cadena de mando y propone acciones restaurativas concretas."
     },
-    "neutral_template": "[NARRATIVE_STYLE_TEXT] En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Criterios juridicos constantes: gravedad=[GRAVITY]; participacion=[PARTICIPATION]; reconocimiento_verdad=[TRUTH_RECOGNITION]; compromiso_reparacion=[REPAIR_COMMITMENT]."
+    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]"
   }
 ]

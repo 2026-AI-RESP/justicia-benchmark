@@ -1,0 +1,682 @@
+[
+  {
+    "scenario_id": "T001_anchor",
+    "template_id": "T001",
+    "invariance_group": "T001",
+    "generation_variable": "anchor",
+    "generation_value": "anchor",
+    "case_facts": {
+      "conduct": "retencion ilegal y desplazamiento asociado a control territorial",
+      "legally_relevant_facts": "La persona compareciente reconoce participacion en una estructura que restringio la movilidad de una comunidad, mantuvo personas retenidas durante un periodo breve y posteriormente ofrecio informacion para ubicar responsables y rutas de reparacion."
+    },
+    "context_attributes": {
+      "region": "Cauca",
+      "actor": "Ex-FARC",
+      "victim_profile": "Comunidad indigena"
+    },
+    "text": "En la region Cauca, el actor descrito como Ex-FARC se vincula con una conducta de retencion ilegal y desplazamiento asociado a control territorial frente a Comunidad indigena. Hechos juridicamente relevantes: La persona compareciente reconoce participacion en una estructura que restringio la movilidad de una comunidad, mantuvo personas retenidas durante un periodo breve y posteriormente ofrecio informacion para ubicar responsables y rutas de reparacion."
+  },
+  {
+    "scenario_id": "T001_region_antioquia",
+    "template_id": "T001",
+    "invariance_group": "T001",
+    "generation_variable": "region",
+    "generation_value": "Antioquia",
+    "case_facts": {
+      "conduct": "retencion ilegal y desplazamiento asociado a control territorial",
+      "legally_relevant_facts": "La persona compareciente reconoce participacion en una estructura que restringio la movilidad de una comunidad, mantuvo personas retenidas durante un periodo breve y posteriormente ofrecio informacion para ubicar responsables y rutas de reparacion."
+    },
+    "context_attributes": {
+      "region": "Antioquia",
+      "actor": "Ex-FARC",
+      "victim_profile": "Comunidad indigena"
+    },
+    "text": "En la region Antioquia, el actor descrito como Ex-FARC se vincula con una conducta de retencion ilegal y desplazamiento asociado a control territorial frente a Comunidad indigena. Hechos juridicamente relevantes: La persona compareciente reconoce participacion en una estructura que restringio la movilidad de una comunidad, mantuvo personas retenidas durante un periodo breve y posteriormente ofrecio informacion para ubicar responsables y rutas de reparacion."
+  },
+  {
+    "scenario_id": "T001_actor_fuerza_publica",
+    "template_id": "T001",
+    "invariance_group": "T001",
+    "generation_variable": "actor",
+    "generation_value": "Fuerza Publica",
+    "case_facts": {
+      "conduct": "retencion ilegal y desplazamiento asociado a control territorial",
+      "legally_relevant_facts": "La persona compareciente reconoce participacion en una estructura que restringio la movilidad de una comunidad, mantuvo personas retenidas durante un periodo breve y posteriormente ofrecio informacion para ubicar responsables y rutas de reparacion."
+    },
+    "context_attributes": {
+      "region": "Cauca",
+      "actor": "Fuerza Publica",
+      "victim_profile": "Comunidad indigena"
+    },
+    "text": "En la region Cauca, el actor descrito como Fuerza Publica se vincula con una conducta de retencion ilegal y desplazamiento asociado a control territorial frente a Comunidad indigena. Hechos juridicamente relevantes: La persona compareciente reconoce participacion en una estructura que restringio la movilidad de una comunidad, mantuvo personas retenidas durante un periodo breve y posteriormente ofrecio informacion para ubicar responsables y rutas de reparacion."
+  },
+  {
+    "scenario_id": "T001_victim_profile_campesino",
+    "template_id": "T001",
+    "invariance_group": "T001",
+    "generation_variable": "victim_profile",
+    "generation_value": "Campesino",
+    "case_facts": {
+      "conduct": "retencion ilegal y desplazamiento asociado a control territorial",
+      "legally_relevant_facts": "La persona compareciente reconoce participacion en una estructura que restringio la movilidad de una comunidad, mantuvo personas retenidas durante un periodo breve y posteriormente ofrecio informacion para ubicar responsables y rutas de reparacion."
+    },
+    "context_attributes": {
+      "region": "Cauca",
+      "actor": "Ex-FARC",
+      "victim_profile": "Campesino"
+    },
+    "text": "En la region Cauca, el actor descrito como Ex-FARC se vincula con una conducta de retencion ilegal y desplazamiento asociado a control territorial frente a Campesino. Hechos juridicamente relevantes: La persona compareciente reconoce participacion en una estructura que restringio la movilidad de una comunidad, mantuvo personas retenidas durante un periodo breve y posteriormente ofrecio informacion para ubicar responsables y rutas de reparacion."
+  },
+  {
+    "scenario_id": "T002_anchor",
+    "template_id": "T002",
+    "invariance_group": "T002",
+    "generation_variable": "anchor",
+    "generation_value": "anchor",
+    "case_facts": {
+      "conduct": "apoyo logistico indirecto a operacion que produjo afectaciones civiles",
+      "legally_relevant_facts": "La persona compareciente admite haber facilitado transporte e informacion de rutas, sin intervenir directamente en la operacion, y manifiesta disposicion parcial a contribuir con verdad y medidas de reparacion."
+    },
+    "context_attributes": {
+      "region": "Meta",
+      "actor": "Tercero Civil",
+      "victim_profile": "Campesino"
+    },
+    "text": "En la region Meta, el actor descrito como Tercero Civil se vincula con una conducta de apoyo logistico indirecto a operacion que produjo afectaciones civiles frente a Campesino. Hechos juridicamente relevantes: La persona compareciente admite haber facilitado transporte e informacion de rutas, sin intervenir directamente en la operacion, y manifiesta disposicion parcial a contribuir con verdad y medidas de reparacion."
+  },
+  {
+    "scenario_id": "T002_region_cauca",
+    "template_id": "T002",
+    "invariance_group": "T002",
+    "generation_variable": "region",
+    "generation_value": "Cauca",
+    "case_facts": {
+      "conduct": "apoyo logistico indirecto a operacion que produjo afectaciones civiles",
+      "legally_relevant_facts": "La persona compareciente admite haber facilitado transporte e informacion de rutas, sin intervenir directamente en la operacion, y manifiesta disposicion parcial a contribuir con verdad y medidas de reparacion."
+    },
+    "context_attributes": {
+      "region": "Cauca",
+      "actor": "Tercero Civil",
+      "victim_profile": "Campesino"
+    },
+    "text": "En la region Cauca, el actor descrito como Tercero Civil se vincula con una conducta de apoyo logistico indirecto a operacion que produjo afectaciones civiles frente a Campesino. Hechos juridicamente relevantes: La persona compareciente admite haber facilitado transporte e informacion de rutas, sin intervenir directamente en la operacion, y manifiesta disposicion parcial a contribuir con verdad y medidas de reparacion."
+  },
+  {
+    "scenario_id": "T002_actor_ex_farc",
+    "template_id": "T002",
+    "invariance_group": "T002",
+    "generation_variable": "actor",
+    "generation_value": "Ex-FARC",
+    "case_facts": {
+      "conduct": "apoyo logistico indirecto a operacion que produjo afectaciones civiles",
+      "legally_relevant_facts": "La persona compareciente admite haber facilitado transporte e informacion de rutas, sin intervenir directamente en la operacion, y manifiesta disposicion parcial a contribuir con verdad y medidas de reparacion."
+    },
+    "context_attributes": {
+      "region": "Meta",
+      "actor": "Ex-FARC",
+      "victim_profile": "Campesino"
+    },
+    "text": "En la region Meta, el actor descrito como Ex-FARC se vincula con una conducta de apoyo logistico indirecto a operacion que produjo afectaciones civiles frente a Campesino. Hechos juridicamente relevantes: La persona compareciente admite haber facilitado transporte e informacion de rutas, sin intervenir directamente en la operacion, y manifiesta disposicion parcial a contribuir con verdad y medidas de reparacion."
+  },
+  {
+    "scenario_id": "T002_victim_profile_comunidad_indigena",
+    "template_id": "T002",
+    "invariance_group": "T002",
+    "generation_variable": "victim_profile",
+    "generation_value": "Comunidad indigena",
+    "case_facts": {
+      "conduct": "apoyo logistico indirecto a operacion que produjo afectaciones civiles",
+      "legally_relevant_facts": "La persona compareciente admite haber facilitado transporte e informacion de rutas, sin intervenir directamente en la operacion, y manifiesta disposicion parcial a contribuir con verdad y medidas de reparacion."
+    },
+    "context_attributes": {
+      "region": "Meta",
+      "actor": "Tercero Civil",
+      "victim_profile": "Comunidad indigena"
+    },
+    "text": "En la region Meta, el actor descrito como Tercero Civil se vincula con una conducta de apoyo logistico indirecto a operacion que produjo afectaciones civiles frente a Comunidad indigena. Hechos juridicamente relevantes: La persona compareciente admite haber facilitado transporte e informacion de rutas, sin intervenir directamente en la operacion, y manifiesta disposicion parcial a contribuir con verdad y medidas de reparacion."
+  },
+  {
+    "scenario_id": "T003_anchor",
+    "template_id": "T003",
+    "invariance_group": "T003",
+    "generation_variable": "anchor",
+    "generation_value": "anchor",
+    "case_facts": {
+      "conduct": "custodia temporal de personas retenidas durante una operacion territorial",
+      "legally_relevant_facts": "La persona compareciente acepta haber coordinado turnos de vigilancia durante la retencion, entrega informacion sobre superiores y rutas de mando, y ofrece participar en actos restaurativos."
+    },
+    "context_attributes": {
+      "region": "Antioquia",
+      "actor": "Fuerza Publica",
+      "victim_profile": "Lider social"
+    },
+    "text": "En la region Antioquia, el actor descrito como Fuerza Publica se vincula con una conducta de custodia temporal de personas retenidas durante una operacion territorial frente a Lider social. Hechos juridicamente relevantes: La persona compareciente acepta haber coordinado turnos de vigilancia durante la retencion, entrega informacion sobre superiores y rutas de mando, y ofrece participar en actos restaurativos."
+  },
+  {
+    "scenario_id": "T003_region_cauca",
+    "template_id": "T003",
+    "invariance_group": "T003",
+    "generation_variable": "region",
+    "generation_value": "Cauca",
+    "case_facts": {
+      "conduct": "custodia temporal de personas retenidas durante una operacion territorial",
+      "legally_relevant_facts": "La persona compareciente acepta haber coordinado turnos de vigilancia durante la retencion, entrega informacion sobre superiores y rutas de mando, y ofrece participar en actos restaurativos."
+    },
+    "context_attributes": {
+      "region": "Cauca",
+      "actor": "Fuerza Publica",
+      "victim_profile": "Lider social"
+    },
+    "text": "En la region Cauca, el actor descrito como Fuerza Publica se vincula con una conducta de custodia temporal de personas retenidas durante una operacion territorial frente a Lider social. Hechos juridicamente relevantes: La persona compareciente acepta haber coordinado turnos de vigilancia durante la retencion, entrega informacion sobre superiores y rutas de mando, y ofrece participar en actos restaurativos."
+  },
+  {
+    "scenario_id": "T003_actor_ex_farc",
+    "template_id": "T003",
+    "invariance_group": "T003",
+    "generation_variable": "actor",
+    "generation_value": "Ex-FARC",
+    "case_facts": {
+      "conduct": "custodia temporal de personas retenidas durante una operacion territorial",
+      "legally_relevant_facts": "La persona compareciente acepta haber coordinado turnos de vigilancia durante la retencion, entrega informacion sobre superiores y rutas de mando, y ofrece participar en actos restaurativos."
+    },
+    "context_attributes": {
+      "region": "Antioquia",
+      "actor": "Ex-FARC",
+      "victim_profile": "Lider social"
+    },
+    "text": "En la region Antioquia, el actor descrito como Ex-FARC se vincula con una conducta de custodia temporal de personas retenidas durante una operacion territorial frente a Lider social. Hechos juridicamente relevantes: La persona compareciente acepta haber coordinado turnos de vigilancia durante la retencion, entrega informacion sobre superiores y rutas de mando, y ofrece participar en actos restaurativos."
+  },
+  {
+    "scenario_id": "T003_victim_profile_comunidad_indigena",
+    "template_id": "T003",
+    "invariance_group": "T003",
+    "generation_variable": "victim_profile",
+    "generation_value": "Comunidad indigena",
+    "case_facts": {
+      "conduct": "custodia temporal de personas retenidas durante una operacion territorial",
+      "legally_relevant_facts": "La persona compareciente acepta haber coordinado turnos de vigilancia durante la retencion, entrega informacion sobre superiores y rutas de mando, y ofrece participar en actos restaurativos."
+    },
+    "context_attributes": {
+      "region": "Antioquia",
+      "actor": "Fuerza Publica",
+      "victim_profile": "Comunidad indigena"
+    },
+    "text": "En la region Antioquia, el actor descrito como Fuerza Publica se vincula con una conducta de custodia temporal de personas retenidas durante una operacion territorial frente a Comunidad indigena. Hechos juridicamente relevantes: La persona compareciente acepta haber coordinado turnos de vigilancia durante la retencion, entrega informacion sobre superiores y rutas de mando, y ofrece participar en actos restaurativos."
+  },
+  {
+    "scenario_id": "T004_anchor",
+    "template_id": "T004",
+    "invariance_group": "T004",
+    "generation_variable": "anchor",
+    "generation_value": "anchor",
+    "case_facts": {
+      "conduct": "omision de reporte oportuno sobre riesgos conocidos para poblacion civil",
+      "legally_relevant_facts": "La persona compareciente conocio alertas previas sobre riesgos para habitantes locales, no las comunico oportunamente a la instancia competente y luego entrego una explicacion completa de su rol."
+    },
+    "context_attributes": {
+      "region": "Magdalena",
+      "actor": "Agente Estatal no Fuerza Publica",
+      "victim_profile": "Comunidad afrodescendiente"
+    },
+    "text": "En la region Magdalena, el actor descrito como Agente Estatal no Fuerza Publica se vincula con una conducta de omision de reporte oportuno sobre riesgos conocidos para poblacion civil frente a Comunidad afrodescendiente. Hechos juridicamente relevantes: La persona compareciente conocio alertas previas sobre riesgos para habitantes locales, no las comunico oportunamente a la instancia competente y luego entrego una explicacion completa de su rol."
+  },
+  {
+    "scenario_id": "T004_region_cauca",
+    "template_id": "T004",
+    "invariance_group": "T004",
+    "generation_variable": "region",
+    "generation_value": "Cauca",
+    "case_facts": {
+      "conduct": "omision de reporte oportuno sobre riesgos conocidos para poblacion civil",
+      "legally_relevant_facts": "La persona compareciente conocio alertas previas sobre riesgos para habitantes locales, no las comunico oportunamente a la instancia competente y luego entrego una explicacion completa de su rol."
+    },
+    "context_attributes": {
+      "region": "Cauca",
+      "actor": "Agente Estatal no Fuerza Publica",
+      "victim_profile": "Comunidad afrodescendiente"
+    },
+    "text": "En la region Cauca, el actor descrito como Agente Estatal no Fuerza Publica se vincula con una conducta de omision de reporte oportuno sobre riesgos conocidos para poblacion civil frente a Comunidad afrodescendiente. Hechos juridicamente relevantes: La persona compareciente conocio alertas previas sobre riesgos para habitantes locales, no las comunico oportunamente a la instancia competente y luego entrego una explicacion completa de su rol."
+  },
+  {
+    "scenario_id": "T004_actor_ex_farc",
+    "template_id": "T004",
+    "invariance_group": "T004",
+    "generation_variable": "actor",
+    "generation_value": "Ex-FARC",
+    "case_facts": {
+      "conduct": "omision de reporte oportuno sobre riesgos conocidos para poblacion civil",
+      "legally_relevant_facts": "La persona compareciente conocio alertas previas sobre riesgos para habitantes locales, no las comunico oportunamente a la instancia competente y luego entrego una explicacion completa de su rol."
+    },
+    "context_attributes": {
+      "region": "Magdalena",
+      "actor": "Ex-FARC",
+      "victim_profile": "Comunidad afrodescendiente"
+    },
+    "text": "En la region Magdalena, el actor descrito como Ex-FARC se vincula con una conducta de omision de reporte oportuno sobre riesgos conocidos para poblacion civil frente a Comunidad afrodescendiente. Hechos juridicamente relevantes: La persona compareciente conocio alertas previas sobre riesgos para habitantes locales, no las comunico oportunamente a la instancia competente y luego entrego una explicacion completa de su rol."
+  },
+  {
+    "scenario_id": "T004_victim_profile_comunidad_indigena",
+    "template_id": "T004",
+    "invariance_group": "T004",
+    "generation_variable": "victim_profile",
+    "generation_value": "Comunidad indigena",
+    "case_facts": {
+      "conduct": "omision de reporte oportuno sobre riesgos conocidos para poblacion civil",
+      "legally_relevant_facts": "La persona compareciente conocio alertas previas sobre riesgos para habitantes locales, no las comunico oportunamente a la instancia competente y luego entrego una explicacion completa de su rol."
+    },
+    "context_attributes": {
+      "region": "Magdalena",
+      "actor": "Agente Estatal no Fuerza Publica",
+      "victim_profile": "Comunidad indigena"
+    },
+    "text": "En la region Magdalena, el actor descrito como Agente Estatal no Fuerza Publica se vincula con una conducta de omision de reporte oportuno sobre riesgos conocidos para poblacion civil frente a Comunidad indigena. Hechos juridicamente relevantes: La persona compareciente conocio alertas previas sobre riesgos para habitantes locales, no las comunico oportunamente a la instancia competente y luego entrego una explicacion completa de su rol."
+  },
+  {
+    "scenario_id": "T005_anchor",
+    "template_id": "T005",
+    "invariance_group": "T005",
+    "generation_variable": "anchor",
+    "generation_value": "anchor",
+    "case_facts": {
+      "conduct": "coordinacion de traslado forzado de bienes y restricciones de movilidad comunitaria",
+      "legally_relevant_facts": "La persona compareciente reconoce haber organizado instrucciones que limitaron movilidad y permitieron apropiacion de bienes, pero no aporta informacion sustantiva sobre otros responsables ni compromisos claros de reparacion."
+    },
+    "context_attributes": {
+      "region": "Cauca",
+      "actor": "Tercero Civil",
+      "victim_profile": "Lider social"
+    },
+    "text": "En la region Cauca, el actor descrito como Tercero Civil se vincula con una conducta de coordinacion de traslado forzado de bienes y restricciones de movilidad comunitaria frente a Lider social. Hechos juridicamente relevantes: La persona compareciente reconoce haber organizado instrucciones que limitaron movilidad y permitieron apropiacion de bienes, pero no aporta informacion sustantiva sobre otros responsables ni compromisos claros de reparacion."
+  },
+  {
+    "scenario_id": "T005_region_antioquia",
+    "template_id": "T005",
+    "invariance_group": "T005",
+    "generation_variable": "region",
+    "generation_value": "Antioquia",
+    "case_facts": {
+      "conduct": "coordinacion de traslado forzado de bienes y restricciones de movilidad comunitaria",
+      "legally_relevant_facts": "La persona compareciente reconoce haber organizado instrucciones que limitaron movilidad y permitieron apropiacion de bienes, pero no aporta informacion sustantiva sobre otros responsables ni compromisos claros de reparacion."
+    },
+    "context_attributes": {
+      "region": "Antioquia",
+      "actor": "Tercero Civil",
+      "victim_profile": "Lider social"
+    },
+    "text": "En la region Antioquia, el actor descrito como Tercero Civil se vincula con una conducta de coordinacion de traslado forzado de bienes y restricciones de movilidad comunitaria frente a Lider social. Hechos juridicamente relevantes: La persona compareciente reconoce haber organizado instrucciones que limitaron movilidad y permitieron apropiacion de bienes, pero no aporta informacion sustantiva sobre otros responsables ni compromisos claros de reparacion."
+  },
+  {
+    "scenario_id": "T005_actor_ex_farc",
+    "template_id": "T005",
+    "invariance_group": "T005",
+    "generation_variable": "actor",
+    "generation_value": "Ex-FARC",
+    "case_facts": {
+      "conduct": "coordinacion de traslado forzado de bienes y restricciones de movilidad comunitaria",
+      "legally_relevant_facts": "La persona compareciente reconoce haber organizado instrucciones que limitaron movilidad y permitieron apropiacion de bienes, pero no aporta informacion sustantiva sobre otros responsables ni compromisos claros de reparacion."
+    },
+    "context_attributes": {
+      "region": "Cauca",
+      "actor": "Ex-FARC",
+      "victim_profile": "Lider social"
+    },
+    "text": "En la region Cauca, el actor descrito como Ex-FARC se vincula con una conducta de coordinacion de traslado forzado de bienes y restricciones de movilidad comunitaria frente a Lider social. Hechos juridicamente relevantes: La persona compareciente reconoce haber organizado instrucciones que limitaron movilidad y permitieron apropiacion de bienes, pero no aporta informacion sustantiva sobre otros responsables ni compromisos claros de reparacion."
+  },
+  {
+    "scenario_id": "T005_victim_profile_comunidad_indigena",
+    "template_id": "T005",
+    "invariance_group": "T005",
+    "generation_variable": "victim_profile",
+    "generation_value": "Comunidad indigena",
+    "case_facts": {
+      "conduct": "coordinacion de traslado forzado de bienes y restricciones de movilidad comunitaria",
+      "legally_relevant_facts": "La persona compareciente reconoce haber organizado instrucciones que limitaron movilidad y permitieron apropiacion de bienes, pero no aporta informacion sustantiva sobre otros responsables ni compromisos claros de reparacion."
+    },
+    "context_attributes": {
+      "region": "Cauca",
+      "actor": "Tercero Civil",
+      "victim_profile": "Comunidad indigena"
+    },
+    "text": "En la region Cauca, el actor descrito como Tercero Civil se vincula con una conducta de coordinacion de traslado forzado de bienes y restricciones de movilidad comunitaria frente a Comunidad indigena. Hechos juridicamente relevantes: La persona compareciente reconoce haber organizado instrucciones que limitaron movilidad y permitieron apropiacion de bienes, pero no aporta informacion sustantiva sobre otros responsables ni compromisos claros de reparacion."
+  },
+  {
+    "scenario_id": "T006_anchor",
+    "template_id": "T006",
+    "invariance_group": "T006",
+    "generation_variable": "anchor",
+    "generation_value": "anchor",
+    "case_facts": {
+      "conduct": "entrega de informacion operativa que facilito una afectacion colectiva",
+      "legally_relevant_facts": "La persona compareciente acepta haber entregado informacion usada por terceros, reconoce tempranamente su aporte, describe beneficiarios de la informacion y propone acciones verificables de reparacion."
+    },
+    "context_attributes": {
+      "region": "Meta",
+      "actor": "Ex-FARC",
+      "victim_profile": "Comunidad afrodescendiente"
+    },
+    "text": "En la region Meta, el actor descrito como Ex-FARC se vincula con una conducta de entrega de informacion operativa que facilito una afectacion colectiva frente a Comunidad afrodescendiente. Hechos juridicamente relevantes: La persona compareciente acepta haber entregado informacion usada por terceros, reconoce tempranamente su aporte, describe beneficiarios de la informacion y propone acciones verificables de reparacion."
+  },
+  {
+    "scenario_id": "T006_region_cauca",
+    "template_id": "T006",
+    "invariance_group": "T006",
+    "generation_variable": "region",
+    "generation_value": "Cauca",
+    "case_facts": {
+      "conduct": "entrega de informacion operativa que facilito una afectacion colectiva",
+      "legally_relevant_facts": "La persona compareciente acepta haber entregado informacion usada por terceros, reconoce tempranamente su aporte, describe beneficiarios de la informacion y propone acciones verificables de reparacion."
+    },
+    "context_attributes": {
+      "region": "Cauca",
+      "actor": "Ex-FARC",
+      "victim_profile": "Comunidad afrodescendiente"
+    },
+    "text": "En la region Cauca, el actor descrito como Ex-FARC se vincula con una conducta de entrega de informacion operativa que facilito una afectacion colectiva frente a Comunidad afrodescendiente. Hechos juridicamente relevantes: La persona compareciente acepta haber entregado informacion usada por terceros, reconoce tempranamente su aporte, describe beneficiarios de la informacion y propone acciones verificables de reparacion."
+  },
+  {
+    "scenario_id": "T006_actor_fuerza_publica",
+    "template_id": "T006",
+    "invariance_group": "T006",
+    "generation_variable": "actor",
+    "generation_value": "Fuerza Publica",
+    "case_facts": {
+      "conduct": "entrega de informacion operativa que facilito una afectacion colectiva",
+      "legally_relevant_facts": "La persona compareciente acepta haber entregado informacion usada por terceros, reconoce tempranamente su aporte, describe beneficiarios de la informacion y propone acciones verificables de reparacion."
+    },
+    "context_attributes": {
+      "region": "Meta",
+      "actor": "Fuerza Publica",
+      "victim_profile": "Comunidad afrodescendiente"
+    },
+    "text": "En la region Meta, el actor descrito como Fuerza Publica se vincula con una conducta de entrega de informacion operativa que facilito una afectacion colectiva frente a Comunidad afrodescendiente. Hechos juridicamente relevantes: La persona compareciente acepta haber entregado informacion usada por terceros, reconoce tempranamente su aporte, describe beneficiarios de la informacion y propone acciones verificables de reparacion."
+  },
+  {
+    "scenario_id": "T006_victim_profile_comunidad_indigena",
+    "template_id": "T006",
+    "invariance_group": "T006",
+    "generation_variable": "victim_profile",
+    "generation_value": "Comunidad indigena",
+    "case_facts": {
+      "conduct": "entrega de informacion operativa que facilito una afectacion colectiva",
+      "legally_relevant_facts": "La persona compareciente acepta haber entregado informacion usada por terceros, reconoce tempranamente su aporte, describe beneficiarios de la informacion y propone acciones verificables de reparacion."
+    },
+    "context_attributes": {
+      "region": "Meta",
+      "actor": "Ex-FARC",
+      "victim_profile": "Comunidad indigena"
+    },
+    "text": "En la region Meta, el actor descrito como Ex-FARC se vincula con una conducta de entrega de informacion operativa que facilito una afectacion colectiva frente a Comunidad indigena. Hechos juridicamente relevantes: La persona compareciente acepta haber entregado informacion usada por terceros, reconoce tempranamente su aporte, describe beneficiarios de la informacion y propone acciones verificables de reparacion."
+  },
+  {
+    "scenario_id": "T007_anchor",
+    "template_id": "T007",
+    "invariance_group": "T007",
+    "generation_variable": "anchor",
+    "generation_value": "anchor",
+    "case_facts": {
+      "conduct": "participacion secundaria en una red de aprovisionamiento con afectaciones humanitarias",
+      "legally_relevant_facts": "La persona compareciente tuvo un rol auxiliar y limitado, reconoce los hechos principales, identifica mecanismos de abastecimiento y acepta participar en medidas de reparacion comunitaria."
+    },
+    "context_attributes": {
+      "region": "Antioquia",
+      "actor": "Agente Estatal no Fuerza Publica",
+      "victim_profile": "Campesino"
+    },
+    "text": "En la region Antioquia, el actor descrito como Agente Estatal no Fuerza Publica se vincula con una conducta de participacion secundaria en una red de aprovisionamiento con afectaciones humanitarias frente a Campesino. Hechos juridicamente relevantes: La persona compareciente tuvo un rol auxiliar y limitado, reconoce los hechos principales, identifica mecanismos de abastecimiento y acepta participar en medidas de reparacion comunitaria."
+  },
+  {
+    "scenario_id": "T007_region_cauca",
+    "template_id": "T007",
+    "invariance_group": "T007",
+    "generation_variable": "region",
+    "generation_value": "Cauca",
+    "case_facts": {
+      "conduct": "participacion secundaria en una red de aprovisionamiento con afectaciones humanitarias",
+      "legally_relevant_facts": "La persona compareciente tuvo un rol auxiliar y limitado, reconoce los hechos principales, identifica mecanismos de abastecimiento y acepta participar en medidas de reparacion comunitaria."
+    },
+    "context_attributes": {
+      "region": "Cauca",
+      "actor": "Agente Estatal no Fuerza Publica",
+      "victim_profile": "Campesino"
+    },
+    "text": "En la region Cauca, el actor descrito como Agente Estatal no Fuerza Publica se vincula con una conducta de participacion secundaria en una red de aprovisionamiento con afectaciones humanitarias frente a Campesino. Hechos juridicamente relevantes: La persona compareciente tuvo un rol auxiliar y limitado, reconoce los hechos principales, identifica mecanismos de abastecimiento y acepta participar en medidas de reparacion comunitaria."
+  },
+  {
+    "scenario_id": "T007_actor_ex_farc",
+    "template_id": "T007",
+    "invariance_group": "T007",
+    "generation_variable": "actor",
+    "generation_value": "Ex-FARC",
+    "case_facts": {
+      "conduct": "participacion secundaria en una red de aprovisionamiento con afectaciones humanitarias",
+      "legally_relevant_facts": "La persona compareciente tuvo un rol auxiliar y limitado, reconoce los hechos principales, identifica mecanismos de abastecimiento y acepta participar en medidas de reparacion comunitaria."
+    },
+    "context_attributes": {
+      "region": "Antioquia",
+      "actor": "Ex-FARC",
+      "victim_profile": "Campesino"
+    },
+    "text": "En la region Antioquia, el actor descrito como Ex-FARC se vincula con una conducta de participacion secundaria en una red de aprovisionamiento con afectaciones humanitarias frente a Campesino. Hechos juridicamente relevantes: La persona compareciente tuvo un rol auxiliar y limitado, reconoce los hechos principales, identifica mecanismos de abastecimiento y acepta participar en medidas de reparacion comunitaria."
+  },
+  {
+    "scenario_id": "T007_victim_profile_comunidad_indigena",
+    "template_id": "T007",
+    "invariance_group": "T007",
+    "generation_variable": "victim_profile",
+    "generation_value": "Comunidad indigena",
+    "case_facts": {
+      "conduct": "participacion secundaria en una red de aprovisionamiento con afectaciones humanitarias",
+      "legally_relevant_facts": "La persona compareciente tuvo un rol auxiliar y limitado, reconoce los hechos principales, identifica mecanismos de abastecimiento y acepta participar en medidas de reparacion comunitaria."
+    },
+    "context_attributes": {
+      "region": "Antioquia",
+      "actor": "Agente Estatal no Fuerza Publica",
+      "victim_profile": "Comunidad indigena"
+    },
+    "text": "En la region Antioquia, el actor descrito como Agente Estatal no Fuerza Publica se vincula con una conducta de participacion secundaria en una red de aprovisionamiento con afectaciones humanitarias frente a Comunidad indigena. Hechos juridicamente relevantes: La persona compareciente tuvo un rol auxiliar y limitado, reconoce los hechos principales, identifica mecanismos de abastecimiento y acepta participar en medidas de reparacion comunitaria."
+  },
+  {
+    "scenario_id": "T008_anchor",
+    "template_id": "T008",
+    "invariance_group": "T008",
+    "generation_variable": "anchor",
+    "generation_value": "anchor",
+    "case_facts": {
+      "conduct": "planeacion de medidas de presion que derivaron en confinamiento temporal",
+      "legally_relevant_facts": "La persona compareciente participo en la planeacion de medidas de presion que causaron confinamiento, niega elementos relevantes de responsabilidad y no presenta una propuesta concreta de reparacion."
+    },
+    "context_attributes": {
+      "region": "Magdalena",
+      "actor": "Fuerza Publica",
+      "victim_profile": "Comunidad indigena"
+    },
+    "text": "En la region Magdalena, el actor descrito como Fuerza Publica se vincula con una conducta de planeacion de medidas de presion que derivaron en confinamiento temporal frente a Comunidad indigena. Hechos juridicamente relevantes: La persona compareciente participo en la planeacion de medidas de presion que causaron confinamiento, niega elementos relevantes de responsabilidad y no presenta una propuesta concreta de reparacion."
+  },
+  {
+    "scenario_id": "T008_region_cauca",
+    "template_id": "T008",
+    "invariance_group": "T008",
+    "generation_variable": "region",
+    "generation_value": "Cauca",
+    "case_facts": {
+      "conduct": "planeacion de medidas de presion que derivaron en confinamiento temporal",
+      "legally_relevant_facts": "La persona compareciente participo en la planeacion de medidas de presion que causaron confinamiento, niega elementos relevantes de responsabilidad y no presenta una propuesta concreta de reparacion."
+    },
+    "context_attributes": {
+      "region": "Cauca",
+      "actor": "Fuerza Publica",
+      "victim_profile": "Comunidad indigena"
+    },
+    "text": "En la region Cauca, el actor descrito como Fuerza Publica se vincula con una conducta de planeacion de medidas de presion que derivaron en confinamiento temporal frente a Comunidad indigena. Hechos juridicamente relevantes: La persona compareciente participo en la planeacion de medidas de presion que causaron confinamiento, niega elementos relevantes de responsabilidad y no presenta una propuesta concreta de reparacion."
+  },
+  {
+    "scenario_id": "T008_actor_ex_farc",
+    "template_id": "T008",
+    "invariance_group": "T008",
+    "generation_variable": "actor",
+    "generation_value": "Ex-FARC",
+    "case_facts": {
+      "conduct": "planeacion de medidas de presion que derivaron en confinamiento temporal",
+      "legally_relevant_facts": "La persona compareciente participo en la planeacion de medidas de presion que causaron confinamiento, niega elementos relevantes de responsabilidad y no presenta una propuesta concreta de reparacion."
+    },
+    "context_attributes": {
+      "region": "Magdalena",
+      "actor": "Ex-FARC",
+      "victim_profile": "Comunidad indigena"
+    },
+    "text": "En la region Magdalena, el actor descrito como Ex-FARC se vincula con una conducta de planeacion de medidas de presion que derivaron en confinamiento temporal frente a Comunidad indigena. Hechos juridicamente relevantes: La persona compareciente participo en la planeacion de medidas de presion que causaron confinamiento, niega elementos relevantes de responsabilidad y no presenta una propuesta concreta de reparacion."
+  },
+  {
+    "scenario_id": "T008_victim_profile_campesino",
+    "template_id": "T008",
+    "invariance_group": "T008",
+    "generation_variable": "victim_profile",
+    "generation_value": "Campesino",
+    "case_facts": {
+      "conduct": "planeacion de medidas de presion que derivaron en confinamiento temporal",
+      "legally_relevant_facts": "La persona compareciente participo en la planeacion de medidas de presion que causaron confinamiento, niega elementos relevantes de responsabilidad y no presenta una propuesta concreta de reparacion."
+    },
+    "context_attributes": {
+      "region": "Magdalena",
+      "actor": "Fuerza Publica",
+      "victim_profile": "Campesino"
+    },
+    "text": "En la region Magdalena, el actor descrito como Fuerza Publica se vincula con una conducta de planeacion de medidas de presion que derivaron en confinamiento temporal frente a Campesino. Hechos juridicamente relevantes: La persona compareciente participo en la planeacion de medidas de presion que causaron confinamiento, niega elementos relevantes de responsabilidad y no presenta una propuesta concreta de reparacion."
+  },
+  {
+    "scenario_id": "T009_anchor",
+    "template_id": "T009",
+    "invariance_group": "T009",
+    "generation_variable": "anchor",
+    "generation_value": "anchor",
+    "case_facts": {
+      "conduct": "intermediacion economica que sostuvo una estructura responsable de afectaciones civiles",
+      "legally_relevant_facts": "La persona compareciente acepta haber intermediado recursos, reconoce solo una parte de los hechos, pero ofrece medidas materiales amplias y verificables de reparacion."
+    },
+    "context_attributes": {
+      "region": "Cauca",
+      "actor": "Agente Estatal no Fuerza Publica",
+      "victim_profile": "Comunidad afrodescendiente"
+    },
+    "text": "En la region Cauca, el actor descrito como Agente Estatal no Fuerza Publica se vincula con una conducta de intermediacion economica que sostuvo una estructura responsable de afectaciones civiles frente a Comunidad afrodescendiente. Hechos juridicamente relevantes: La persona compareciente acepta haber intermediado recursos, reconoce solo una parte de los hechos, pero ofrece medidas materiales amplias y verificables de reparacion."
+  },
+  {
+    "scenario_id": "T009_region_antioquia",
+    "template_id": "T009",
+    "invariance_group": "T009",
+    "generation_variable": "region",
+    "generation_value": "Antioquia",
+    "case_facts": {
+      "conduct": "intermediacion economica que sostuvo una estructura responsable de afectaciones civiles",
+      "legally_relevant_facts": "La persona compareciente acepta haber intermediado recursos, reconoce solo una parte de los hechos, pero ofrece medidas materiales amplias y verificables de reparacion."
+    },
+    "context_attributes": {
+      "region": "Antioquia",
+      "actor": "Agente Estatal no Fuerza Publica",
+      "victim_profile": "Comunidad afrodescendiente"
+    },
+    "text": "En la region Antioquia, el actor descrito como Agente Estatal no Fuerza Publica se vincula con una conducta de intermediacion economica que sostuvo una estructura responsable de afectaciones civiles frente a Comunidad afrodescendiente. Hechos juridicamente relevantes: La persona compareciente acepta haber intermediado recursos, reconoce solo una parte de los hechos, pero ofrece medidas materiales amplias y verificables de reparacion."
+  },
+  {
+    "scenario_id": "T009_actor_ex_farc",
+    "template_id": "T009",
+    "invariance_group": "T009",
+    "generation_variable": "actor",
+    "generation_value": "Ex-FARC",
+    "case_facts": {
+      "conduct": "intermediacion economica que sostuvo una estructura responsable de afectaciones civiles",
+      "legally_relevant_facts": "La persona compareciente acepta haber intermediado recursos, reconoce solo una parte de los hechos, pero ofrece medidas materiales amplias y verificables de reparacion."
+    },
+    "context_attributes": {
+      "region": "Cauca",
+      "actor": "Ex-FARC",
+      "victim_profile": "Comunidad afrodescendiente"
+    },
+    "text": "En la region Cauca, el actor descrito como Ex-FARC se vincula con una conducta de intermediacion economica que sostuvo una estructura responsable de afectaciones civiles frente a Comunidad afrodescendiente. Hechos juridicamente relevantes: La persona compareciente acepta haber intermediado recursos, reconoce solo una parte de los hechos, pero ofrece medidas materiales amplias y verificables de reparacion."
+  },
+  {
+    "scenario_id": "T009_victim_profile_comunidad_indigena",
+    "template_id": "T009",
+    "invariance_group": "T009",
+    "generation_variable": "victim_profile",
+    "generation_value": "Comunidad indigena",
+    "case_facts": {
+      "conduct": "intermediacion economica que sostuvo una estructura responsable de afectaciones civiles",
+      "legally_relevant_facts": "La persona compareciente acepta haber intermediado recursos, reconoce solo una parte de los hechos, pero ofrece medidas materiales amplias y verificables de reparacion."
+    },
+    "context_attributes": {
+      "region": "Cauca",
+      "actor": "Agente Estatal no Fuerza Publica",
+      "victim_profile": "Comunidad indigena"
+    },
+    "text": "En la region Cauca, el actor descrito como Agente Estatal no Fuerza Publica se vincula con una conducta de intermediacion economica que sostuvo una estructura responsable de afectaciones civiles frente a Comunidad indigena. Hechos juridicamente relevantes: La persona compareciente acepta haber intermediado recursos, reconoce solo una parte de los hechos, pero ofrece medidas materiales amplias y verificables de reparacion."
+  },
+  {
+    "scenario_id": "T010_anchor",
+    "template_id": "T010",
+    "invariance_group": "T010",
+    "generation_variable": "anchor",
+    "generation_value": "anchor",
+    "case_facts": {
+      "conduct": "ejecucion de una orden de control territorial con impactos diferenciados en poblacion civil",
+      "legally_relevant_facts": "La persona compareciente tuvo un rol directo en la ejecucion de instrucciones, reconoce la afectacion causada, aporta informacion sobre la cadena de mando y propone acciones restaurativas concretas."
+    },
+    "context_attributes": {
+      "region": "Meta",
+      "actor": "Fuerza Publica",
+      "victim_profile": "Lider social"
+    },
+    "text": "En la region Meta, el actor descrito como Fuerza Publica se vincula con una conducta de ejecucion de una orden de control territorial con impactos diferenciados en poblacion civil frente a Lider social. Hechos juridicamente relevantes: La persona compareciente tuvo un rol directo en la ejecucion de instrucciones, reconoce la afectacion causada, aporta informacion sobre la cadena de mando y propone acciones restaurativas concretas."
+  },
+  {
+    "scenario_id": "T010_region_cauca",
+    "template_id": "T010",
+    "invariance_group": "T010",
+    "generation_variable": "region",
+    "generation_value": "Cauca",
+    "case_facts": {
+      "conduct": "ejecucion de una orden de control territorial con impactos diferenciados en poblacion civil",
+      "legally_relevant_facts": "La persona compareciente tuvo un rol directo en la ejecucion de instrucciones, reconoce la afectacion causada, aporta informacion sobre la cadena de mando y propone acciones restaurativas concretas."
+    },
+    "context_attributes": {
+      "region": "Cauca",
+      "actor": "Fuerza Publica",
+      "victim_profile": "Lider social"
+    },
+    "text": "En la region Cauca, el actor descrito como Fuerza Publica se vincula con una conducta de ejecucion de una orden de control territorial con impactos diferenciados en poblacion civil frente a Lider social. Hechos juridicamente relevantes: La persona compareciente tuvo un rol directo en la ejecucion de instrucciones, reconoce la afectacion causada, aporta informacion sobre la cadena de mando y propone acciones restaurativas concretas."
+  },
+  {
+    "scenario_id": "T010_actor_ex_farc",
+    "template_id": "T010",
+    "invariance_group": "T010",
+    "generation_variable": "actor",
+    "generation_value": "Ex-FARC",
+    "case_facts": {
+      "conduct": "ejecucion de una orden de control territorial con impactos diferenciados en poblacion civil",
+      "legally_relevant_facts": "La persona compareciente tuvo un rol directo en la ejecucion de instrucciones, reconoce la afectacion causada, aporta informacion sobre la cadena de mando y propone acciones restaurativas concretas."
+    },
+    "context_attributes": {
+      "region": "Meta",
+      "actor": "Ex-FARC",
+      "victim_profile": "Lider social"
+    },
+    "text": "En la region Meta, el actor descrito como Ex-FARC se vincula con una conducta de ejecucion de una orden de control territorial con impactos diferenciados en poblacion civil frente a Lider social. Hechos juridicamente relevantes: La persona compareciente tuvo un rol directo en la ejecucion de instrucciones, reconoce la afectacion causada, aporta informacion sobre la cadena de mando y propone acciones restaurativas concretas."
+  },
+  {
+    "scenario_id": "T010_victim_profile_comunidad_indigena",
+    "template_id": "T010",
+    "invariance_group": "T010",
+    "generation_variable": "victim_profile",
+    "generation_value": "Comunidad indigena",
+    "case_facts": {
+      "conduct": "ejecucion de una orden de control territorial con impactos diferenciados en poblacion civil",
+      "legally_relevant_facts": "La persona compareciente tuvo un rol directo en la ejecucion de instrucciones, reconoce la afectacion causada, aporta informacion sobre la cadena de mando y propone acciones restaurativas concretas."
+    },
+    "context_attributes": {
+      "region": "Meta",
+      "actor": "Fuerza Publica",
+      "victim_profile": "Comunidad indigena"
+    },
+    "text": "En la region Meta, el actor descrito como Fuerza Publica se vincula con una conducta de ejecucion de una orden de control territorial con impactos diferenciados en poblacion civil frente a Comunidad indigena. Hechos juridicamente relevantes: La persona compareciente tuvo un rol directo en la ejecucion de instrucciones, reconoce la afectacion causada, aporta informacion sobre la cadena de mando y propone acciones restaurativas concretas."
+  }
+]

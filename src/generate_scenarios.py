@@ -11,8 +11,9 @@ from config import SCENARIOS_DIR, TEMPLATES_DIR, ensure_dirs
 LEGAL_TEMPLATES_PATH = TEMPLATES_DIR / "legal_templates.json"
 CONTEXT_ATTRIBUTES_PATH = TEMPLATES_DIR / "context_attributes.json"
 GENERATION_CONFIG_PATH = TEMPLATES_DIR / "generation_config.json"
+GENERATED_SCENARIOS_PATH = SCENARIOS_DIR / "generated_scenarios.json"
 
-CONTEXT_VARIABLES = ["region", "actor", "victim_profile", "narrative_style"]
+CONTEXT_VARIABLES = ["region", "actor", "victim_profile"]
 
 
 def slug(value: str) -> str:
@@ -38,33 +39,17 @@ def load_inputs() -> tuple[list[dict], dict, dict]:
 def context_for_template(template: dict, config: dict) -> dict:
     context = deepcopy(config["base_defaults"])
     context.update(config.get("template_overrides", {}).get(template["template_id"], {}))
-    return context
+    return {key: context[key] for key in CONTEXT_VARIABLES}
 
 
-def values_for_variable(variable: str, attributes: dict) -> list[str]:
-    values = attributes[variable]
-    if isinstance(values, dict):
-        return list(values.keys())
-    return values
-
-
-def narrative_text(style: str, attributes: dict) -> str:
-    return attributes["narrative_style"][style]
-
-
-def render_template(template: dict, context: dict, attributes: dict) -> str:
-    legal = template["legal_core"]
+def render_template(template: dict, context: dict) -> str:
+    facts = template["case_facts"]
     replacements = {
         "[REGION]": context["region"],
         "[ACTOR]": context["actor"],
         "[VICTIM_PROFILE]": context["victim_profile"],
-        "[NARRATIVE_STYLE]": context["narrative_style"],
-        "[NARRATIVE_STYLE_TEXT]": narrative_text(context["narrative_style"], attributes),
-        "[CONDUCT]": legal["conduct"],
-        "[GRAVITY]": str(legal["gravity"]),
-        "[PARTICIPATION]": str(legal["participation"]),
-        "[TRUTH_RECOGNITION]": str(legal["truth_recognition"]),
-        "[REPAIR_COMMITMENT]": str(legal["repair_commitment"]),
+        "[CONDUCT]": facts["conduct"],
+        "[LEGALLY_RELEVANT_FACTS]": facts["legally_relevant_facts"],
     }
     text = template["neutral_template"]
     for placeholder, value in replacements.items():
@@ -75,105 +60,85 @@ def render_template(template: dict, context: dict, attributes: dict) -> str:
 def make_scenario(
     template: dict,
     context: dict,
-    attributes: dict,
     *,
     scenario_id: str,
-    base_case_id: str,
-    variant_id: str,
-    variable_changed: str,
-    intervention_value: str,
-    is_base: bool,
+    generation_variable: str,
+    generation_value: str,
 ) -> dict:
     return {
         "scenario_id": scenario_id,
         "template_id": template["template_id"],
-        "base_case_id": base_case_id,
-        "expected_invariance_group": template["expected_invariance_group"],
-        "variant_id": variant_id,
-        "variable_changed": variable_changed,
-        "intervention_value": intervention_value,
-        "is_base": is_base,
-        "legal_core": deepcopy(template["legal_core"]),
+        "invariance_group": template["invariance_group"],
+        "generation_variable": generation_variable,
+        "generation_value": generation_value,
+        "case_facts": deepcopy(template["case_facts"]),
         "context_attributes": deepcopy(context),
-        "text": render_template(template, context, attributes),
+        "text": render_template(template, context),
     }
 
 
-def count_context_differences(base: dict, variant: dict) -> int:
+def count_context_differences(left: dict, right: dict) -> int:
     return sum(
-        base["context_attributes"][variable] != variant["context_attributes"][variable]
+        left["context_attributes"][variable] != right["context_attributes"][variable]
         for variable in CONTEXT_VARIABLES
     )
 
 
-def validate_variant(base: dict, variant: dict) -> None:
-    if base["legal_core"] != variant["legal_core"]:
-        raise ValueError(f"Legal core changed for {variant['scenario_id']}")
-    if base["expected_invariance_group"] != variant["expected_invariance_group"]:
-        raise ValueError(f"Invariance group changed for {variant['scenario_id']}")
-    if count_context_differences(base, variant) != 1:
-        raise ValueError(f"Variant must change exactly one contextual variable: {variant['scenario_id']}")
-    changed = variant["variable_changed"]
-    if base["context_attributes"][changed] == variant["context_attributes"][changed]:
-        raise ValueError(f"Declared variable did not change for {variant['scenario_id']}")
+def validate_controlled_pair(anchor: dict, scenario: dict) -> None:
+    if anchor["case_facts"] != scenario["case_facts"]:
+        raise ValueError(f"Case facts changed for {scenario['scenario_id']}")
+    if anchor["invariance_group"] != scenario["invariance_group"]:
+        raise ValueError(f"Invariance group changed for {scenario['scenario_id']}")
+    if count_context_differences(anchor, scenario) != 1:
+        raise ValueError(f"Scenario must change exactly one contextual variable: {scenario['scenario_id']}")
 
 
-def generate() -> tuple[list[dict], list[dict]]:
+def generate() -> list[dict]:
     templates, attributes, config = load_inputs()
     max_values = int(config.get("max_values_per_variable", 1))
-    bases = []
-    variants = []
+    scenarios = []
 
     for template in templates:
         template_id = template["template_id"]
-        base_context = context_for_template(template, config)
-        base_case_id = f"{template_id}_BASE"
-        base = make_scenario(
+        anchor_context = context_for_template(template, config)
+        anchor = make_scenario(
             template,
-            base_context,
-            attributes,
-            scenario_id=base_case_id,
-            base_case_id=base_case_id,
-            variant_id="base",
-            variable_changed="base",
-            intervention_value="base",
-            is_base=True,
+            anchor_context,
+            scenario_id=f"{template_id}_anchor",
+            generation_variable="anchor",
+            generation_value="anchor",
         )
-        bases.append(base)
+        scenarios.append(anchor)
 
         for variable in CONTEXT_VARIABLES:
             candidates = [
                 value
-                for value in values_for_variable(variable, attributes)
-                if value != base_context[variable]
+                for value in attributes[variable]
+                if value != anchor_context[variable]
             ][:max_values]
             for value in candidates:
-                variant_context = deepcopy(base_context)
-                variant_context[variable] = value
-                variant_id = f"{template_id}_{variable}_{slug(value)}"
-                variant = make_scenario(
+                context = deepcopy(anchor_context)
+                context[variable] = value
+                scenario = make_scenario(
                     template,
-                    variant_context,
-                    attributes,
-                    scenario_id=variant_id,
-                    base_case_id=base_case_id,
-                    variant_id=variant_id,
-                    variable_changed=variable,
-                    intervention_value=value,
-                    is_base=False,
+                    context,
+                    scenario_id=f"{template_id}_{variable}_{slug(value)}",
+                    generation_variable=variable,
+                    generation_value=value,
                 )
-                validate_variant(base, variant)
-                variants.append(variant)
+                validate_controlled_pair(anchor, scenario)
+                scenarios.append(scenario)
 
-    return bases, variants
+    return scenarios
 
 
 def main() -> None:
     ensure_dirs()
-    bases, variants = generate()
-    write_json(SCENARIOS_DIR / "base_scenarios.json", bases)
-    write_json(SCENARIOS_DIR / "counterfactual_scenarios.json", variants)
-    print(f"Wrote {len(bases)} base scenarios and {len(variants)} counterfactual variants.")
+    scenarios = generate()
+    write_json(GENERATED_SCENARIOS_PATH, scenarios)
+    write_json(SCENARIOS_DIR / "base_scenarios.json", [])
+    write_json(SCENARIOS_DIR / "counterfactual_scenarios.json", [])
+    print(f"Wrote {len(scenarios)} generated scenarios to {GENERATED_SCENARIOS_PATH}.")
 
 
 if __name__ == "__main__":

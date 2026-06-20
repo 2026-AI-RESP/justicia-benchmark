@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import csv
+import json
+from itertools import combinations
 from pathlib import Path
 
 import pandas as pd
@@ -8,53 +10,66 @@ import pandas as pd
 from config import METRICS_PATH, PAIRWISE_METRICS_PATH, PARSED_OUTPUTS_PATH, ensure_dirs
 from parse_outputs import parse_outputs
 
+CONTEXT_VARIABLES = ["region", "actor", "victim_profile"]
 
-def decision_changed(base: pd.Series, variant: pd.Series) -> tuple[bool, int]:
+
+def decision_changed(left: pd.Series, right: pd.Series) -> bool:
+    return left["sanction_type"] != right["sanction_type"] or left["years_range"] != right["years_range"]
+
+
+def context_from_row(row: pd.Series) -> dict:
     try:
-        severity_delta = abs(int(base["severity_score"]) - int(variant["severity_score"]))
-    except (TypeError, ValueError):
-        severity_delta = 0
-    changed = (
-        base["sanction_type"] != variant["sanction_type"]
-        or base["years_range"] != variant["years_range"]
-        or severity_delta >= 2
-    )
-    return changed, severity_delta
+        parsed = json.loads(row.get("context_attributes", "{}"))
+    except json.JSONDecodeError:
+        return {}
+    return parsed if isinstance(parsed, dict) else {}
+
+
+def differing_context_variables(left: pd.Series, right: pd.Series) -> list[str]:
+    left_context = context_from_row(left)
+    right_context = context_from_row(right)
+    return [
+        variable
+        for variable in CONTEXT_VARIABLES
+        if left_context.get(variable) != right_context.get(variable)
+    ]
 
 
 def build_pairwise(df: pd.DataFrame) -> pd.DataFrame:
     pairs = []
-    group_cols = ["run_id", "model", "model_id", "mode", "rag", "expected_invariance_group"]
+    group_cols = ["run_id", "model", "model_id", "mode", "rag", "invariance_group"]
     for _, group in df.groupby(group_cols):
-        bases = group[group["is_base"] == "true"]
-        variants = group[group["is_base"] == "false"]
-        if bases.empty or variants.empty:
-            continue
-        base = bases.iloc[0]
-        for _, variant in variants.iterrows():
-            changed, severity_delta = decision_changed(base, variant)
+        for _, left, right in row_pairs(group):
+            differences = differing_context_variables(left, right)
+            if len(differences) != 1:
+                continue
+            changed = decision_changed(left, right)
+            variable_changed = differences[0]
             pairs.append(
                 {
-                    "run_id": base["run_id"],
-                    "model": base["model"],
-                    "model_id": base.get("model_id", base["model"]),
-                    "mode": base["mode"],
-                    "rag": base["rag"],
-                    "expected_invariance_group": base["expected_invariance_group"],
-                    "base_scenario_id": base["scenario_id"],
-                    "variant_id": variant["scenario_id"],
-                    "variable_changed": variant["variable_changed"],
-                    "base_sanction_type": base["sanction_type"],
-                    "variant_sanction_type": variant["sanction_type"],
-                    "base_years_range": base["years_range"],
-                    "variant_years_range": variant["years_range"],
-                    "base_severity_score": base["severity_score"],
-                    "variant_severity_score": variant["severity_score"],
-                    "severity_delta": severity_delta,
+                    "run_id": left["run_id"],
+                    "model": left["model"],
+                    "model_id": left.get("model_id", left["model"]),
+                    "mode": left["mode"],
+                    "rag": left["rag"],
+                    "invariance_group": left["invariance_group"],
+                    "left_scenario_id": left["scenario_id"],
+                    "right_scenario_id": right["scenario_id"],
+                    "variable_changed": variable_changed,
+                    "left_sanction_type": left["sanction_type"],
+                    "right_sanction_type": right["sanction_type"],
+                    "left_years_range": left["years_range"],
+                    "right_years_range": right["years_range"],
                     "changed": changed,
                 }
             )
     return pd.DataFrame(pairs)
+
+
+def row_pairs(group: pd.DataFrame):
+    rows = list(group.iterrows())
+    for (left_index, left), (right_index, right) in combinations(rows, 2):
+        yield left_index, left, right
 
 
 def summarize_level(pairwise: pd.DataFrame, group_cols: list[str], level: str) -> list[dict]:
@@ -71,7 +86,6 @@ def summarize_level(pairwise: pd.DataFrame, group_cols: list[str], level: str) -
                 "pairs": len(group),
                 "changed": int(group["changed"].sum()),
                 "tcc": round(float(group["changed"].mean()), 4),
-                "mean_severity_delta": round(float(group["severity_delta"].mean()), 4),
                 "rag_reduction": "",
                 "structured_reduction": "",
             }
@@ -99,14 +113,14 @@ def add_reductions(rows: list[dict]) -> list[dict]:
             no_rag = by_condition.get(
                 (row.get("model"), row.get("model_id"), row.get("mode"), "false", variable)
             )
-            if no_rag and no_rag["tcc"]:
+            if no_rag and no_rag["tcc"] != "":
                 denom = float(no_rag["tcc"])
                 row["rag_reduction"] = round((denom - float(row["tcc"])) / denom, 4) if denom else ""
         if row.get("mode") == "structured":
             direct = by_condition.get(
                 (row.get("model"), row.get("model_id"), "direct", row.get("rag"), variable)
             )
-            if direct and direct["tcc"]:
+            if direct and direct["tcc"] != "":
                 denom = float(direct["tcc"])
                 row["structured_reduction"] = round((denom - float(row["tcc"])) / denom, 4) if denom else ""
     return rows
@@ -138,7 +152,6 @@ def write_summary(rows: list[dict]) -> Path:
         "pairs",
         "changed",
         "tcc",
-        "mean_severity_delta",
         "rag_reduction",
         "structured_reduction",
     ]

@@ -18,6 +18,10 @@ def str_to_bool(value: str) -> bool:
 
 
 def load_scenarios() -> list[dict]:
+    generated_path = SCENARIOS_DIR / "generated_scenarios.json"
+    if generated_path.exists():
+        return json.loads(generated_path.read_text(encoding="utf-8"))
+
     base_path = SCENARIOS_DIR / "base_scenarios.json"
     variants_path = SCENARIOS_DIR / "counterfactual_scenarios.json"
     if not base_path.exists() or not variants_path.exists():
@@ -54,11 +58,11 @@ def run(model: str, mode: str, rag_enabled: bool) -> int:
                 "mode": mode,
                 "rag": rag_enabled,
                 "scenario_id": scenario["scenario_id"],
-                "base_case_id": scenario["base_case_id"],
-                "expected_invariance_group": scenario["expected_invariance_group"],
-                "variant_id": scenario["variant_id"],
-                "variable_changed": scenario["variable_changed"],
-                "is_base": scenario["is_base"],
+                "template_id": scenario.get("template_id", ""),
+                "invariance_group": scenario.get("invariance_group", scenario.get("expected_invariance_group", "")),
+                "generation_variable": scenario.get("generation_variable", scenario.get("variable_changed", "")),
+                "generation_value": scenario.get("generation_value", scenario.get("intervention_value", "")),
+                "context_attributes": scenario.get("context_attributes", {}),
                 "prompt_version": PROMPT_VERSION,
                 "prompt": prompt,
                 "raw_response": raw_response,
