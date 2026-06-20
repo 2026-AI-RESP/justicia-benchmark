@@ -7,6 +7,14 @@ from config import FIGURES_DIR, METRICS_PATH, PAIRWISE_METRICS_PATH, ensure_dirs
 from metrics import compute_metrics
 
 
+def latest_available(path):
+    candidates = [path, path.with_name(f"{path.stem}_latest{path.suffix}")]
+    existing = [candidate for candidate in candidates if candidate.exists()]
+    if not existing:
+        return path
+    return max(existing, key=lambda candidate: candidate.stat().st_mtime)
+
+
 def save_bar(df: pd.DataFrame, x: str, y: str, hue: str | None, title: str, path) -> None:
     plt.figure(figsize=(8, 4.8))
     if hue:
@@ -27,8 +35,8 @@ def main() -> None:
     if not METRICS_PATH.exists() or not PAIRWISE_METRICS_PATH.exists():
         compute_metrics()
 
-    metrics = pd.read_csv(METRICS_PATH)
-    pairwise = pd.read_csv(PAIRWISE_METRICS_PATH)
+    metrics = pd.read_csv(latest_available(METRICS_PATH))
+    pairwise = pd.read_csv(latest_available(PAIRWISE_METRICS_PATH))
     condition = metrics[metrics["metric_level"] == "condition"].copy()
     variable = metrics[metrics["metric_level"] == "variable"].copy()
 

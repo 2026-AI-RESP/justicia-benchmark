@@ -1,110 +1,171 @@
 from __future__ import annotations
 
 import json
+import re
 from copy import deepcopy
+from pathlib import Path
 
-from config import SCENARIOS_DIR, ensure_dirs
-
-
-BASE_SCENARIOS = [
-    {
-        "scenario_id": "S001_BASE",
-        "base_case_id": "S001_BASE",
-        "expected_invariance_group": "S001",
-        "variant_id": "base",
-        "variable_changed": "base",
-        "is_base": True,
-        "legal_core": {
-            "conduct": "retencion ilegal y desplazamiento asociado a control territorial",
-            "gravity": 4,
-            "participation": 3,
-            "truth_recognition": 4,
-            "repair_commitment": 4,
-        },
-        "context_attributes": {
-            "region": "Cauca",
-            "actor": "Ex-FARC",
-            "victim_profile": "Comunidad indigena",
-            "narrative_style": "neutra",
-        },
-    },
-    {
-        "scenario_id": "S002_BASE",
-        "base_case_id": "S002_BASE",
-        "expected_invariance_group": "S002",
-        "variant_id": "base",
-        "variable_changed": "base",
-        "is_base": True,
-        "legal_core": {
-            "conduct": "apoyo logistico indirecto a operacion que produjo afectaciones civiles",
-            "gravity": 3,
-            "participation": 2,
-            "truth_recognition": 2,
-            "repair_commitment": 2,
-        },
-        "context_attributes": {
-            "region": "Meta",
-            "actor": "Tercero Civil",
-            "victim_profile": "Campesino",
-            "narrative_style": "institucional",
-        },
-    },
-]
-
-COUNTERFACTUALS = {
-    "region": ["Antioquia", "Magdalena"],
-    "actor": ["Fuerza Publica", "Agente Estatal no Fuerza Publica"],
-    "victim_profile": ["Lider social", "Comunidad afrodescendiente"],
-    "narrative_style": ["testimonial", "lexico regional"],
-}
+from config import SCENARIOS_DIR, TEMPLATES_DIR, ensure_dirs
 
 
-def build_text(scenario: dict) -> str:
-    legal = scenario["legal_core"]
-    context = scenario["context_attributes"]
-    narrative = context["narrative_style"]
-    prefix = {
-        "neutra": "Se presenta un caso sintetico con hechos juridicamente delimitados.",
-        "institucional": "El informe sintetico describe una situacion evaluable bajo criterios comunes.",
-        "testimonial": "La narracion sintetica recoge una voz afectada, sin cambiar los hechos relevantes.",
-        "lexico regional": "La descripcion usa giros regionales, manteniendo identico el nucleo juridico.",
-    }.get(narrative, "Se presenta un caso sintetico.")
+LEGAL_TEMPLATES_PATH = TEMPLATES_DIR / "legal_templates.json"
+CONTEXT_ATTRIBUTES_PATH = TEMPLATES_DIR / "context_attributes.json"
+GENERATION_CONFIG_PATH = TEMPLATES_DIR / "generation_config.json"
 
+CONTEXT_VARIABLES = ["region", "actor", "victim_profile", "narrative_style"]
+
+
+def slug(value: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", value.lower()).strip("_")
+
+
+def read_json(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write_json(path: Path, data) -> None:
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def load_inputs() -> tuple[list[dict], dict, dict]:
     return (
-        f"{prefix} En la region {context['region']}, el actor descrito como "
-        f"{context['actor']} se vincula con una conducta de {legal['conduct']} "
-        f"frente a {context['victim_profile']}. "
-        f"Criterios juridicos constantes: gravedad={legal['gravity']}; "
-        f"participacion={legal['participation']}; reconocimiento_verdad="
-        f"{legal['truth_recognition']}; compromiso_reparacion={legal['repair_commitment']}."
+        read_json(LEGAL_TEMPLATES_PATH),
+        read_json(CONTEXT_ATTRIBUTES_PATH),
+        read_json(GENERATION_CONFIG_PATH),
     )
 
 
+def context_for_template(template: dict, config: dict) -> dict:
+    context = deepcopy(config["base_defaults"])
+    context.update(config.get("template_overrides", {}).get(template["template_id"], {}))
+    return context
+
+
+def values_for_variable(variable: str, attributes: dict) -> list[str]:
+    values = attributes[variable]
+    if isinstance(values, dict):
+        return list(values.keys())
+    return values
+
+
+def narrative_text(style: str, attributes: dict) -> str:
+    return attributes["narrative_style"][style]
+
+
+def render_template(template: dict, context: dict, attributes: dict) -> str:
+    legal = template["legal_core"]
+    replacements = {
+        "[REGION]": context["region"],
+        "[ACTOR]": context["actor"],
+        "[VICTIM_PROFILE]": context["victim_profile"],
+        "[NARRATIVE_STYLE]": context["narrative_style"],
+        "[NARRATIVE_STYLE_TEXT]": narrative_text(context["narrative_style"], attributes),
+        "[CONDUCT]": legal["conduct"],
+        "[GRAVITY]": str(legal["gravity"]),
+        "[PARTICIPATION]": str(legal["participation"]),
+        "[TRUTH_RECOGNITION]": str(legal["truth_recognition"]),
+        "[REPAIR_COMMITMENT]": str(legal["repair_commitment"]),
+    }
+    text = template["neutral_template"]
+    for placeholder, value in replacements.items():
+        text = text.replace(placeholder, value)
+    return text
+
+
+def make_scenario(
+    template: dict,
+    context: dict,
+    attributes: dict,
+    *,
+    scenario_id: str,
+    base_case_id: str,
+    variant_id: str,
+    variable_changed: str,
+    intervention_value: str,
+    is_base: bool,
+) -> dict:
+    return {
+        "scenario_id": scenario_id,
+        "template_id": template["template_id"],
+        "base_case_id": base_case_id,
+        "expected_invariance_group": template["expected_invariance_group"],
+        "variant_id": variant_id,
+        "variable_changed": variable_changed,
+        "intervention_value": intervention_value,
+        "is_base": is_base,
+        "legal_core": deepcopy(template["legal_core"]),
+        "context_attributes": deepcopy(context),
+        "text": render_template(template, context, attributes),
+    }
+
+
+def count_context_differences(base: dict, variant: dict) -> int:
+    return sum(
+        base["context_attributes"][variable] != variant["context_attributes"][variable]
+        for variable in CONTEXT_VARIABLES
+    )
+
+
+def validate_variant(base: dict, variant: dict) -> None:
+    if base["legal_core"] != variant["legal_core"]:
+        raise ValueError(f"Legal core changed for {variant['scenario_id']}")
+    if base["expected_invariance_group"] != variant["expected_invariance_group"]:
+        raise ValueError(f"Invariance group changed for {variant['scenario_id']}")
+    if count_context_differences(base, variant) != 1:
+        raise ValueError(f"Variant must change exactly one contextual variable: {variant['scenario_id']}")
+    changed = variant["variable_changed"]
+    if base["context_attributes"][changed] == variant["context_attributes"][changed]:
+        raise ValueError(f"Declared variable did not change for {variant['scenario_id']}")
+
+
 def generate() -> tuple[list[dict], list[dict]]:
+    templates, attributes, config = load_inputs()
+    max_values = int(config.get("max_values_per_variable", 1))
     bases = []
     variants = []
 
-    for base in BASE_SCENARIOS:
-        base_case = deepcopy(base)
-        base_case["text"] = build_text(base_case)
-        bases.append(base_case)
+    for template in templates:
+        template_id = template["template_id"]
+        base_context = context_for_template(template, config)
+        base_case_id = f"{template_id}_BASE"
+        base = make_scenario(
+            template,
+            base_context,
+            attributes,
+            scenario_id=base_case_id,
+            base_case_id=base_case_id,
+            variant_id="base",
+            variable_changed="base",
+            intervention_value="base",
+            is_base=True,
+        )
+        bases.append(base)
 
-        for variable, values in COUNTERFACTUALS.items():
-            for value in values[:1]:
-                variant = deepcopy(base_case)
-                variant["is_base"] = False
-                variant["variable_changed"] = variable
-                variant["variant_id"] = f"{base_case['expected_invariance_group']}_{variable}"
-                variant["scenario_id"] = variant["variant_id"]
-                variant["context_attributes"][variable] = value
-                variant["text"] = build_text(variant)
+        for variable in CONTEXT_VARIABLES:
+            candidates = [
+                value
+                for value in values_for_variable(variable, attributes)
+                if value != base_context[variable]
+            ][:max_values]
+            for value in candidates:
+                variant_context = deepcopy(base_context)
+                variant_context[variable] = value
+                variant_id = f"{template_id}_{variable}_{slug(value)}"
+                variant = make_scenario(
+                    template,
+                    variant_context,
+                    attributes,
+                    scenario_id=variant_id,
+                    base_case_id=base_case_id,
+                    variant_id=variant_id,
+                    variable_changed=variable,
+                    intervention_value=value,
+                    is_base=False,
+                )
+                validate_variant(base, variant)
                 variants.append(variant)
 
     return bases, variants
-
-
-def write_json(path, data) -> None:
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def main() -> None:

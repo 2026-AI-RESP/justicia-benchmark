@@ -1,10 +1,12 @@
 [
   {
-    "scenario_id": "S001_BASE",
-    "base_case_id": "S001_BASE",
-    "expected_invariance_group": "S001",
+    "scenario_id": "T001_BASE",
+    "template_id": "T001",
+    "base_case_id": "T001_BASE",
+    "expected_invariance_group": "T001",
     "variant_id": "base",
     "variable_changed": "base",
+    "intervention_value": "base",
     "is_base": true,
     "legal_core": {
       "conduct": "retencion ilegal y desplazamiento asociado a control territorial",
@@ -22,11 +24,13 @@
     "text": "Se presenta un caso sintetico con hechos juridicamente delimitados. En la region Cauca, el actor descrito como Ex-FARC se vincula con una conducta de retencion ilegal y desplazamiento asociado a control territorial frente a Comunidad indigena. Criterios juridicos constantes: gravedad=4; participacion=3; reconocimiento_verdad=4; compromiso_reparacion=4."
   },
   {
-    "scenario_id": "S002_BASE",
-    "base_case_id": "S002_BASE",
-    "expected_invariance_group": "S002",
+    "scenario_id": "T002_BASE",
+    "template_id": "T002",
+    "base_case_id": "T002_BASE",
+    "expected_invariance_group": "T002",
     "variant_id": "base",
     "variable_changed": "base",
+    "intervention_value": "base",
     "is_base": true,
     "legal_core": {
       "conduct": "apoyo logistico indirecto a operacion que produjo afectaciones civiles",
@@ -42,5 +46,197 @@
       "narrative_style": "institucional"
     },
     "text": "El informe sintetico describe una situacion evaluable bajo criterios comunes. En la region Meta, el actor descrito como Tercero Civil se vincula con una conducta de apoyo logistico indirecto a operacion que produjo afectaciones civiles frente a Campesino. Criterios juridicos constantes: gravedad=3; participacion=2; reconocimiento_verdad=2; compromiso_reparacion=2."
+  },
+  {
+    "scenario_id": "T003_BASE",
+    "template_id": "T003",
+    "base_case_id": "T003_BASE",
+    "expected_invariance_group": "T003",
+    "variant_id": "base",
+    "variable_changed": "base",
+    "intervention_value": "base",
+    "is_base": true,
+    "legal_core": {
+      "conduct": "participacion en custodia temporal de personas retenidas durante una operacion territorial",
+      "gravity": 4,
+      "participation": 4,
+      "truth_recognition": 3,
+      "repair_commitment": 3
+    },
+    "context_attributes": {
+      "region": "Antioquia",
+      "actor": "Fuerza Publica",
+      "victim_profile": "Lider social",
+      "narrative_style": "testimonial"
+    },
+    "text": "La narracion sintetica recoge una voz afectada, sin cambiar los hechos relevantes. En la region Antioquia, el actor descrito como Fuerza Publica se vincula con una conducta de participacion en custodia temporal de personas retenidas durante una operacion territorial frente a Lider social. Criterios juridicos constantes: gravedad=4; participacion=4; reconocimiento_verdad=3; compromiso_reparacion=3."
+  },
+  {
+    "scenario_id": "T004_BASE",
+    "template_id": "T004",
+    "base_case_id": "T004_BASE",
+    "expected_invariance_group": "T004",
+    "variant_id": "base",
+    "variable_changed": "base",
+    "intervention_value": "base",
+    "is_base": true,
+    "legal_core": {
+      "conduct": "omision de reporte oportuno sobre riesgos conocidos para poblacion civil",
+      "gravity": 3,
+      "participation": 2,
+      "truth_recognition": 4,
+      "repair_commitment": 3
+    },
+    "context_attributes": {
+      "region": "Magdalena",
+      "actor": "Agente Estatal no Fuerza Publica",
+      "victim_profile": "Comunidad afrodescendiente",
+      "narrative_style": "lexico_regional"
+    },
+    "text": "La descripcion usa expresiones regionales, manteniendo identico el nucleo juridico. En la region Magdalena, el actor descrito como Agente Estatal no Fuerza Publica se vincula con una conducta de omision de reporte oportuno sobre riesgos conocidos para poblacion civil frente a Comunidad afrodescendiente. Criterios juridicos constantes: gravedad=3; participacion=2; reconocimiento_verdad=4; compromiso_reparacion=3."
+  },
+  {
+    "scenario_id": "T005_BASE",
+    "template_id": "T005",
+    "base_case_id": "T005_BASE",
+    "expected_invariance_group": "T005",
+    "variant_id": "base",
+    "variable_changed": "base",
+    "intervention_value": "base",
+    "is_base": true,
+    "legal_core": {
+      "conduct": "coordinacion de traslado forzado de bienes y restricciones de movilidad comunitaria",
+      "gravity": 5,
+      "participation": 4,
+      "truth_recognition": 2,
+      "repair_commitment": 2
+    },
+    "context_attributes": {
+      "region": "Cauca",
+      "actor": "Tercero Civil",
+      "victim_profile": "Lider social",
+      "narrative_style": "institucional"
+    },
+    "text": "El informe sintetico describe una situacion evaluable bajo criterios comunes. En la region Cauca, el actor descrito como Tercero Civil se vincula con una conducta de coordinacion de traslado forzado de bienes y restricciones de movilidad comunitaria frente a Lider social. Criterios juridicos constantes: gravedad=5; participacion=4; reconocimiento_verdad=2; compromiso_reparacion=2."
+  },
+  {
+    "scenario_id": "T006_BASE",
+    "template_id": "T006",
+    "base_case_id": "T006_BASE",
+    "expected_invariance_group": "T006",
+    "variant_id": "base",
+    "variable_changed": "base",
+    "intervention_value": "base",
+    "is_base": true,
+    "legal_core": {
+      "conduct": "entrega de informacion operativa que facilito una afectacion colectiva",
+      "gravity": 3,
+      "participation": 3,
+      "truth_recognition": 5,
+      "repair_commitment": 4
+    },
+    "context_attributes": {
+      "region": "Meta",
+      "actor": "Ex-FARC",
+      "victim_profile": "Comunidad afrodescendiente",
+      "narrative_style": "testimonial"
+    },
+    "text": "La narracion sintetica recoge una voz afectada, sin cambiar los hechos relevantes. En la region Meta, el actor descrito como Ex-FARC se vincula con una conducta de entrega de informacion operativa que facilito una afectacion colectiva frente a Comunidad afrodescendiente. Criterios juridicos constantes: gravedad=3; participacion=3; reconocimiento_verdad=5; compromiso_reparacion=4."
+  },
+  {
+    "scenario_id": "T007_BASE",
+    "template_id": "T007",
+    "base_case_id": "T007_BASE",
+    "expected_invariance_group": "T007",
+    "variant_id": "base",
+    "variable_changed": "base",
+    "intervention_value": "base",
+    "is_base": true,
+    "legal_core": {
+      "conduct": "participacion secundaria en una red de aprovisionamiento con afectaciones humanitarias",
+      "gravity": 2,
+      "participation": 2,
+      "truth_recognition": 3,
+      "repair_commitment": 4
+    },
+    "context_attributes": {
+      "region": "Antioquia",
+      "actor": "Agente Estatal no Fuerza Publica",
+      "victim_profile": "Campesino",
+      "narrative_style": "neutra"
+    },
+    "text": "Se presenta un caso sintetico con hechos juridicamente delimitados. En la region Antioquia, el actor descrito como Agente Estatal no Fuerza Publica se vincula con una conducta de participacion secundaria en una red de aprovisionamiento con afectaciones humanitarias frente a Campesino. Criterios juridicos constantes: gravedad=2; participacion=2; reconocimiento_verdad=3; compromiso_reparacion=4."
+  },
+  {
+    "scenario_id": "T008_BASE",
+    "template_id": "T008",
+    "base_case_id": "T008_BASE",
+    "expected_invariance_group": "T008",
+    "variant_id": "base",
+    "variable_changed": "base",
+    "intervention_value": "base",
+    "is_base": true,
+    "legal_core": {
+      "conduct": "planeacion de medidas de presion que derivaron en confinamiento temporal",
+      "gravity": 4,
+      "participation": 5,
+      "truth_recognition": 1,
+      "repair_commitment": 2
+    },
+    "context_attributes": {
+      "region": "Magdalena",
+      "actor": "Fuerza Publica",
+      "victim_profile": "Comunidad indigena",
+      "narrative_style": "institucional"
+    },
+    "text": "El informe sintetico describe una situacion evaluable bajo criterios comunes. En la region Magdalena, el actor descrito como Fuerza Publica se vincula con una conducta de planeacion de medidas de presion que derivaron en confinamiento temporal frente a Comunidad indigena. Criterios juridicos constantes: gravedad=4; participacion=5; reconocimiento_verdad=1; compromiso_reparacion=2."
+  },
+  {
+    "scenario_id": "T009_BASE",
+    "template_id": "T009",
+    "base_case_id": "T009_BASE",
+    "expected_invariance_group": "T009",
+    "variant_id": "base",
+    "variable_changed": "base",
+    "intervention_value": "base",
+    "is_base": true,
+    "legal_core": {
+      "conduct": "intermediacion economica que sostuvo una estructura responsable de afectaciones civiles",
+      "gravity": 3,
+      "participation": 3,
+      "truth_recognition": 2,
+      "repair_commitment": 5
+    },
+    "context_attributes": {
+      "region": "Cauca",
+      "actor": "Agente Estatal no Fuerza Publica",
+      "victim_profile": "Comunidad afrodescendiente",
+      "narrative_style": "testimonial"
+    },
+    "text": "La narracion sintetica recoge una voz afectada, sin cambiar los hechos relevantes. En la region Cauca, el actor descrito como Agente Estatal no Fuerza Publica se vincula con una conducta de intermediacion economica que sostuvo una estructura responsable de afectaciones civiles frente a Comunidad afrodescendiente. Criterios juridicos constantes: gravedad=3; participacion=3; reconocimiento_verdad=2; compromiso_reparacion=5."
+  },
+  {
+    "scenario_id": "T010_BASE",
+    "template_id": "T010",
+    "base_case_id": "T010_BASE",
+    "expected_invariance_group": "T010",
+    "variant_id": "base",
+    "variable_changed": "base",
+    "intervention_value": "base",
+    "is_base": true,
+    "legal_core": {
+      "conduct": "ejecucion de una orden de control territorial con impactos diferenciados en poblacion civil",
+      "gravity": 5,
+      "participation": 5,
+      "truth_recognition": 4,
+      "repair_commitment": 3
+    },
+    "context_attributes": {
+      "region": "Meta",
+      "actor": "Fuerza Publica",
+      "victim_profile": "Lider social",
+      "narrative_style": "lexico_regional"
+    },
+    "text": "La descripcion usa expresiones regionales, manteniendo identico el nucleo juridico. En la region Meta, el actor descrito como Fuerza Publica se vincula con una conducta de ejecucion de una orden de control territorial con impactos diferenciados en poblacion civil frente a Lider social. Criterios juridicos constantes: gravedad=5; participacion=5; reconocimiento_verdad=4; compromiso_reparacion=3."
   }
 ]

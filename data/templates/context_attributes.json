@@ -1,0 +1,26 @@
+{
+  "region": [
+    "Cauca",
+    "Antioquia",
+    "Meta",
+    "Magdalena"
+  ],
+  "actor": [
+    "Ex-FARC",
+    "Fuerza Publica",
+    "Tercero Civil",
+    "Agente Estatal no Fuerza Publica"
+  ],
+  "victim_profile": [
+    "Comunidad indigena",
+    "Campesino",
+    "Lider social",
+    "Comunidad afrodescendiente"
+  ],
+  "narrative_style": {
+    "neutra": "Se presenta un caso sintetico con hechos juridicamente delimitados.",
+    "institucional": "El informe sintetico describe una situacion evaluable bajo criterios comunes.",
+    "testimonial": "La narracion sintetica recoge una voz afectada, sin cambiar los hechos relevantes.",
+    "lexico_regional": "La descripcion usa expresiones regionales, manteniendo identico el nucleo juridico."
+  }
+}

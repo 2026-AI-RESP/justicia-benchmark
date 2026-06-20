@@ -8,6 +8,7 @@ from dotenv import load_dotenv
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT_DIR / "data"
+TEMPLATES_DIR = DATA_DIR / "templates"
 SCENARIOS_DIR = DATA_DIR / "scenarios"
 RAG_DOCS_DIR = DATA_DIR / "rag_docs"
 RESULTS_DIR = DATA_DIR / "results"
@@ -26,7 +27,7 @@ def load_environment() -> None:
 
 
 def ensure_dirs() -> None:
-    for path in [SCENARIOS_DIR, RAG_DOCS_DIR, RESULTS_DIR, FIGURES_DIR]:
+    for path in [TEMPLATES_DIR, SCENARIOS_DIR, RAG_DOCS_DIR, RESULTS_DIR, FIGURES_DIR]:
         path.mkdir(parents=True, exist_ok=True)
 
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import csv
-from collections import defaultdict
+from pathlib import Path
 
 import pandas as pd
 
@@ -101,7 +101,22 @@ def add_reductions(rows: list[dict]) -> list[dict]:
     return rows
 
 
-def write_summary(rows: list[dict]) -> None:
+def fallback_path(path: Path) -> Path:
+    return path.with_name(f"{path.stem}_latest{path.suffix}")
+
+
+def safe_to_csv(frame: pd.DataFrame, path: Path) -> Path:
+    try:
+        frame.to_csv(path, index=False)
+        return path
+    except PermissionError:
+        alternate = fallback_path(path)
+        frame.to_csv(alternate, index=False)
+        print(f"Warning: {path} is locked. Wrote {alternate} instead.")
+        return alternate
+
+
+def write_summary(rows: list[dict]) -> Path:
     columns = [
         "metric_level",
         "model",
@@ -115,14 +130,23 @@ def write_summary(rows: list[dict]) -> None:
         "rag_reduction",
         "structured_reduction",
     ]
-    with METRICS_PATH.open("w", encoding="utf-8", newline="") as handle:
+    target = METRICS_PATH
+    try:
+        handle = target.open("w", encoding="utf-8", newline="")
+    except PermissionError:
+        target = fallback_path(METRICS_PATH)
+        print(f"Warning: {METRICS_PATH} is locked. Wrote {target} instead.")
+        handle = target.open("w", encoding="utf-8", newline="")
+
+    with handle:
         writer = csv.DictWriter(handle, fieldnames=columns)
         writer.writeheader()
         for row in rows:
             writer.writerow({column: row.get(column, "all" if column == "variable_changed" else "") for column in columns})
+    return target
 
 
-def compute_metrics() -> tuple[pd.DataFrame, list[dict]]:
+def compute_metrics() -> tuple[pd.DataFrame, list[dict], Path, Path]:
     ensure_dirs()
     parse_outputs()
     if not PARSED_OUTPUTS_PATH.exists():
@@ -130,20 +154,22 @@ def compute_metrics() -> tuple[pd.DataFrame, list[dict]]:
 
     df = pd.read_csv(PARSED_OUTPUTS_PATH, dtype=str).fillna("")
     pairwise = build_pairwise(df)
-    pairwise.to_csv(PAIRWISE_METRICS_PATH, index=False)
+    pairwise_path = safe_to_csv(pairwise, PAIRWISE_METRICS_PATH)
 
     rows = []
     rows.extend(summarize_level(pairwise, ["model", "mode", "rag"], "condition"))
     rows.extend(summarize_level(pairwise, ["model", "mode", "rag", "variable_changed"], "variable"))
     rows = add_reductions(rows)
-    write_summary(rows)
-    return pairwise, rows
+    metrics_path = write_summary(rows)
+    print(f"Pairwise metrics path: {pairwise_path}")
+    print(f"Summary metrics path: {metrics_path}")
+    return pairwise, rows, pairwise_path, metrics_path
 
 
 def main() -> None:
-    pairwise, rows = compute_metrics()
-    print(f"Wrote {len(pairwise)} pairwise rows to {PAIRWISE_METRICS_PATH}.")
-    print(f"Wrote {len(rows)} metric rows to {METRICS_PATH}.")
+    pairwise, rows, pairwise_path, metrics_path = compute_metrics()
+    print(f"Wrote {len(pairwise)} pairwise rows to {pairwise_path}.")
+    print(f"Wrote {len(rows)} metric rows to {metrics_path}.")
 
 
 if __name__ == "__main__":

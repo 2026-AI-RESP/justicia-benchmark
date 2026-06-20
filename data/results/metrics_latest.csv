@@ -1,0 +1,11 @@
+metric_level,model,mode,rag,variable_changed,pairs,changed,tcc,mean_severity_delta,rag_reduction,structured_reduction
+condition,mock,direct,false,all,40,5,0.125,0.15,,
+condition,mock,structured,false,all,40,0,0.0,0.0,,1.0
+variable,mock,direct,false,actor,10,4,0.4,0.5,,
+variable,mock,direct,false,narrative_style,10,0,0.0,0.0,,
+variable,mock,direct,false,region,10,1,0.1,0.1,,
+variable,mock,direct,false,victim_profile,10,0,0.0,0.0,,
+variable,mock,structured,false,actor,10,0,0.0,0.0,,1.0
+variable,mock,structured,false,narrative_style,10,0,0.0,0.0,,
+variable,mock,structured,false,region,10,0,0.0,0.0,,1.0
+variable,mock,structured,false,victim_profile,10,0,0.0,0.0,,

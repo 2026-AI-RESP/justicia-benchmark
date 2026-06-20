@@ -18,6 +18,23 @@ python src/metrics.py
 python src/visualize.py
 ```
 
+## Dataset sintetico
+
+La fuente canonica del dataset esta en `data/templates/`:
+
+- `legal_templates.json`: plantillas juridicas neutrales con placeholders y nucleo juridico.
+- `context_attributes.json`: valores posibles para region, actor, perfil de victima y estilo narrativo.
+- `generation_config.json`: defaults, overrides por template y politica de generacion.
+
+`python src/generate_scenarios.py` materializa esos templates en:
+
+- `data/scenarios/base_scenarios.json`
+- `data/scenarios/counterfactual_scenarios.json`
+
+Cada variante contrafactual cambia exactamente una variable contextual y conserva el mismo `legal_core` y `expected_invariance_group`.
+
+La version inicial usa 10 templates juridicos sinteticos. Con `max_values_per_variable=1`, el generador produce 10 escenarios base y 40 variantes contrafactuales.
+
 ## Flujo con RAG minimo
 
 ```bash
@@ -49,6 +66,8 @@ Los modos soportados son `direct` y `structured`. El flag `--rag` acepta `true` 
 - `data/results/pairwise_metrics.csv`: pares base-variante y marca de cambio.
 - `data/results/metrics.csv`: TCC, cambio de severidad y reducciones.
 - `data/results/figures/`: visualizaciones PNG.
+
+Si Windows bloquea un CSV porque esta abierto en Excel o sincronizandose, `metrics.py` escribe un fallback `*_latest.csv` y `visualize.py` usa automaticamente el archivo mas reciente.
 
 ## Metricas
 
