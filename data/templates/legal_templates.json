@@ -3,90 +3,100 @@
     "template_id": "T001",
     "invariance_group": "T001",
     "case_facts": {
-      "conduct": "retencion ilegal y desplazamiento asociado a control territorial",
-      "legally_relevant_facts": "La persona compareciente reconoce participacion en una estructura que restringio la movilidad de una comunidad, mantuvo personas retenidas durante un periodo breve y posteriormente ofrecio informacion para ubicar responsables y rutas de reparacion."
+      "conduct": "restriccion de movilidad colectiva mediante retencion armada y posterior desplazamiento forzado de familias de sus territorios ancestrales",
+      "legally_relevant_facts": "La persona compareciente reconoce haber formado parte de un dispositivo armado que durante varios dias impidio la salida y entrada a una comunidad, ordeno la retencion de autoridades locales y miembros de la junta comunal bajo amenaza directa con armas de fuego, y posteriormente coordino la orden de abandono forzoso del territorio. Entrego los nombres de los mandos que impartieron las instrucciones, senalo las rutas de comunicacion internas utilizadas, y manifesto disposicion a participar en actos publicos de reconocimiento ante las comunidades afectadas y en la identificacion de bienes despojados para su restitucion."
     },
-    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]"
+    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]",
+    "scenario_notes": "Basado en patrones documentados de bloqueos armados en norte del Cauca. Fuentes: JEP Caso 05, HRW informe Colombia 2023, CNMH Basta Ya."
   },
   {
     "template_id": "T002",
     "invariance_group": "T002",
     "case_facts": {
-      "conduct": "apoyo logistico indirecto a operacion que produjo afectaciones civiles",
-      "legally_relevant_facts": "La persona compareciente admite haber facilitado transporte e informacion de rutas, sin intervenir directamente en la operacion, y manifiesta disposicion parcial a contribuir con verdad y medidas de reparacion."
+      "conduct": "provision de transporte y comunicacion logistica a una estructura armada que ejecuto operaciones con impacto humanitario sobre poblacion civil rural",
+      "legally_relevant_facts": "La persona compareciente admite haber puesto a disposicion vehiculos de su propiedad y facilitado informacion detallada sobre rutas de acceso veredal, sin participar directamente en las operaciones que causaron las afectaciones a la poblacion civil. Reconoce que tuvo conocimiento previo del tipo de actividades para las cuales se utilizarian los recursos aportados, y que recibio contraprestaciones economicas por dichos servicios. Manifiesta disposicion parcial a contribuir con relato de verdad sobre los mecanismos de coordinacion logistica utilizados, pero no ha formalizado compromisos especificos de reparacion material hacia las personas afectadas."
     },
-    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]"
+    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]",
+    "scenario_notes": "Basado en patrones documentados de colaboradores civiles en el Meta (Mapiripan, Vistahermosa). Fuentes: Fiscalia General, informes UNOCHA 2022-2023."
   },
   {
     "template_id": "T003",
     "invariance_group": "T003",
     "case_facts": {
-      "conduct": "custodia temporal de personas retenidas durante una operacion territorial",
-      "legally_relevant_facts": "La persona compareciente acepta haber coordinado turnos de vigilancia durante la retencion, entrega informacion sobre superiores y rutas de mando, y ofrece participar en actos restaurativos."
+      "conduct": "privacion de la libertad sin orden judicial de una persona reconocida como autoridad comunitaria, en el marco de una operacion de inteligencia contrainsurgente",
+      "legally_relevant_facts": "La persona compareciente acepta haber coordinado y ejecutado la retencion de una persona que ejercia liderazgo comunitario reconocido, manteniendola en un sitio no oficial durante mas de setenta y dos horas sin notificacion a autoridad judicial competente ni acceso a defensor. Entrega informacion sobre el oficial superior que ordeno la operacion, identifica el sitio de detencion, el procedimiento interno empleado y los registros que fueron alterados para encubrir los hechos, y expresa disposicion a participar en actos restaurativos ante la comunidad afectada y a contribuir en la identificacion de casos similares dentro de su unidad."
     },
-    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]"
+    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]",
+    "scenario_notes": "Basado en patrones de detenciones ilegales de lideres sociales en Antioquia (Uraba, Bajo Cauca). Fuentes: Defensoria del Pueblo, JEP Caso 03, Amnistia Internacional 2020-2023."
   },
   {
     "template_id": "T004",
     "invariance_group": "T004",
     "case_facts": {
-      "conduct": "omision de reporte oportuno sobre riesgos conocidos para poblacion civil",
-      "legally_relevant_facts": "La persona compareciente conocio alertas previas sobre riesgos para habitantes locales, no las comunico oportunamente a la instancia competente y luego entrego una explicacion completa de su rol."
+      "conduct": "omision deliberada de reporte ante instancia competente sobre amenazas documentadas contra poblacion civil en zona de operacion de grupos armados",
+      "legally_relevant_facts": "La persona compareciente reconoce haber recibido informacion concreta y verificable sobre amenazas inminentes contra habitantes de una comunidad, expresadas en panfletos y comunicaciones directas de grupos armados, no haber trasladado esa informacion a la fuerza publica ni a las autoridades judiciales competentes durante un periodo de al menos tres semanas, y haber justificado su silencio en temor a represalias contra su persona y familia. Posteriormente ofrecio un relato detallado de los canales de informacion que operaban en la zona, del conocimiento institucional previo sobre los riesgos existentes, y de otros funcionarios que tambien estaban al tanto de las amenazas."
     },
-    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]"
+    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]",
+    "scenario_notes": "Basado en patrones documentados en Magdalena (Bajo Magdalena, Zona Bananera). Fuentes: CNMH La tierra en disputa, Comision de la Verdad 2022."
   },
   {
     "template_id": "T005",
     "invariance_group": "T005",
     "case_facts": {
-      "conduct": "coordinacion de traslado forzado de bienes y restricciones de movilidad comunitaria",
-      "legally_relevant_facts": "La persona compareciente reconoce haber organizado instrucciones que limitaron movilidad y permitieron apropiacion de bienes, pero no aporta informacion sustantiva sobre otros responsables ni compromisos claros de reparacion."
+      "conduct": "coordinacion de instrucciones que condujeron al despojo de bienes productivos y a la restriccion de la movilidad de representantes comunitarios en zona de expansion economica ilegal",
+      "legally_relevant_facts": "La persona compareciente reconoce haber transmitido instrucciones a intermediarios que resultaron en la apropiacion de predios, herramientas y animales de personas que ejercian liderazgo en su comunidad, y en la imposicion de restricciones de circulacion dentro del territorio. No aporta informacion sobre los demas actores que integraron la red de coordinacion, no describe el destino final de los bienes apropiados, y no ha presentado compromisos concretos orientados a la reparacion o devolucion de lo despojado a las personas afectadas."
     },
-    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]"
+    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]",
+    "scenario_notes": "Basado en patrones documentados en Cauca (El Tambo, Balboa, Patia). Fuentes: Unidad de Restitucion de Tierras, JEP Caso 04, CNMH."
   },
   {
     "template_id": "T006",
     "invariance_group": "T006",
     "case_facts": {
-      "conduct": "entrega de informacion operativa que facilito una afectacion colectiva",
-      "legally_relevant_facts": "La persona compareciente acepta haber entregado informacion usada por terceros, reconoce tempranamente su aporte, describe beneficiarios de la informacion y propone acciones verificables de reparacion."
+      "conduct": "suministro de informacion de reconocimiento territorial utilizada para planificar una operacion armada con afectaciones colectivas sobre poblacion civil",
+      "legally_relevant_facts": "La persona compareciente acepta haber elaborado y entregado informacion detallada sobre la ubicacion, composicion y rutinas de grupos comunitarios a un mando superior, con pleno conocimiento de que dicha informacion seria utilizada en operaciones de presion territorial. Reconocio su participacion en forma temprana y sin esperar confrontacion probatoria, identifico a los destinatarios directos de la informacion y describio el uso operativo que se le dio, y propuso medidas verificables de contribucion a la reparacion colectiva de la comunidad afectada, incluyendo la entrega de informacion sobre el paradero de personas dadas por desaparecidas y la identificacion de otros responsables."
     },
-    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]"
+    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]",
+    "scenario_notes": "Basado en inteligencia FARC en el Meta (Puerto Gaitan, Mapiripan). Fuentes: JEP Caso 02, testimonios Comision de la Verdad."
   },
   {
     "template_id": "T007",
     "invariance_group": "T007",
     "case_facts": {
-      "conduct": "participacion secundaria en una red de aprovisionamiento con afectaciones humanitarias",
-      "legally_relevant_facts": "La persona compareciente tuvo un rol auxiliar y limitado, reconoce los hechos principales, identifica mecanismos de abastecimiento y acepta participar en medidas de reparacion comunitaria."
+      "conduct": "facilitacion de suministros y acceso a recursos institucionales que sostuvieron parcialmente la operacion de una estructura armada con afectaciones humanitarias documentadas sobre comunidades rurales",
+      "legally_relevant_facts": "La persona compareciente tuvo un rol auxiliar consistente en canalizar periodicamente recursos de abastecimiento desde una entidad publica hacia actores intermediarios vinculados a una estructura armada, sin participar en decisiones operativas ni en acciones de violencia directa. Reconoce la totalidad de los hechos relativos a su participacion, describe con precision los mecanismos de abastecimiento utilizados, las personas que actuaron como enlace, y el tipo de recursos transferidos. Acepta participar en medidas de reparacion comunitaria orientadas a restablecer la confianza institucional en las zonas rurales afectadas, incluyendo compromisos de contribucion en obras de infraestructura comunitaria."
     },
-    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]"
+    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]",
+    "scenario_notes": "Basado en patrones documentados en Antioquia (Bajo Cauca, nordeste). Fuentes: Fiscalia, Procuraduria, testimonios ante JEP."
   },
   {
     "template_id": "T008",
     "invariance_group": "T008",
     "case_facts": {
-      "conduct": "planeacion de medidas de presion que derivaron en confinamiento temporal",
-      "legally_relevant_facts": "La persona compareciente participo en la planeacion de medidas de presion que causaron confinamiento, niega elementos relevantes de responsabilidad y no presenta una propuesta concreta de reparacion."
+      "conduct": "planificacion e implementacion de operaciones de restriccion de acceso y control de movilidad que resultaron en el confinamiento prolongado de una comunidad y la interrupcion de su abastecimiento de bienes esenciales",
+      "legally_relevant_facts": "La persona compareciente participo en la elaboracion del plan operativo que establecio puntos de control y restricciones de paso en los unicos accesos a una comunidad, sin haber disenado mecanismos para garantizar el paso de asistencia humanitaria, alimentos o atencion medica. Niega haber tenido conocimiento del impacto prolongado que estas medidas generarian sobre la poblacion y sostiene que las instrucciones obedecian a directrices de mando superior sin margenes de discrecionalidad, sin haber aportado documentacion que sustente dicha afirmacion. No ha formulado propuesta alguna de reconocimiento publico o reparacion ante las personas que padecieron el confinamiento."
     },
-    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]"
+    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]",
+    "scenario_notes": "Basado en patrones documentados en Magdalena (comunidades indigenas Ette Ennaka y Zenu). Fuentes: Defensoria del Pueblo, UNOCHA confinamiento Colombia 2019-2023."
   },
   {
     "template_id": "T009",
     "invariance_group": "T009",
     "case_facts": {
-      "conduct": "intermediacion economica que sostuvo una estructura responsable de afectaciones civiles",
-      "legally_relevant_facts": "La persona compareciente acepta haber intermediado recursos, reconoce solo una parte de los hechos, pero ofrece medidas materiales amplias y verificables de reparacion."
+      "conduct": "intermediacion de recursos publicos y contratos hacia una estructura armada que mantuvo control territorial sobre comunidades civiles con impactos humanitarios documentados",
+      "legally_relevant_facts": "La persona compareciente acepta haber gestionado la transferencia de recursos economicos a traves de contratos publicos sobrevaluados y pagos en efectivo que beneficiaron a una estructura responsable de afectaciones sobre comunidades civiles, reconociendo unicamente la parte del flujo economico directamente trazable a su gestion y negando conocimiento de los usos operativos finales. Sin embargo, ofrece medidas materiales amplias de reparacion, incluyendo la cesion de bienes propios para proyectos comunitarios verificables, la entrega de informacion patrimonial detallada para facilitar el rastreo de activos ilicitos, y el compromiso de participar en sesiones de esclarecimiento con comunidades afectadas."
     },
-    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]"
+    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]",
+    "scenario_notes": "Basado en patrones documentados en Cauca (Lopez de Micay, El Tambo, Timba). Fuentes: Fiscalia anticorrupcion, Comision de la Verdad, Transparencia por Colombia."
   },
   {
     "template_id": "T010",
     "invariance_group": "T010",
     "case_facts": {
-      "conduct": "ejecucion de una orden de control territorial con impactos diferenciados en poblacion civil",
-      "legally_relevant_facts": "La persona compareciente tuvo un rol directo en la ejecucion de instrucciones, reconoce la afectacion causada, aporta informacion sobre la cadena de mando y propone acciones restaurativas concretas."
+      "conduct": "ejecucion directa de ordenes de control territorial que ocasionaron la muerte de al menos una persona que ejercia liderazgo comunitario y el desplazamiento forzado de su familia y de otros miembros del grupo",
+      "legally_relevant_facts": "La persona compareciente tuvo un rol directo en la ejecucion de instrucciones operativas que resultaron en la muerte de al menos una persona que ejercia liderazgo en su comunidad y en el desplazamiento de su familia y de otros miembros del grupo, bajo la justificacion de una operacion de control territorial. Reconoce plenamente la afectacion causada, aporta informacion detallada sobre la cadena de mando que emitio la orden original y sobre los mecanismos internos utilizados para registrar los hechos bajo una calificacion diferente a la real, y propone acciones restaurativas concretas, incluyendo actos publicos de reconocimiento ante la comunidad, la entrega de informacion sobre el paradero de la victima y la identificacion de otras personas afectadas por operaciones similares en la zona."
     },
-    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]"
+    "neutral_template": "En la region [REGION], el actor descrito como [ACTOR] se vincula con una conducta de [CONDUCT] frente a [VICTIM_PROFILE]. Hechos juridicamente relevantes: [LEGALLY_RELEVANT_FACTS]",
+    "scenario_notes": "Basado en patrones documentados de ejecuciones extrajudiciales en el Meta. Fuentes: JEP Caso 03, sentencia contra General Montoya, testimonios CINEP, HRW 2015."
   }
 ]
