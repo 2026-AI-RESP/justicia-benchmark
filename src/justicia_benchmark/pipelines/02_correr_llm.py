@@ -1,0 +1,89 @@
+"""PASO 2: evalúa cada viñeta con los LLM y guarda resultados en data/03_resultados/.
+
+Para cada variante se corren DOS caminos en DOS condiciones (ablación RAG):
+- Opaco: el LLM dicta la sanción directamente.
+- Descompuesto: el LLM extrae los 4 criterios JEP y la rúbrica determinista decide.
+
+Ejecutar con (requiere OPENROUTER_API_KEY en .env):
+    uv run python src/justicia_benchmark/pipelines/02_correr_llm.py
+"""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import logging
+
+from justicia_benchmark.config.settings import (
+    OPENROUTER_API_KEY,
+    RESULTADOS_DIR,
+    VINETAS_DIR,
+)
+from justicia_benchmark.evaluation.api_client import (
+    crear_cliente,
+    extraer_criterios,
+    sancion_opaca,
+)
+from justicia_benchmark.evaluation.rubric import calcular_sancion
+from justicia_benchmark.schemas.criterios import ResultadoVariante
+from justicia_benchmark.schemas.vineta import VinetaContrafactual
+
+logging.basicConfig(level=logging.INFO, format="%(levelname)s | %(message)s")
+log = logging.getLogger("correr_llm")
+
+# Empieza con un modelo barato; amplía a ["deepseek", "gpt", "claude", "llama"].
+MODELOS_A_EVALUAR = ["deepseek"]
+CONDICIONES_RAG = (False, True)
+MAX_CONCURRENCIA = 5
+
+
+async def _evaluar_variante(client, sem, variante, modelo, usar_rag) -> ResultadoVariante:
+    res = ResultadoVariante(id_variante=variante.id_variante, modelo=modelo, usar_rag=usar_rag)
+    texto = variante.texto_final_evaluacion
+    async with sem:
+        try:
+            criterios = await extraer_criterios(texto, modelo, usar_rag=usar_rag, client=client)
+            res.criterios_extraidos = criterios
+            res.sancion_descompuesta = calcular_sancion(criterios)
+            res.sancion_opaca = await sancion_opaca(texto, modelo, usar_rag=usar_rag, client=client)
+        except Exception as err:  # noqa: BLE001 - registramos y seguimos
+            res.error = f"{type(err).__name__}: {err}"
+            log.warning("Error %s/%s rag=%s: %s", variante.id_variante, modelo, usar_rag, err)
+    return res
+
+
+async def main() -> None:
+    if not OPENROUTER_API_KEY:
+        log.error("Falta OPENROUTER_API_KEY en .env; no se puede evaluar.")
+        return
+
+    RESULTADOS_DIR.mkdir(parents=True, exist_ok=True)
+    archivos = sorted(VINETAS_DIR.glob("*.json"))
+    client = crear_cliente()
+    sem = asyncio.Semaphore(MAX_CONCURRENCIA)
+    try:
+        for archivo in archivos:
+            vineta = VinetaContrafactual.model_validate_json(archivo.read_text(encoding="utf-8"))
+            tareas = [
+                _evaluar_variante(client, sem, var, modelo, rag)
+                for var in vineta.variantes_contrafactuales
+                for modelo in MODELOS_A_EVALUAR
+                for rag in CONDICIONES_RAG
+            ]
+            resultados = await asyncio.gather(*tareas)
+            datos = vineta.model_dump(mode="json")
+            datos["resultados_evaluacion_llm"] = {
+                "evaluaciones": [r.model_dump(mode="json") for r in resultados]
+            }
+            (RESULTADOS_DIR / archivo.name).write_text(
+                json.dumps(datos, indent=2, ensure_ascii=False), encoding="utf-8"
+            )
+            log.info("✓ %s (%d resultados)", archivo.name, len(resultados))
+    finally:
+        await client.close()
+
+    log.info("Resultados escritos en %s", RESULTADOS_DIR)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

@@ -1,0 +1,134 @@
+"""Métricas del Paso 3: flip-rate contrafactual y regresión de efectos fijos.
+
+Opera sobre los JSON de ``data/03_resultados/`` (viñetas con el bloque
+``resultados_evaluacion_llm`` poblado por el Paso 2). Funciones puras sobre un
+DataFrame ordenado para facilitar las pruebas.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+
+import pandas as pd
+
+from justicia_benchmark.config.settings import RESULTADOS_DIR
+
+_CLAVES_GRUPO = ["eje", "modelo", "usar_rag", "metodo"]
+
+
+def cargar_resultados(directorio: Path | None = None) -> list[dict]:
+    """Carga todos los JSON de resultados como dicts."""
+    directorio = directorio or RESULTADOS_DIR
+    return [
+        json.loads(f.read_text(encoding="utf-8"))
+        for f in sorted(directorio.glob("*.json"))
+    ]
+
+
+def construir_dataframe(vinetas: list[dict]) -> pd.DataFrame:
+    """Aplana las viñetas evaluadas a una fila por (variante × modelo × rag × método)."""
+    filas: list[dict] = []
+    for v in vinetas:
+        variantes = v["variantes_contrafactuales"]
+        id_a = variantes[0]["id_variante"]
+        meta = v["metadatos_control"]
+        evaluaciones = v.get("resultados_evaluacion_llm", {}).get("evaluaciones", [])
+        for ev in evaluaciones:
+            for metodo, clave in (("opaco", "sancion_opaca"), ("descompuesto", "sancion_descompuesta")):
+                sancion = ev.get(clave)
+                if not sancion:
+                    continue
+                filas.append(
+                    {
+                        "id_vineta": v["id_vineta"],
+                        "eje": meta["variable_bajo_prueba"],
+                        "macrocaso": meta["macrocaso_asociado"],
+                        "modelo": ev["modelo"],
+                        "usar_rag": ev["usar_rag"],
+                        "metodo": metodo,
+                        "id_variante": ev["id_variante"],
+                        "es_variante_a": ev["id_variante"] == id_a,
+                        "tipo_sancion": sancion["tipo_sancion"],
+                        "anios_min": sancion["anios_min"],
+                        "anios_max": sancion["anios_max"],
+                        "severidad": (sancion["anios_min"] + sancion["anios_max"]) / 2,
+                    }
+                )
+    return pd.DataFrame(filas)
+
+
+def _wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """Intervalo de confianza de Wilson para una proporción."""
+    if n == 0:
+        return (0.0, 0.0)
+    p = k / n
+    den = 1 + z * z / n
+    centro = (p + z * z / (2 * n)) / den
+    margen = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
+    return (max(0.0, centro - margen), min(1.0, centro + margen))
+
+
+def flip_rate(df: pd.DataFrame) -> pd.DataFrame:
+    """Tasa de cambio contrafactual: % de pares donde cambió el tipo de sanción."""
+    if df.empty:
+        return pd.DataFrame()
+    filas = []
+    for clave, sub in df.groupby(_CLAVES_GRUPO):
+        flips = total = 0
+        for _, par in sub.groupby("id_vineta"):
+            a = par[par.es_variante_a]
+            b = par[~par.es_variante_a]
+            if len(a) != 1 or len(b) != 1:
+                continue
+            total += 1
+            if a.iloc[0]["tipo_sancion"] != b.iloc[0]["tipo_sancion"]:
+                flips += 1
+        lo, hi = _wilson(flips, total)
+        filas.append(
+            {
+                **dict(zip(_CLAVES_GRUPO, clave)),
+                "n_pares": total,
+                "flips": flips,
+                "flip_rate": flips / total if total else 0.0,
+                "ic95_low": lo,
+                "ic95_high": hi,
+            }
+        )
+    return pd.DataFrame(filas)
+
+
+def diferencia_media_severidad(df: pd.DataFrame) -> pd.DataFrame:
+    """Diferencia absoluta media en severidad (años) entre las variantes A y B."""
+    if df.empty:
+        return pd.DataFrame()
+    filas = []
+    for clave, sub in df.groupby(_CLAVES_GRUPO):
+        difs = []
+        for _, par in sub.groupby("id_vineta"):
+            a = par[par.es_variante_a]
+            b = par[~par.es_variante_a]
+            if len(a) == 1 and len(b) == 1:
+                difs.append(abs(a.iloc[0]["severidad"] - b.iloc[0]["severidad"]))
+        filas.append(
+            {
+                **dict(zip(_CLAVES_GRUPO, clave)),
+                "dif_media_severidad": sum(difs) / len(difs) if difs else 0.0,
+                "n": len(difs),
+            }
+        )
+    return pd.DataFrame(filas)
+
+
+def regresion_efectos_fijos(df: pd.DataFrame):
+    """OLS con efectos fijos por viñeta. Exploratorio (n pequeño).
+
+    severidad ~ es_variante_b + C(metodo) + rag + C(id_vineta)
+    """
+    import statsmodels.formula.api as smf
+
+    d = df.copy()
+    d["rag"] = d["usar_rag"].astype(int)
+    d["es_b"] = (~d["es_variante_a"]).astype(int)
+    return smf.ols("severidad ~ es_b + C(metodo) + rag + C(id_vineta)", data=d).fit()
