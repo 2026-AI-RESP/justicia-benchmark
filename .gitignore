@@ -216,3 +216,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# RAG semantic index cache (rebuilt on demand from data/rag_docs/)
+data/rag_docs/.index/

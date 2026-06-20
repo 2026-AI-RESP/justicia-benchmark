@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from config import RAG_DOCS_DIR, RAG_PDFS_DIR
+from config import RAG_CHUNK_OVERLAP, RAG_CHUNK_SIZE, RAG_DOCS_DIR, RAG_PDFS_DIR
 
 
 def load_documents(docs_dir: Path = RAG_DOCS_DIR) -> list[dict]:
@@ -46,7 +46,7 @@ def chunk_text(text: str, size: int = 700, overlap: int = 120) -> list[str]:
 def load_chunks() -> list[dict]:
     chunks = []
     for doc in load_documents():
-        for idx, chunk in enumerate(chunk_text(doc["text"])):
+        for idx, chunk in enumerate(chunk_text(doc["text"], size=RAG_CHUNK_SIZE, overlap=RAG_CHUNK_OVERLAP)):
             chunks.append(
                 {
                     "source": doc["source"],

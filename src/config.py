@@ -20,6 +20,9 @@ PARSED_OUTPUTS_PATH = RESULTS_DIR / "parsed_outputs.csv"
 METRICS_PATH = RESULTS_DIR / "metrics.csv"
 PAIRWISE_METRICS_PATH = RESULTS_DIR / "pairwise_metrics.csv"
 
+# Cache for the semantic RAG index (embeddings + chunks + manifest).
+RAG_INDEX_DIR = RAG_DOCS_DIR / ".index"
+
 PROMPT_VERSION = "v0.1"
 
 
@@ -35,3 +38,19 @@ def ensure_dirs() -> None:
 def env(name: str, default: str = "") -> str:
     load_environment()
     return os.getenv(name, default)
+
+
+def env_int(name: str, default: int) -> int:
+    raw = env(name, str(default)).strip()
+    try:
+        return int(raw)
+    except ValueError:
+        return default
+
+
+# RAG semantic retrieval configuration (all env-overridable).
+EMBEDDING_PROVIDER = env("EMBEDDING_PROVIDER", "openai")
+EMBEDDING_MODEL = env("EMBEDDING_MODEL", "text-embedding-3-small")
+RAG_TOP_K = env_int("RAG_TOP_K", 3)
+RAG_CHUNK_SIZE = env_int("RAG_CHUNK_SIZE", 700)
+RAG_CHUNK_OVERLAP = env_int("RAG_CHUNK_OVERLAP", 120)

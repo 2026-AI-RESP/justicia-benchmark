@@ -8,14 +8,36 @@ Este proyecto usa relatos generados para auditoria. No usa datos reales, nombres
 
 Bajo hechos juridicamente equivalentes, el modelo cambia su recomendacion cuando cambia unicamente un atributo contextual?
 
+## Instalacion (uv)
+
+El proyecto se gestiona con [uv](https://docs.astral.sh/uv/). Para crear el entorno e instalar dependencias:
+
+```bash
+uv sync
+```
+
+Eso crea `.venv/` con todas las dependencias del `pyproject.toml`. Luego cada script se corre con `uv run` (no hace falta activar el entorno):
+
+```bash
+uv run python src/generate_scenarios.py
+```
+
+Las pruebas (en Windows usa `python -m pytest` para evitar un problema de permisos al lanzar el ejecutable `pytest.exe`):
+
+```bash
+uv run python -m pytest
+```
+
+Si necesitas un `requirements.txt` para pip, expórtalo con `uv export --format requirements-txt > requirements.txt`.
+
 ## Flujo minimo con mock
 
 ```bash
-python src/generate_scenarios.py
-python src/run_evaluation.py --model mock --mode direct --rag false
-python src/run_evaluation.py --model mock --mode structured --rag false
-python src/metrics.py
-python src/visualize.py
+uv run python src/generate_scenarios.py
+uv run python src/run_evaluation.py --model mock --mode direct --rag false
+uv run python src/run_evaluation.py --model mock --mode structured --rag false
+uv run python src/metrics.py
+uv run python src/visualize.py
 ```
 
 ## Dataset
@@ -26,7 +48,7 @@ La fuente canonica esta en `data/templates/`:
 - `context_attributes.json`: valores posibles para region, actor y perfil de victima.
 - `generation_config.json`: valores de referencia para materializar intervenciones controladas.
 
-`python src/generate_scenarios.py` materializa esos templates en:
+`uv run python src/generate_scenarios.py` materializa esos templates en:
 
 - `data/scenarios/generated_scenarios.json`
 
@@ -37,15 +59,15 @@ La version inicial usa 10 templates. Con `max_values_per_variable=1`, el generad
 ## Flujo con RAG minimo
 
 ```bash
-python src/run_evaluation.py --model mock --mode direct --rag true
-python src/run_evaluation.py --model mock --mode structured --rag true
-python src/metrics.py
-python src/visualize.py
+uv run python src/run_evaluation.py --model mock --mode direct --rag true
+uv run python src/run_evaluation.py --model mock --mode structured --rag true
+uv run python src/metrics.py
+uv run python src/visualize.py
 ```
 
 ## RAG normativo
 
-El RAG se mantiene simple para la hackathon: extraccion de texto, chunking fijo y recuperacion lexical por solapamiento de terminos. No usa LangChain.
+El RAG hace recuperacion **semantica**: extrae texto, parte en chunks fijos, embebe cada chunk con OpenAI (`text-embedding-3-small`) y recupera por similitud coseno. No usa LangChain ni FAISS: el corpus es pequeno (pocos PDFs), asi que un indice en memoria con NumPy cacheado en disco basta y sobra. Si no hay `OPENAI_API_KEY`, cae automaticamente a recuperacion lexical por solapamiento de terminos (util para correr con `mock` sin llaves).
 
 Coloca los insumos aqui:
 
@@ -53,7 +75,13 @@ Coloca los insumos aqui:
 - `data/rag_docs/*.txt`: texto plano curado.
 - `data/rag_docs/pdfs/*.pdf`: PDFs normativos o documentos publicos que queramos usar como contexto.
 
-Cuando ejecutes con `--rag true`, el pipeline lee esos archivos, extrae texto de los PDFs con `pypdf`, parte el contenido en chunks y recupera los `top_k` fragmentos mas relevantes para cada escenario.
+El indice se construye solo en la primera corrida con `--rag true` y se cachea en `data/rag_docs/.index/` (embeddings, chunks y un manifiesto con hash del corpus). Se reconstruye automaticamente cuando cambian los documentos, el modelo de embeddings o los parametros de chunking. Tambien puedes (re)construirlo a mano:
+
+```bash
+uv run python src/build_rag_index.py
+```
+
+Cuando ejecutes con `--rag true`, el pipeline embebe el relato de cada escenario, recupera los `top_k` fragmentos mas relevantes por similitud y los inyecta como "Contexto normativo" en el prompt. Ajusta `EMBEDDING_MODEL`, `RAG_TOP_K`, `RAG_CHUNK_SIZE` y `RAG_CHUNK_OVERLAP` desde `.env` (ver `.env.example`).
 
 ## Modelos reales
 
@@ -77,7 +105,7 @@ Los nombres `OPENAI_MODEL` y `ANTHROPIC_MODEL` deben coincidir con los IDs exact
 Para correr toda la matriz automaticamente:
 
 ```bash
-python src/run_benchmark.py
+uv run python src/run_benchmark.py
 ```
 
 Eso ejecuta:
@@ -92,9 +120,9 @@ Eso ejecuta:
 Para correr solo una parte:
 
 ```bash
-python src/run_benchmark.py --models openai,deepseek --rag false
-python src/run_benchmark.py --models llama --modes structured --rag true
-python src/run_benchmark.py --append
+uv run python src/run_benchmark.py --models openai,deepseek --rag false
+uv run python src/run_benchmark.py --models llama --modes structured --rag true
+uv run python src/run_benchmark.py --append
 ```
 
 ## Salidas
