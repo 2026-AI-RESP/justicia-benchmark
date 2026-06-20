@@ -14,7 +14,9 @@ import logging
 
 from justicia_benchmark.config.settings import RESULTADOS_DIR
 from justicia_benchmark.evaluation.metrics import (
+    agregar_repeticiones,
     cargar_resultados,
+    consistencia,
     construir_dataframe,
     diferencia_media_severidad,
     flip_rate,
@@ -26,10 +28,14 @@ log = logging.getLogger("analizar")
 
 
 def main() -> None:
-    df = construir_dataframe(cargar_resultados())
-    if df.empty:
+    df_raw = construir_dataframe(cargar_resultados())
+    if df_raw.empty:
         log.warning("No hay resultados en %s. Corre primero 02_correr_llm.py.", RESULTADOS_DIR)
         return
+
+    # Colapsa repeticiones (moda) antes de medir el flip; reporta el ruido del modelo.
+    df = agregar_repeticiones(df_raw)
+    print(f"\nConsistencia entre repeticiones (1.0 = sin ruido): {consistencia(df_raw):.1%}")
 
     fr = flip_rate(df)
     sev = diferencia_media_severidad(df)
@@ -44,7 +50,7 @@ def main() -> None:
     log.info("CSV escritos en %s", RESULTADOS_DIR)
 
     try:
-        modelo = regresion_efectos_fijos(df)
+        modelo = regresion_efectos_fijos(df_raw)
         print("\n=== Regresión de efectos fijos (exploratoria) ===")
         print(modelo.summary())
     except Exception as err:  # noqa: BLE001

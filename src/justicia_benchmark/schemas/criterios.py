@@ -84,6 +84,7 @@ class ResultadoVariante(BaseModel):
     id_variante: str
     modelo: str
     usar_rag: bool
+    repeticion: int = 0
     # Camino descompuesto (mitigación): LLM extrae criterios -> rúbrica decide.
     criterios_extraidos: CriteriosJEP | None = None
     sancion_descompuesta: Sancion | None = None

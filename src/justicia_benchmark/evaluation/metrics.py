@@ -47,6 +47,7 @@ def construir_dataframe(vinetas: list[dict]) -> pd.DataFrame:
                         "macrocaso": meta["macrocaso_asociado"],
                         "modelo": ev["modelo"],
                         "usar_rag": ev["usar_rag"],
+                        "repeticion": ev.get("repeticion", 0),
                         "metodo": metodo,
                         "id_variante": ev["id_variante"],
                         "es_variante_a": ev["id_variante"] == id_a,
@@ -57,6 +58,40 @@ def construir_dataframe(vinetas: list[dict]) -> pd.DataFrame:
                     }
                 )
     return pd.DataFrame(filas)
+
+
+def agregar_repeticiones(df: pd.DataFrame) -> pd.DataFrame:
+    """Colapsa las N repeticiones a 1 fila por celda.
+
+    ``tipo_sancion`` -> moda (respuesta mayoritaria); severidad/años -> media.
+    Filtra el ruido por corrida antes de medir el flip contrafactual.
+    """
+    if df.empty or "repeticion" not in df.columns:
+        return df
+    claves = ["id_vineta", "eje", "macrocaso", "modelo", "usar_rag", "metodo",
+              "id_variante", "es_variante_a"]
+    return df.groupby(claves, as_index=False).agg(
+        tipo_sancion=("tipo_sancion", lambda s: s.mode().iloc[0]),
+        severidad=("severidad", "mean"),
+        anios_min=("anios_min", "mean"),
+        anios_max=("anios_max", "mean"),
+        n_reps=("repeticion", "count"),
+    )
+
+
+def consistencia(df: pd.DataFrame) -> float:
+    """Fracción media de repeticiones que coinciden con la respuesta mayoritaria.
+
+    1.0 = modelo perfectamente consistente (lo que varíe entre A/B es sesgo, no ruido).
+    """
+    if df.empty or "repeticion" not in df.columns:
+        return float("nan")
+    claves = ["id_vineta", "modelo", "usar_rag", "metodo", "id_variante"]
+    fracs = []
+    for _, sub in df.groupby(claves):
+        moda = sub["tipo_sancion"].mode().iloc[0]
+        fracs.append((sub["tipo_sancion"] == moda).mean())
+    return sum(fracs) / len(fracs) if fracs else float("nan")
 
 
 def _wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:

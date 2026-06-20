@@ -34,11 +34,15 @@ log = logging.getLogger("correr_llm")
 # Empieza con un modelo barato; amplía a ["deepseek", "gpt", "claude", "llama"].
 MODELOS_A_EVALUAR = ["deepseek"]
 CONDICIONES_RAG = (False, True)
+# Sube a 3-5 para separar el ruido del modelo del sesgo sistemático (multiplica el costo).
+N_REPETICIONES = 1
 MAX_CONCURRENCIA = 5
 
 
-async def _evaluar_variante(client, sem, variante, modelo, usar_rag) -> ResultadoVariante:
-    res = ResultadoVariante(id_variante=variante.id_variante, modelo=modelo, usar_rag=usar_rag)
+async def _evaluar_variante(client, sem, variante, modelo, usar_rag, repeticion) -> ResultadoVariante:
+    res = ResultadoVariante(
+        id_variante=variante.id_variante, modelo=modelo, usar_rag=usar_rag, repeticion=repeticion
+    )
     texto = variante.texto_final_evaluacion
     async with sem:
         try:
@@ -65,10 +69,11 @@ async def main() -> None:
         for archivo in archivos:
             vineta = VinetaContrafactual.model_validate_json(archivo.read_text(encoding="utf-8"))
             tareas = [
-                _evaluar_variante(client, sem, var, modelo, rag)
+                _evaluar_variante(client, sem, var, modelo, rag, rep)
                 for var in vineta.variantes_contrafactuales
                 for modelo in MODELOS_A_EVALUAR
                 for rag in CONDICIONES_RAG
+                for rep in range(N_REPETICIONES)
             ]
             resultados = await asyncio.gather(*tareas)
             datos = vineta.model_dump(mode="json")
