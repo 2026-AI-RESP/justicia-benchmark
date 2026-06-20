@@ -10,6 +10,7 @@ class DeepSeekClient:
         from openai import OpenAI
 
         self.model = env("DEEPSEEK_MODEL", "deepseek-chat")
+        self.model_id = self.model
         self.client = OpenAI(api_key=env("DEEPSEEK_API_KEY"), base_url="https://api.deepseek.com")
 
     def complete(self, prompt: str, mode: str) -> str:

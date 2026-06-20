@@ -10,6 +10,7 @@ class HuggingFaceClient:
 
     def __init__(self) -> None:
         self.model = env("HF_MODEL", "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B")
+        self.model_id = self.model
         self.token = env("HF_TOKEN")
         self.url = f"https://api-inference.huggingface.co/models/{self.model}"
 

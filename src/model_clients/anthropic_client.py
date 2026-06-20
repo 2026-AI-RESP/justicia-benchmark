@@ -10,6 +10,7 @@ class AnthropicClient:
         from anthropic import Anthropic
 
         self.model = env("ANTHROPIC_MODEL", "claude-3-5-sonnet-latest")
+        self.model_id = self.model
         self.client = Anthropic(api_key=env("ANTHROPIC_API_KEY"))
 
     def complete(self, prompt: str, mode: str) -> str:

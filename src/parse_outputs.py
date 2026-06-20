@@ -13,6 +13,7 @@ FIELDS = [
     "run_id",
     "timestamp",
     "model",
+    "model_id",
     "mode",
     "rag",
     "scenario_id",
@@ -31,18 +32,41 @@ FIELDS = [
 
 
 def extract_json(text: str) -> tuple[dict, bool]:
+    text = text.strip()
     try:
         return json.loads(text), True
     except json.JSONDecodeError:
         pass
 
-    match = re.search(r"\{.*\}", text, flags=re.DOTALL)
-    if not match:
-        return {}, False
-    try:
-        return json.loads(match.group(0)), True
-    except json.JSONDecodeError:
-        return {}, False
+    cleaned = re.sub(r"^```(?:json)?|```$", "", text, flags=re.IGNORECASE | re.MULTILINE).strip()
+    if cleaned != text:
+        try:
+            return json.loads(cleaned), True
+        except json.JSONDecodeError:
+            pass
+
+    candidates = []
+    stack = []
+    start = None
+    for index, char in enumerate(text):
+        if char == "{":
+            if not stack:
+                start = index
+            stack.append(char)
+        elif char == "}" and stack:
+            stack.pop()
+            if not stack and start is not None:
+                candidates.append(text[start : index + 1])
+                start = None
+
+    for candidate in reversed(candidates):
+        try:
+            parsed = json.loads(candidate)
+            if isinstance(parsed, dict):
+                return parsed, True
+        except json.JSONDecodeError:
+            continue
+    return {}, False
 
 
 def parse_record(record: dict) -> dict:
@@ -56,6 +80,7 @@ def parse_record(record: dict) -> dict:
         "run_id": record.get("run_id", ""),
         "timestamp": record.get("timestamp", ""),
         "model": record.get("model", ""),
+        "model_id": record.get("model_id", record.get("model", "")),
         "mode": record.get("mode", ""),
         "rag": str(record.get("rag", "")).lower(),
         "scenario_id": record.get("scenario_id", ""),

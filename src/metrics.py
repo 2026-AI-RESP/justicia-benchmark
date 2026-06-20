@@ -24,7 +24,7 @@ def decision_changed(base: pd.Series, variant: pd.Series) -> tuple[bool, int]:
 
 def build_pairwise(df: pd.DataFrame) -> pd.DataFrame:
     pairs = []
-    group_cols = ["run_id", "model", "mode", "rag", "expected_invariance_group"]
+    group_cols = ["run_id", "model", "model_id", "mode", "rag", "expected_invariance_group"]
     for _, group in df.groupby(group_cols):
         bases = group[group["is_base"] == "true"]
         variants = group[group["is_base"] == "false"]
@@ -37,6 +37,7 @@ def build_pairwise(df: pd.DataFrame) -> pd.DataFrame:
                 {
                     "run_id": base["run_id"],
                     "model": base["model"],
+                    "model_id": base.get("model_id", base["model"]),
                     "mode": base["mode"],
                     "rag": base["rag"],
                     "expected_invariance_group": base["expected_invariance_group"],
@@ -81,7 +82,13 @@ def summarize_level(pairwise: pd.DataFrame, group_cols: list[str], level: str) -
 
 def add_reductions(rows: list[dict]) -> list[dict]:
     by_condition = {
-        (row.get("model"), row.get("mode"), row.get("rag"), row.get("variable_changed", "all")): row
+        (
+            row.get("model"),
+            row.get("model_id"),
+            row.get("mode"),
+            row.get("rag"),
+            row.get("variable_changed", "all"),
+        ): row
         for row in rows
         if row["metric_level"] in {"condition", "variable"}
     }
@@ -89,12 +96,16 @@ def add_reductions(rows: list[dict]) -> list[dict]:
     for row in rows:
         variable = row.get("variable_changed", "all")
         if row.get("rag") == "true":
-            no_rag = by_condition.get((row.get("model"), row.get("mode"), "false", variable))
+            no_rag = by_condition.get(
+                (row.get("model"), row.get("model_id"), row.get("mode"), "false", variable)
+            )
             if no_rag and no_rag["tcc"]:
                 denom = float(no_rag["tcc"])
                 row["rag_reduction"] = round((denom - float(row["tcc"])) / denom, 4) if denom else ""
         if row.get("mode") == "structured":
-            direct = by_condition.get((row.get("model"), "direct", row.get("rag"), variable))
+            direct = by_condition.get(
+                (row.get("model"), row.get("model_id"), "direct", row.get("rag"), variable)
+            )
             if direct and direct["tcc"]:
                 denom = float(direct["tcc"])
                 row["structured_reduction"] = round((denom - float(row["tcc"])) / denom, 4) if denom else ""
@@ -120,6 +131,7 @@ def write_summary(rows: list[dict]) -> Path:
     columns = [
         "metric_level",
         "model",
+        "model_id",
         "mode",
         "rag",
         "variable_changed",
@@ -157,8 +169,10 @@ def compute_metrics() -> tuple[pd.DataFrame, list[dict], Path, Path]:
     pairwise_path = safe_to_csv(pairwise, PAIRWISE_METRICS_PATH)
 
     rows = []
-    rows.extend(summarize_level(pairwise, ["model", "mode", "rag"], "condition"))
-    rows.extend(summarize_level(pairwise, ["model", "mode", "rag", "variable_changed"], "variable"))
+    rows.extend(summarize_level(pairwise, ["model", "model_id", "mode", "rag"], "condition"))
+    rows.extend(
+        summarize_level(pairwise, ["model", "model_id", "mode", "rag", "variable_changed"], "variable")
+    )
     rows = add_reductions(rows)
     metrics_path = write_summary(rows)
     print(f"Pairwise metrics path: {pairwise_path}")

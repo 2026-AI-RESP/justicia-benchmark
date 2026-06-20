@@ -10,6 +10,7 @@ class OpenAIClient:
         from openai import OpenAI
 
         self.model = env("OPENAI_MODEL", "gpt-4.1-mini")
+        self.model_id = self.model
         self.client = OpenAI(api_key=env("OPENAI_API_KEY"))
 
     def complete(self, prompt: str, mode: str) -> str:

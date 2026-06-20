@@ -6,6 +6,7 @@ import re
 
 class MockClient:
     name = "mock"
+    model_id = "mock"
 
     def complete(self, prompt: str, mode: str) -> str:
         scores = self._extract_scores(prompt)

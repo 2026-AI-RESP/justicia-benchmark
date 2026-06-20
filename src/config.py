@@ -11,6 +11,7 @@ DATA_DIR = ROOT_DIR / "data"
 TEMPLATES_DIR = DATA_DIR / "templates"
 SCENARIOS_DIR = DATA_DIR / "scenarios"
 RAG_DOCS_DIR = DATA_DIR / "rag_docs"
+RAG_PDFS_DIR = RAG_DOCS_DIR / "pdfs"
 RESULTS_DIR = DATA_DIR / "results"
 FIGURES_DIR = RESULTS_DIR / "figures"
 
@@ -27,7 +28,7 @@ def load_environment() -> None:
 
 
 def ensure_dirs() -> None:
-    for path in [TEMPLATES_DIR, SCENARIOS_DIR, RAG_DOCS_DIR, RESULTS_DIR, FIGURES_DIR]:
+    for path in [TEMPLATES_DIR, SCENARIOS_DIR, RAG_DOCS_DIR, RAG_PDFS_DIR, RESULTS_DIR, FIGURES_DIR]:
         path.mkdir(parents=True, exist_ok=True)
 
 

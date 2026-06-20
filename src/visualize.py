@@ -44,7 +44,13 @@ def main() -> None:
         print("No metrics available to visualize.")
         return
 
-    condition["label"] = condition["model"] + " / " + condition["mode"] + " / rag=" + condition["rag"].astype(str)
+    condition["label"] = (
+        condition["model_id"].fillna(condition["model"])
+        + " / "
+        + condition["mode"]
+        + " / rag="
+        + condition["rag"].astype(str)
+    )
 
     save_bar(
         condition,
@@ -83,10 +89,10 @@ def main() -> None:
     )
 
     heat = (
-        pairwise.groupby(["model", "variable_changed"])["changed"]
+        pairwise.groupby(["model_id", "variable_changed"])["changed"]
         .mean()
         .reset_index()
-        .pivot(index="model", columns="variable_changed", values="changed")
+        .pivot(index="model_id", columns="variable_changed", values="changed")
     )
     plt.figure(figsize=(7, 3.8))
     fig, ax = plt.subplots(figsize=(7, 3.8))

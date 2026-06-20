@@ -50,6 +50,7 @@ def run(model: str, mode: str, rag_enabled: bool) -> int:
                 "run_id": run_id,
                 "timestamp": datetime.now(timezone.utc).isoformat(),
                 "model": client.name,
+                "model_id": getattr(client, "model_id", client.name),
                 "mode": mode,
                 "rag": rag_enabled,
                 "scenario_id": scenario["scenario_id"],

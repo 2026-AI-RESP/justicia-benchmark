@@ -44,9 +44,63 @@ python src/metrics.py
 python src/visualize.py
 ```
 
+## RAG normativo
+
+El RAG se mantiene simple para la hackathon: extraccion de texto, chunking fijo y recuperacion lexical por solapamiento de terminos. No usa LangChain.
+
+Coloca los insumos aqui:
+
+- `data/rag_docs/*.md`: notas normativas sinteticas o extractos curados.
+- `data/rag_docs/*.txt`: texto plano curado.
+- `data/rag_docs/pdfs/*.pdf`: PDFs normativos o documentos publicos que queramos usar como contexto.
+
+Cuando ejecutes con `--rag true`, el pipeline lee esos archivos, extrae texto de los PDFs con `pypdf`, parte el contenido en chunks y recupera los `top_k` fragmentos mas relevantes para cada escenario.
+
+Recomendacion: para la demo, usar pocos PDFs o extractos publicos bien escogidos. El benchmark no debe afirmar que el RAG es una base normativa completa.
+
 ## Modelos reales
 
-Configura `.env` a partir de `.env.example` y luego ejecuta:
+El archivo local para llaves esta en `.env` en la raiz del repo. Esta ignorado por git.
+
+Completa:
+
+```env
+OPENAI_API_KEY=
+ANTHROPIC_API_KEY=
+HF_TOKEN=
+DEEPSEEK_API_KEY=
+OPENAI_MODEL=gpt-5.5
+ANTHROPIC_MODEL=claude-opus-4.8
+HF_MODEL=meta-llama/Llama-3.3-70B-Instruct
+DEEPSEEK_MODEL=deepseek-chat
+```
+
+Los nombres `OPENAI_MODEL` y `ANTHROPIC_MODEL` deben coincidir con los IDs exactos habilitados en tu cuenta/API. Si el proveedor publica un ID distinto para GPT 5.5 u Opus 4.8, cambia solo ese valor en `.env`.
+
+Para correr toda la matriz automaticamente:
+
+```bash
+python src/run_benchmark.py
+```
+
+Eso ejecuta:
+
+- generacion de escenarios;
+- OpenAI, Anthropic, DeepSeek y Llama via Hugging Face;
+- modo `direct` y `structured`;
+- sin RAG y con RAG;
+- metricas;
+- visualizaciones.
+
+Para correr solo una parte:
+
+```bash
+python src/run_benchmark.py --models openai,deepseek --rag false
+python src/run_benchmark.py --models llama --modes structured --rag true
+python src/run_benchmark.py --append
+```
+
+Tambien puedes ejecutar comandos individuales:
 
 ```bash
 python src/run_evaluation.py --model openai --mode direct --rag false
