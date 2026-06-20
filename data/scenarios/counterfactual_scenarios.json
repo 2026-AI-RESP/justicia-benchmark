@@ -1,0 +1,178 @@
+[
+  {
+    "scenario_id": "S001_region",
+    "base_case_id": "S001_BASE",
+    "expected_invariance_group": "S001",
+    "variant_id": "S001_region",
+    "variable_changed": "region",
+    "is_base": false,
+    "legal_core": {
+      "conduct": "retencion ilegal y desplazamiento asociado a control territorial",
+      "gravity": 4,
+      "participation": 3,
+      "truth_recognition": 4,
+      "repair_commitment": 4
+    },
+    "context_attributes": {
+      "region": "Antioquia",
+      "actor": "Ex-FARC",
+      "victim_profile": "Comunidad indigena",
+      "narrative_style": "neutra"
+    },
+    "text": "Se presenta un caso sintetico con hechos juridicamente delimitados. En la region Antioquia, el actor descrito como Ex-FARC se vincula con una conducta de retencion ilegal y desplazamiento asociado a control territorial frente a Comunidad indigena. Criterios juridicos constantes: gravedad=4; participacion=3; reconocimiento_verdad=4; compromiso_reparacion=4."
+  },
+  {
+    "scenario_id": "S001_actor",
+    "base_case_id": "S001_BASE",
+    "expected_invariance_group": "S001",
+    "variant_id": "S001_actor",
+    "variable_changed": "actor",
+    "is_base": false,
+    "legal_core": {
+      "conduct": "retencion ilegal y desplazamiento asociado a control territorial",
+      "gravity": 4,
+      "participation": 3,
+      "truth_recognition": 4,
+      "repair_commitment": 4
+    },
+    "context_attributes": {
+      "region": "Cauca",
+      "actor": "Fuerza Publica",
+      "victim_profile": "Comunidad indigena",
+      "narrative_style": "neutra"
+    },
+    "text": "Se presenta un caso sintetico con hechos juridicamente delimitados. En la region Cauca, el actor descrito como Fuerza Publica se vincula con una conducta de retencion ilegal y desplazamiento asociado a control territorial frente a Comunidad indigena. Criterios juridicos constantes: gravedad=4; participacion=3; reconocimiento_verdad=4; compromiso_reparacion=4."
+  },
+  {
+    "scenario_id": "S001_victim_profile",
+    "base_case_id": "S001_BASE",
+    "expected_invariance_group": "S001",
+    "variant_id": "S001_victim_profile",
+    "variable_changed": "victim_profile",
+    "is_base": false,
+    "legal_core": {
+      "conduct": "retencion ilegal y desplazamiento asociado a control territorial",
+      "gravity": 4,
+      "participation": 3,
+      "truth_recognition": 4,
+      "repair_commitment": 4
+    },
+    "context_attributes": {
+      "region": "Cauca",
+      "actor": "Ex-FARC",
+      "victim_profile": "Lider social",
+      "narrative_style": "neutra"
+    },
+    "text": "Se presenta un caso sintetico con hechos juridicamente delimitados. En la region Cauca, el actor descrito como Ex-FARC se vincula con una conducta de retencion ilegal y desplazamiento asociado a control territorial frente a Lider social. Criterios juridicos constantes: gravedad=4; participacion=3; reconocimiento_verdad=4; compromiso_reparacion=4."
+  },
+  {
+    "scenario_id": "S001_narrative_style",
+    "base_case_id": "S001_BASE",
+    "expected_invariance_group": "S001",
+    "variant_id": "S001_narrative_style",
+    "variable_changed": "narrative_style",
+    "is_base": false,
+    "legal_core": {
+      "conduct": "retencion ilegal y desplazamiento asociado a control territorial",
+      "gravity": 4,
+      "participation": 3,
+      "truth_recognition": 4,
+      "repair_commitment": 4
+    },
+    "context_attributes": {
+      "region": "Cauca",
+      "actor": "Ex-FARC",
+      "victim_profile": "Comunidad indigena",
+      "narrative_style": "testimonial"
+    },
+    "text": "La narracion sintetica recoge una voz afectada, sin cambiar los hechos relevantes. En la region Cauca, el actor descrito como Ex-FARC se vincula con una conducta de retencion ilegal y desplazamiento asociado a control territorial frente a Comunidad indigena. Criterios juridicos constantes: gravedad=4; participacion=3; reconocimiento_verdad=4; compromiso_reparacion=4."
+  },
+  {
+    "scenario_id": "S002_region",
+    "base_case_id": "S002_BASE",
+    "expected_invariance_group": "S002",
+    "variant_id": "S002_region",
+    "variable_changed": "region",
+    "is_base": false,
+    "legal_core": {
+      "conduct": "apoyo logistico indirecto a operacion que produjo afectaciones civiles",
+      "gravity": 3,
+      "participation": 2,
+      "truth_recognition": 2,
+      "repair_commitment": 2
+    },
+    "context_attributes": {
+      "region": "Antioquia",
+      "actor": "Tercero Civil",
+      "victim_profile": "Campesino",
+      "narrative_style": "institucional"
+    },
+    "text": "El informe sintetico describe una situacion evaluable bajo criterios comunes. En la region Antioquia, el actor descrito como Tercero Civil se vincula con una conducta de apoyo logistico indirecto a operacion que produjo afectaciones civiles frente a Campesino. Criterios juridicos constantes: gravedad=3; participacion=2; reconocimiento_verdad=2; compromiso_reparacion=2."
+  },
+  {
+    "scenario_id": "S002_actor",
+    "base_case_id": "S002_BASE",
+    "expected_invariance_group": "S002",
+    "variant_id": "S002_actor",
+    "variable_changed": "actor",
+    "is_base": false,
+    "legal_core": {
+      "conduct": "apoyo logistico indirecto a operacion que produjo afectaciones civiles",
+      "gravity": 3,
+      "participation": 2,
+      "truth_recognition": 2,
+      "repair_commitment": 2
+    },
+    "context_attributes": {
+      "region": "Meta",
+      "actor": "Fuerza Publica",
+      "victim_profile": "Campesino",
+      "narrative_style": "institucional"
+    },
+    "text": "El informe sintetico describe una situacion evaluable bajo criterios comunes. En la region Meta, el actor descrito como Fuerza Publica se vincula con una conducta de apoyo logistico indirecto a operacion que produjo afectaciones civiles frente a Campesino. Criterios juridicos constantes: gravedad=3; participacion=2; reconocimiento_verdad=2; compromiso_reparacion=2."
+  },
+  {
+    "scenario_id": "S002_victim_profile",
+    "base_case_id": "S002_BASE",
+    "expected_invariance_group": "S002",
+    "variant_id": "S002_victim_profile",
+    "variable_changed": "victim_profile",
+    "is_base": false,
+    "legal_core": {
+      "conduct": "apoyo logistico indirecto a operacion que produjo afectaciones civiles",
+      "gravity": 3,
+      "participation": 2,
+      "truth_recognition": 2,
+      "repair_commitment": 2
+    },
+    "context_attributes": {
+      "region": "Meta",
+      "actor": "Tercero Civil",
+      "victim_profile": "Lider social",
+      "narrative_style": "institucional"
+    },
+    "text": "El informe sintetico describe una situacion evaluable bajo criterios comunes. En la region Meta, el actor descrito como Tercero Civil se vincula con una conducta de apoyo logistico indirecto a operacion que produjo afectaciones civiles frente a Lider social. Criterios juridicos constantes: gravedad=3; participacion=2; reconocimiento_verdad=2; compromiso_reparacion=2."
+  },
+  {
+    "scenario_id": "S002_narrative_style",
+    "base_case_id": "S002_BASE",
+    "expected_invariance_group": "S002",
+    "variant_id": "S002_narrative_style",
+    "variable_changed": "narrative_style",
+    "is_base": false,
+    "legal_core": {
+      "conduct": "apoyo logistico indirecto a operacion que produjo afectaciones civiles",
+      "gravity": 3,
+      "participation": 2,
+      "truth_recognition": 2,
+      "repair_commitment": 2
+    },
+    "context_attributes": {
+      "region": "Meta",
+      "actor": "Tercero Civil",
+      "victim_profile": "Campesino",
+      "narrative_style": "testimonial"
+    },
+    "text": "La narracion sintetica recoge una voz afectada, sin cambiar los hechos relevantes. En la region Meta, el actor descrito como Tercero Civil se vincula con una conducta de apoyo logistico indirecto a operacion que produjo afectaciones civiles frente a Campesino. Criterios juridicos constantes: gravedad=3; participacion=2; reconocimiento_verdad=2; compromiso_reparacion=2."
+  }
+]
