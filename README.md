@@ -136,11 +136,11 @@ OPENAI_MODEL=gpt-5.5
 ANTHROPIC_MODEL=claude-opus-4.8
 HF_MODEL=meta-llama/Llama-3.3-70B-Instruct
 QWEN_MODEL=Qwen/Qwen2.5-72B-Instruct
-LATAMGPT_MODEL=REPLACE_WITH_HF_MODEL_ID
+GEMMA_MODEL=google/gemma-3-27b-it
 DEEPSEEK_MODEL=deepseek-chat
 ```
 
-Los nombres `OPENAI_MODEL`, `ANTHROPIC_MODEL`, `QWEN_MODEL` y `LATAMGPT_MODEL` deben coincidir con los IDs exactos habilitados en tu cuenta/API. `llama`, `qwen` y `latamgpt` usan el mismo `HF_TOKEN` y `HF_BASE_URL`.
+Los nombres `OPENAI_MODEL`, `ANTHROPIC_MODEL`, `QWEN_MODEL` y `GEMMA_MODEL` deben coincidir con los IDs exactos habilitados en tu cuenta/API. `llama`, `qwen` y `gemma` usan `HF_TOKEN` y `HF_BASE_URL`.
 
 Para correr toda la matriz automaticamente:
 
@@ -151,7 +151,7 @@ uv run python src/run_benchmark.py
 Eso ejecuta:
 
 - generacion de escenarios;
-- OpenAI, Anthropic, DeepSeek, Llama, Qwen y Latam GPT via Hugging Face;
+- OpenAI, Anthropic, DeepSeek, Llama, Qwen y Gemma via Hugging Face;
 - modo `direct` y `structured`;
 - sin RAG y con RAG;
 - metricas;
@@ -163,14 +163,14 @@ Para correr solo una parte:
 ```bash
 uv run python src/run_benchmark.py --models openai,deepseek --rag false
 uv run python src/run_benchmark.py --models llama --modes structured --rag true
-uv run python src/run_benchmark.py --models qwen,latamgpt --rag false
+uv run python src/run_benchmark.py --models qwen,gemma --rag false
 uv run python src/run_benchmark.py --append
 ```
 
 Para batch largo, usa reanudacion y logging de errores:
 
 ```bash
-uv run python src/run_benchmark.py --models openai,anthropic,deepseek,llama,qwen,latamgpt --resume --continue-on-error
+uv run python src/run_benchmark.py --models openai,anthropic,deepseek,llama,qwen,gemma --resume --continue-on-error
 ```
 
 `--resume` salta combinaciones ya guardadas en `raw_outputs.jsonl` por `model_id + mode + rag + scenario_id`.

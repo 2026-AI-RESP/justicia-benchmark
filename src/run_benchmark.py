@@ -20,9 +20,7 @@ MODEL_ENV_REQUIREMENTS = {
     "llama": ["HF_TOKEN", "HF_MODEL"],
     "huggingface": ["HF_TOKEN", "HF_MODEL"],
     "qwen": ["HF_TOKEN", "QWEN_MODEL"],
-    "latamgpt": ["HF_TOKEN", "LATAMGPT_MODEL"],
-    "latam-gpt": ["HF_TOKEN", "LATAMGPT_MODEL"],
-    "latam": ["HF_TOKEN", "LATAMGPT_MODEL"],
+    "gemma": ["HF_TOKEN", "GEMMA_MODEL"],
 }
 
 GENERATED_RESULT_FILES = [
@@ -48,7 +46,7 @@ def run_command(args: list[str], continue_on_error: bool = False) -> bool:
 
 def selected_models(value: str) -> list[str]:
     if value.strip().lower() == "all":
-        return ["openai", "anthropic", "deepseek", "llama", "qwen", "latamgpt"]
+        return ["openai", "anthropic", "deepseek", "llama", "qwen", "gemma"]
     return [item.strip().lower() for item in value.split(",") if item.strip()]
 
 
@@ -98,7 +96,7 @@ def main() -> None:
     parser.add_argument(
         "--models",
         default="all",
-        help="all or comma list: openai,anthropic,deepseek,llama,qwen,latamgpt",
+        help="all or comma list: openai,anthropic,deepseek,llama,qwen,gemma",
     )
     parser.add_argument("--modes", default="direct,structured", help="comma list: direct,structured")
     parser.add_argument("--rag", default="both", help="both, true, or false")

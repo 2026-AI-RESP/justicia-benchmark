@@ -23,8 +23,12 @@ def get_client(model: str):
         )
     if model == "qwen":
         return HuggingFaceClient(model_env="QWEN_MODEL", name="qwen")
-    if model in {"latamgpt", "latam-gpt", "latam"}:
-        return HuggingFaceClient(model_env="LATAMGPT_MODEL", name="latamgpt")
+    if model == "gemma":
+        return HuggingFaceClient(
+            model_env="GEMMA_MODEL",
+            name="gemma",
+            default_model="google/gemma-3-27b-it",
+        )
     if model == "deepseek":
         return DeepSeekClient()
     raise ValueError(f"Unsupported model: {model}")
