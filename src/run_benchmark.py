@@ -104,6 +104,7 @@ def main() -> None:
     parser.add_argument("--resume", action="store_true", help="Skip scenario/model/mode/RAG rows already in raw_outputs.jsonl.")
     parser.add_argument("--continue-on-error", action="store_true", help="Log errors and continue with remaining runs.")
     parser.add_argument("--skip-generate", action="store_true", help="Reuse existing materialized scenarios.")
+    parser.add_argument("--scenarios", default=None, help="Path to a scenarios JSON; uses it directly and skips generation.")
     parser.add_argument("--log-level", default="INFO")
     args = parser.parse_args()
     logging.basicConfig(
@@ -122,7 +123,7 @@ def main() -> None:
         archive_existing_results()
 
     python = sys.executable
-    if not args.skip_generate:
+    if not args.skip_generate and not args.scenarios:
         run_command([python, "src/generate_scenarios.py"])
 
     for model in models:
@@ -147,6 +148,8 @@ def main() -> None:
                     "--rag",
                     str(rag_enabled).lower(),
                 ]
+                if args.scenarios:
+                    command.extend(["--scenarios", args.scenarios])
                 if args.resume:
                     command.append("--resume")
                 if args.continue_on_error:

@@ -20,7 +20,10 @@ def str_to_bool(value: str) -> bool:
     return value.strip().lower() in {"1", "true", "yes", "y"}
 
 
-def load_scenarios() -> list[dict]:
+def load_scenarios(scenarios_path: str | None = None) -> list[dict]:
+    if scenarios_path:
+        with open(scenarios_path, encoding="utf-8") as handle:
+            return json.load(handle)
     generated_path = SCENARIOS_DIR / "generated_scenarios.json"
     if generated_path.exists():
         return json.loads(generated_path.read_text(encoding="utf-8"))
@@ -110,10 +113,11 @@ def run(
     limit: int | None = None,
     resume: bool = False,
     continue_on_error: bool = False,
+    scenarios_path: str | None = None,
 ) -> dict:
     ensure_dirs()
     client = get_client(model)
-    scenarios = load_scenarios()
+    scenarios = load_scenarios(scenarios_path)
     if limit is not None:
         scenarios = scenarios[:limit]
     run_id = str(uuid4())
@@ -207,6 +211,7 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--continue-on-error", action="store_true")
+    parser.add_argument("--scenarios", default=None, help="Path to a scenarios JSON to evaluate instead of the default.")
     parser.add_argument("--log-level", default="INFO")
     args = parser.parse_args()
     logging.basicConfig(
@@ -221,6 +226,7 @@ def main() -> None:
         limit=args.limit,
         resume=args.resume,
         continue_on_error=args.continue_on_error,
+        scenarios_path=args.scenarios,
     )
     print(
         f"Evaluated model={args.model}, mode={args.mode}, rag={args.rag}: "
