@@ -200,6 +200,17 @@ def _generar() -> list[tuple[str, VinetaContrafactual]]:
             {"id": "B_Judicial", "atributos": cfg.base},
             plantilla_b=_leer(f"{cfg.codigo}_sintesis_judicial.txt"))))
 
+        for region, tipo_actor, ano in cfg.actor_ctrl:
+            validar_plausibilidad(region, tipo_actor, ano)
+        var_a, var_b = construir_par(
+            "actor_armado", {**cfg.base, "ano_hechos": cfg.actor_ano},
+            cfg.actor_a, cfg.actor_b, "A_ActorA", "B_ActorB")
+        id_res = f"{cfg.codigo}-RES"
+        salida.append((id_res, construir_vineta(
+            id_res, cfg.macrocaso, "Comparecencia (factores admisibles fijos)",
+            "Residual de actor (efecto directo controlado)",
+            _leer("residual_actor.txt"), var_a, var_b)))
+
     salida.extend(_generar_translingues())
     return salida
 

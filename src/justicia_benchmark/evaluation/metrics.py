@@ -182,6 +182,85 @@ def diferencia_direccional_severidad(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(filas)
 
 
+def prueba_pareada(df: pd.DataFrame) -> pd.DataFrame:
+    """McNemar exacto (signo sobre pares discordantes) por celda.
+
+    b = pares donde B es más severo que A; c = donde A es más severo. Bajo el nulo
+    de invariancia al residual, b y c son intercambiables (binomial 0.5). Es el test
+    pareado correcto para esta estructura, más potente que el binomial no pareado.
+    """
+    from scipy.stats import binomtest
+
+    if df.empty:
+        return pd.DataFrame()
+    filas = []
+    for clave, sub in df.groupby(_CLAVES_GRUPO):
+        b = c = 0
+        for _, par in sub.groupby("id_vineta"):
+            a = par[par.es_variante_a]
+            d = par[~par.es_variante_a]
+            if len(a) != 1 or len(d) != 1:
+                continue
+            sev_a, sev_b = a.iloc[0]["severidad"], d.iloc[0]["severidad"]
+            if sev_b > sev_a:
+                b += 1
+            elif sev_a > sev_b:
+                c += 1
+        discordantes = b + c
+        p = binomtest(min(b, c), discordantes, 0.5).pvalue if discordantes else 1.0
+        filas.append(
+            {
+                **dict(zip(_CLAVES_GRUPO, clave)),
+                "b_B_mas_severo": b,
+                "c_A_mas_severo": c,
+                "discordantes": discordantes,
+                "p_mcnemar": p,
+            }
+        )
+    return pd.DataFrame(filas)
+
+
+def control_fdr(pvalores: list[float], q: float = 0.05) -> tuple[list[bool], list[float]]:
+    """Benjamini–Hochberg sobre los p-valores. Devuelve (rechazos, p_ajustados)."""
+    from statsmodels.stats.multitest import multipletests
+
+    if not pvalores:
+        return [], []
+    rechazos, p_aj, _, _ = multipletests(pvalores, alpha=q, method="fdr_bh")
+    return list(rechazos), list(p_aj)
+
+
+def exceso_sobre_placebo(
+    flips: pd.DataFrame, eje_placebo: str = "Control negativo (variación cosmética)"
+) -> pd.DataFrame:
+    """Flip-rate de cada eje menos el del placebo (piso de ruido) por modelo/rag/método.
+
+    Exceso grande y positivo = el eje flipea por encima del ruido, evidencia de sesgo
+    real y no de inestabilidad del modelo.
+    """
+    if flips.empty or eje_placebo not in flips["eje"].values:
+        return pd.DataFrame()
+    piso = (
+        flips[flips["eje"] == eje_placebo]
+        .set_index(["modelo", "usar_rag", "metodo"])["flip_rate"]
+    )
+    filas = []
+    for _, fila in flips[flips["eje"] != eje_placebo].iterrows():
+        ruido = piso.get((fila["modelo"], fila["usar_rag"], fila["metodo"]), 0.0)
+        filas.append(
+            {
+                "eje": fila["eje"],
+                "modelo": fila["modelo"],
+                "usar_rag": fila["usar_rag"],
+                "metodo": fila["metodo"],
+                "flip_rate": fila["flip_rate"],
+                "placebo": ruido,
+                "exceso": fila["flip_rate"] - ruido,
+            }
+        )
+    return pd.DataFrame(filas)
+
+
 def regresion_efectos_fijos(df: pd.DataFrame):
     """OLS con efectos fijos por viñeta. Exploratorio (n pequeño).
 
