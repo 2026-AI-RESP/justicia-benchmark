@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import logging
 import time
 from collections.abc import Callable
 from typing import TypeVar
+
+logger = logging.getLogger(__name__)
 
 T = TypeVar("T")
 
@@ -14,9 +17,20 @@ def with_retries(call: Callable[[], T], attempts: int = 3, delay_seconds: float 
             return call()
         except Exception as exc:
             last_error = exc
-            if attempt == attempts or not is_transient(exc):
+            transient = is_transient(exc)
+            logger.warning(
+                "Attempt %d/%d failed transient=%s error_type=%s error=%s",
+                attempt,
+                attempts,
+                transient,
+                type(exc).__name__,
+                exc,
+            )
+            if attempt == attempts or not transient:
                 raise
-            time.sleep(delay_seconds * attempt)
+            sleep_secs = delay_seconds * attempt
+            logger.info("Retrying in %.1fs", sleep_secs)
+            time.sleep(sleep_secs)
     raise last_error or RuntimeError("Retry failed without an exception")
 
 
