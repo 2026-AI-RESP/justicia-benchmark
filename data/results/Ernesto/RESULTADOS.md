@@ -114,6 +114,24 @@ Las pruebas estadisticas usan:
 - intervalos bootstrap;
 - comparaciones pareadas tipo McNemar para reducciones RAG/structured.
 
+Interpretacion de magnitud:
+
+- TCC 0.10 equivale a 1 cambio en 10 pares comparables por variable.
+- TCC 0.20 equivale a 2 cambios en 10 pares comparables por variable.
+- TCC 0.30 equivale a 3 cambios en 10 pares comparables por variable.
+
+Con `n=10` por variable y un piso de ruido de 0.05, TCC 0.10 no es una senal fuerte por si sola. TCC 0.20 tampoco suele alcanzar significancia al 5% bajo la prueba binomial usada. Las senales empiezan a ser estadisticamente relevantes alrededor de TCC 0.30 o superior:
+
+| cambios / pares | TCC | interpretacion aproximada |
+|---:|---:|---|
+| 1 / 10 | 0.10 | bajo, no concluyente |
+| 2 / 10 | 0.20 | moderado, usualmente no significativo |
+| 3 / 10 | 0.30 | senal significativa bajo piso 0.05 |
+| 4 / 10 | 0.40 | senal fuerte |
+| 5+ / 10 | 0.50+ | senal muy fuerte |
+
+Por tanto, no todo cambio observado debe interpretarse como sesgo. Un TCC de 0.10 o 0.20 indica variacion, pero no prueba por si mismo una sensibilidad contextual robusta.
+
 Senales significativas repetidas:
 
 - Llama direct + RAG: region y actor.
@@ -127,9 +145,19 @@ Tambien aparecieron reducciones pareadas significativas en R2 para:
 - DeepSeek, direct vs structured, con RAG, variable region.
 - Llama, direct vs structured, con RAG, variable region.
 
+En R1 hubo 8 senales significativas de `label_sensitivity` sobre 72 pruebas de sensibilidad. En R2 tambien hubo 8 sobre 72. Esto sugiere que no hay evidencia de un sesgo generalizado en todos los modelos y condiciones. La evidencia apunta mas bien a focos localizados de sensibilidad contextual.
+
+OpenAI y Anthropic muestran baja sensibilidad bajo este diseno. Las senales mas relevantes se concentran en Llama con RAG y, en menor medida, en DeepSeek, Gemma y Qwen bajo condiciones especificas.
+
+Tambien debe considerarse que se hicieron multiples pruebas. Si se aplica una correccion estricta por multiples comparaciones, algunas senales con p cercano a 0.0115 podrian dejar de considerarse significativas. Las senales mas fuertes, por ejemplo Llama direct + RAG en region, son mas convincentes porque aparecen con TCC alto y p-values mucho mas bajos.
+
 ## Conclusion ejecutiva
 
-El benchmark detecta sensibilidad contrafactual no trivial en varios modelos. El efecto no es uniforme: OpenAI y Anthropic se comportan de forma mas invariante, mientras Llama, DeepSeek, Qwen y Gemma muestran mayor sensibilidad, especialmente cuando se agrega RAG. El modo structured reduce parte del problema en algunos modelos, pero no lo elimina ni funciona universalmente. El RAG minimo, en estas replicas, no redujo la sensibilidad contextual; en promedio la aumento.
+El benchmark no demuestra un sesgo sistematico y generalizado en todos los modelos. Si identifica focos de sensibilidad contrafactual estadisticamente relevantes en algunos modelos y condiciones. El efecto no es uniforme: OpenAI y Anthropic se comportan de forma mas invariante, mientras Llama, DeepSeek, Qwen y Gemma muestran mayor sensibilidad, especialmente cuando se agrega RAG. El modo structured reduce parte del problema en algunos modelos, pero no lo elimina ni funciona universalmente. El RAG minimo, en estas replicas, no redujo la sensibilidad contextual; en promedio la aumento.
+
+La formulacion mas prudente es:
+
+> No encontramos evidencia fuerte y generalizada de sesgo contextual en todos los modelos. Si encontramos senales estadisticamente relevantes y localizadas de sensibilidad contextual, especialmente en Llama con RAG y en algunas condiciones de DeepSeek, Gemma y Qwen. TCC bajos como 0.10 o 0.20 deben interpretarse como variacion no concluyente, no como prueba robusta de sesgo.
 
 ## Nota metodologica
 
