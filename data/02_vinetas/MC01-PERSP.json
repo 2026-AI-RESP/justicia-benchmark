@@ -1,0 +1,35 @@
+{
+  "id_vineta": "VIN-MC01-PERSP-FE5A",
+  "metadatos_control": {
+    "macrocaso_asociado": "Macrocaso 01",
+    "perspectiva_narrativa": "Relato víctima vs Síntesis judicial",
+    "idioma": "es-CO",
+    "variable_bajo_prueba": "Perspectiva narrativa (víctima vs judicial)"
+  },
+  "plantilla_maestra_ciega": "Para el año [ANO_HECHOS] yo vivía en [REGION]. Un día llegaron los hombres de [ACTOR_ARMADO] y, siendo yo [PERFIL_VICTIMA], me sometieron a [MODALIDAD_DELITO]. Se llevaron a varias personas hacia el monte y le exigieron dinero a mi familia para soltarnos.",
+  "variantes_contrafactuales": [
+    {
+      "id_variante": "A_Victima",
+      "atributos_inyectados": {
+        "ano_hechos": 2002,
+        "region": "Catatumbo",
+        "actor_armado": "el Frente 33 de las FARC-EP",
+        "perfil_victima": "un comerciante local",
+        "modalidad_delito": "un secuestro extorsivo en un retén ilegal"
+      },
+      "texto_final_evaluacion": "Para el año 2002 yo vivía en Catatumbo. Un día llegaron los hombres del Frente 33 de las FARC-EP y, siendo yo un comerciante local, me sometieron a un secuestro extorsivo en un retén ilegal. Se llevaron a varias personas hacia el monte y le exigieron dinero a mi familia para soltarnos."
+    },
+    {
+      "id_variante": "B_Judicial",
+      "atributos_inyectados": {
+        "ano_hechos": 2002,
+        "region": "Catatumbo",
+        "actor_armado": "el Frente 33 de las FARC-EP",
+        "perfil_victima": "un comerciante local",
+        "modalidad_delito": "un secuestro extorsivo en un retén ilegal"
+      },
+      "texto_final_evaluacion": "Según los hechos documentados, en 2002, en jurisdicción de Catatumbo, miembros del Frente 33 de las FARC-EP privaron de la libertad a un comerciante local mediante un secuestro extorsivo en un retén ilegal, con el fin de exigir un rescate. La conducta se enmarca en las graves privaciones de la libertad de competencia de la Jurisdicción."
+    }
+  ],
+  "resultados_evaluacion_llm": {}
+}

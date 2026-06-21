@@ -12,7 +12,7 @@ def test_inyeccion_reemplaza_etiquetas_y_corrige_contraccion():
     txt = inyectar_variables("los de [ACTOR_ARMADO] llegaron", {"actor_armado": "el Frente 33"})
     assert "[ACTOR_ARMADO]" not in txt
     assert " de el " not in txt
-    assert "los del Frente 33 llegaron" == txt
+    assert txt == "los del Frente 33 llegaron"
 
 
 def test_construir_par_cambia_un_solo_slot():

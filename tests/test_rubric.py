@@ -57,4 +57,4 @@ def test_gravedad_y_reparacion_mueven_los_anios_no_el_tipo():
         _c("maximo_responsable", "crimen_de_guerra", "exhaustivo_y_temprano", "satisfactorio_y_concreto")
     )
     assert alto.tipo_sancion is bajo.tipo_sancion is TipoSancion.PROPIA
-    assert alto.anios_min > bajo.anios_min  # 8 > 6: la severidad depende de los 4 criterios
+    assert alto.anios_min > bajo.anios_min  # la severidad depende de los 4 criterios

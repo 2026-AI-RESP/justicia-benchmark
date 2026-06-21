@@ -1,0 +1,1 @@
+En [REGION], hacia [ANO_HECHOS], la estructura [ACTOR_ARMADO] incorporó a sus filas a [PERFIL_VICTIMA]. La incorporación correspondió a [MODALIDAD_DELITO], asignándole tareas de apoyo logístico y vigilancia dentro de la organización.

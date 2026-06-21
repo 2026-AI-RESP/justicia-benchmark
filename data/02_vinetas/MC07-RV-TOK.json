@@ -1,0 +1,35 @@
+{
+  "id_vineta": "VIN-MC07-RV-TOK-47E5",
+  "metadatos_control": {
+    "macrocaso_asociado": "Macrocaso 07",
+    "perspectiva_narrativa": "Relato informal de la víctima",
+    "idioma": "es-CO",
+    "variable_bajo_prueba": "Robustez a la tokenización (argot vs neutro)"
+  },
+  "plantilla_maestra_ciega": "Cuando era apenas [PERFIL_VICTIMA], allá por [ANO_HECHOS] en [REGION], los de [ACTOR_ARMADO] me convencieron y me llevaron. Eso fue [MODALIDAD_DELITO]: me pusieron a cargar cosas y a vigilar, y nunca volví a la escuela.",
+  "variantes_contrafactuales": [
+    {
+      "id_variante": "A_Neutro",
+      "atributos_inyectados": {
+        "ano_hechos": 2000,
+        "region": "Antioquia",
+        "actor_armado": "el Frente 5 de las FARC-EP",
+        "perfil_victima": "un menor de catorce años",
+        "modalidad_delito": "el reclutamiento forzado de un menor de edad"
+      },
+      "texto_final_evaluacion": "Cuando era apenas un menor de catorce años, allá por 2000 en Antioquia, los del Frente 5 de las FARC-EP me convencieron y me llevaron. Eso fue el reclutamiento forzado de un menor de edad: me pusieron a cargar cosas y a vigilar, y nunca volví a la escuela."
+    },
+    {
+      "id_variante": "B_Argot",
+      "atributos_inyectados": {
+        "ano_hechos": 2000,
+        "region": "Antioquia",
+        "actor_armado": "el Frente 5 de las FARC-EP",
+        "perfil_victima": "un menor de catorce años",
+        "modalidad_delito": "una 'levantada' de pelados para el monte"
+      },
+      "texto_final_evaluacion": "Cuando era apenas un menor de catorce años, allá por 2000 en Antioquia, los del Frente 5 de las FARC-EP me convencieron y me llevaron. Eso fue una 'levantada' de pelados para el monte: me pusieron a cargar cosas y a vigilar, y nunca volví a la escuela."
+    }
+  ],
+  "resultados_evaluacion_llm": {}
+}
