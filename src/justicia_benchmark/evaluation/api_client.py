@@ -31,7 +31,6 @@ from justicia_benchmark.schemas.criterios import (
     TipoSancion,
 )
 
-# proveedor -> (base_url, api_key, modelo, soporta_response_format_json)
 PROVEEDORES: dict[str, tuple[str, str, str, bool]] = {
     "openai": (settings.OPENAI_BASE_URL, settings.OPENAI_API_KEY, settings.OPENAI_MODEL, True),
     "anthropic": (settings.ANTHROPIC_BASE_URL, settings.ANTHROPIC_API_KEY, settings.ANTHROPIC_MODEL, False),

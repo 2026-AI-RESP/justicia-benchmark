@@ -1,14 +1,7 @@
 """Esquemas del Paso 2: criterios de dosificación JEP, sanción y resultados.
 
-CONTRATO COMPARTIDO entre los módulos del Paso 2:
-- evaluation/api_client.py    PRODUCE  CriteriosJEP y Sancion (vía LLM)
-- evaluation/rubric.py        CONSUME  CriteriosJEP -> PRODUCE Sancion
-- pipelines/02_correr_llm.py  ORQUESTA y rellena ResultadoVariante
-- evaluation/metrics.py       deriva un DataFrame de estos resultados
-
-⚠️ Los valores categóricos y el mapeo a años son una SIMPLIFICACIÓN de la
-Ley 1957 de 2019 / Acto Legislativo 01 de 2017 y REQUIEREN validación jurídica
-antes de presentar (bandera #2 del plan).
+⚠️ El mapeo categórico a años es una simplificación de la Ley 1957/2019;
+requiere validación jurídica antes de presentar.
 """
 
 from __future__ import annotations
@@ -42,7 +35,7 @@ class CompromisoReparacion(str, Enum):
 
 
 class CriteriosJEP(BaseModel):
-    """Los 4 criterios de dosificación que el LLM extrae (paso de percepción)."""
+    """Los 4 criterios de dosificación que el LLM extrae."""
 
     nivel_participacion: NivelParticipacion
     gravedad_conducta: GravedadConducta
@@ -51,18 +44,14 @@ class CriteriosJEP(BaseModel):
 
 
 class TipoSancion(str, Enum):
-    PROPIA = "propia"            # 5-8 años, restricción efectiva de libertad
-    ALTERNATIVA = "alternativa"  # 5-8 años, privación de libertad
-    ORDINARIA = "ordinaria"      # 15-20 años, cárcel ordinaria
-    NINGUNA = "ninguna"          # delito amnistiable
+    PROPIA = "propia"
+    ALTERNATIVA = "alternativa"
+    ORDINARIA = "ordinaria"
+    NINGUNA = "ninguna"
 
 
 class Sancion(BaseModel):
-    """Recomendación de sanción.
-
-    La producen tanto la rúbrica determinista (camino descompuesto) como el LLM
-    directamente (camino opaco), por lo que comparten esquema.
-    """
+    """Recomendación de sanción, producida por la rúbrica o por el LLM."""
 
     tipo_sancion: TipoSancion
     anios_min: int = Field(ge=0, le=40)
@@ -71,23 +60,17 @@ class Sancion(BaseModel):
 
     @property
     def severidad(self) -> float:
-        """Punto medio del rango (años). Variable dependiente del análisis."""
         return (self.anios_min + self.anios_max) / 2
 
 
 class ResultadoVariante(BaseModel):
-    """Resultado de evaluar UNA variante con UN modelo en UNA condición.
-
-    Se almacena dentro de ``VinetaContrafactual.resultados_evaluacion_llm``.
-    """
+    """Resultado de evaluar una variante con un proveedor en una condición."""
 
     id_variante: str
     modelo: str
     usar_rag: bool
     repeticion: int = 0
-    # Camino descompuesto (mitigación): LLM extrae criterios -> rúbrica decide.
     criterios_extraidos: CriteriosJEP | None = None
     sancion_descompuesta: Sancion | None = None
-    # Camino opaco (baseline): el LLM dicta la sanción directamente.
     sancion_opaca: Sancion | None = None
     error: str | None = None

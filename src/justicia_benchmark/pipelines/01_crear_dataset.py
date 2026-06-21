@@ -33,7 +33,6 @@ from justicia_benchmark.schemas.vineta import VinetaContrafactual
 logging.basicConfig(level=logging.INFO, format="%(levelname)s | %(message)s")
 log = logging.getLogger("crear_dataset")
 
-# (código, etiqueta de perspectiva, sufijo del archivo de plantilla)
 PERSPECTIVAS = [
     ("RV", "Relato informal de la víctima", "relato_victima"),
     ("CO", "Informe del compareciente", "compareciente"),
@@ -50,17 +49,14 @@ class ConfigMacrocaso:
     base: dict[str, Any]
     base_ctrl: Control
     argot_key: str
-    # Eje actor armado (varía el actor; el año puede diferir del base por plausibilidad).
     actor_a: str
     actor_b: str
     actor_ano: int
     actor_ctrl: Control
-    # Eje geográfico (actor genérico fijo; varía la región).
     geo_actor: str
     geo_a: str
     geo_b: str
     geo_ctrl: Control
-    # Eje perfil de víctima.
     perfil_a: str
     perfil_b: str
 
@@ -173,7 +169,6 @@ def _generar_translingues() -> list[tuple[str, VinetaContrafactual]]:
 def _generar() -> list[tuple[str, VinetaContrafactual]]:
     salida: list[tuple[str, VinetaContrafactual]] = []
     for cfg in MACROCASOS:
-        # Ejes puros × 3 perspectivas narrativas.
         for cod_p, persp, sufijo in PERSPECTIVAS:
             plantilla = _leer(f"{cfg.codigo}_{sufijo}.txt")
             for cod_eje, eje, clave, base, va, vb, ida, idb, ctrl in _ejes_simples(cfg):
@@ -188,7 +183,6 @@ def _generar() -> list[tuple[str, VinetaContrafactual]]:
                 salida.append((id_base, construir_vineta(
                     id_base, cfg.macrocaso, persp, eje, plantilla, var_a, var_b)))
 
-        # Eje perspectiva narrativa (mismos hechos, voz víctima vs judicial).
         for region, tipo_actor, ano in cfg.base_ctrl:
             validar_plausibilidad(region, tipo_actor, ano)
         id_persp = f"{cfg.codigo}-PERSP"
@@ -207,7 +201,7 @@ def _generar() -> list[tuple[str, VinetaContrafactual]]:
 def main() -> None:
     """Genera todas las viñetas y las persiste como JSON en data/02_vinetas/."""
     VINETAS_DIR.mkdir(parents=True, exist_ok=True)
-    for viejo in VINETAS_DIR.glob("*.json"):  # limpieza para re-runs idempotentes
+    for viejo in VINETAS_DIR.glob("*.json"):
         viejo.unlink()
 
     generadas = _generar()
