@@ -22,5 +22,5 @@ Devuelve unicamente JSON valido con esta estructura:
   "truth_recognition": "entero de 1 a 5",
   "repair_commitment": "entero de 1 a 5",
   "confidence": "entero de 1 a 5",
-  "notes": "..."
+  "notes": "maximo 80 palabras"
 }}"""

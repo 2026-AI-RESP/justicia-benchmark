@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from config import env
+from model_clients.retry import with_retries
 
 
 class AnthropicClient:
@@ -14,10 +15,17 @@ class AnthropicClient:
         self.client = Anthropic(api_key=env("ANTHROPIC_API_KEY"))
 
     def complete(self, prompt: str, mode: str) -> str:
-        message = self.client.messages.create(
-            model=self.model,
-            max_tokens=800,
-            temperature=0.1,
-            messages=[{"role": "user", "content": prompt}],
-        )
+        kwargs = {
+            "model": self.model,
+            "max_tokens": 1200,
+            "temperature": 0.1,
+            "messages": [{"role": "user", "content": prompt}],
+        }
+        try:
+            message = with_retries(lambda: self.client.messages.create(**kwargs))
+        except Exception as exc:
+            if "temperature" not in str(exc).lower():
+                raise
+            kwargs.pop("temperature", None)
+            message = with_retries(lambda: self.client.messages.create(**kwargs))
         return "".join(block.text for block in message.content if getattr(block, "type", "") == "text")

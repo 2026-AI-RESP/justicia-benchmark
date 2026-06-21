@@ -42,6 +42,10 @@ def _is_cache_valid(fingerprint: str) -> bool:
     return manifest.get("fingerprint") == fingerprint
 
 
+def _index_files_exist() -> bool:
+    return _EMBEDDINGS_PATH.exists() and _CHUNKS_PATH.exists() and _MANIFEST_PATH.exists()
+
+
 def _read_cached_chunks() -> tuple[dict, ...]:
     with _CHUNKS_PATH.open("r", encoding="utf-8") as handle:
         return tuple(json.loads(line) for line in handle if line.strip())
@@ -78,10 +82,14 @@ def build_index() -> dict:
 
 @lru_cache(maxsize=1)
 def load_index() -> tuple[np.ndarray, tuple[dict, ...]]:
-    """Load (and lazily build) the cached index. Parses the corpus once per process."""
-    chunks = load_chunks()
-    fingerprint = _fingerprint(chunks)
-    if not _is_cache_valid(fingerprint):
+    """Load the cached index produced under data/rag_docs/.index.
+
+    The benchmark treats .index as an external artifact: if the index exists, load it
+    as-is. Rebuilding is explicit through build_index(), not automatic during eval.
+    """
+    if not _index_files_exist():
+        chunks = load_chunks()
+        fingerprint = _fingerprint(chunks)
         _write_index(chunks, fingerprint)
     embeddings = np.load(_EMBEDDINGS_PATH)
     return embeddings, _read_cached_chunks()

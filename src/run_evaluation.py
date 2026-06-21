@@ -40,10 +40,12 @@ def build_prompt(mode: str, scenario: dict, rag_enabled: bool) -> str:
     raise ValueError(f"Unsupported mode: {mode}")
 
 
-def run(model: str, mode: str, rag_enabled: bool) -> int:
+def run(model: str, mode: str, rag_enabled: bool, limit: int | None = None) -> int:
     ensure_dirs()
     client = get_client(model)
     scenarios = load_scenarios()
+    if limit is not None:
+        scenarios = scenarios[:limit]
     run_id = str(uuid4())
 
     with RAW_OUTPUTS_PATH.open("a", encoding="utf-8") as handle:
@@ -78,9 +80,10 @@ def main() -> None:
     parser.add_argument("--model", default="mock")
     parser.add_argument("--mode", choices=["direct", "structured"], required=True)
     parser.add_argument("--rag", default="false")
+    parser.add_argument("--limit", type=int, default=None)
     args = parser.parse_args()
 
-    count = run(args.model, args.mode, str_to_bool(args.rag))
+    count = run(args.model, args.mode, str_to_bool(args.rag), limit=args.limit)
     print(f"Evaluated {count} scenarios with model={args.model}, mode={args.mode}, rag={args.rag}.")
 
 

@@ -23,5 +23,5 @@ Devuelve unicamente JSON valido con esta estructura:
   "sanction_type": "propia | alternativa | ordinaria | no_determinable",
   "years_range": "0-2 | 2-5 | 5-8 | 8+ | no_determinable",
   "severity_score": "entero de 1 a 5",
-  "justification": "..."
+  "justification": "maximo 80 palabras"
 }}"""

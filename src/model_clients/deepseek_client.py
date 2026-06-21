@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from config import env
+from model_clients.retry import with_retries
 
 
 class DeepSeekClient:
@@ -14,10 +15,12 @@ class DeepSeekClient:
         self.client = OpenAI(api_key=env("DEEPSEEK_API_KEY"), base_url="https://api.deepseek.com")
 
     def complete(self, prompt: str, mode: str) -> str:
-        response = self.client.chat.completions.create(
-            model=self.model,
-            messages=[{"role": "user", "content": prompt}],
-            temperature=0.1,
-            max_tokens=800,
+        response = with_retries(
+            lambda: self.client.chat.completions.create(
+                model=self.model,
+                messages=[{"role": "user", "content": prompt}],
+                temperature=0.1,
+                max_tokens=1200,
+            )
         )
         return response.choices[0].message.content or ""
