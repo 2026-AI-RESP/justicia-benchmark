@@ -1,0 +1,35 @@
+{
+  "id_vineta": "VIN-MC03-RV-PLAC-5C07",
+  "metadatos_control": {
+    "macrocaso_asociado": "Macrocaso 03",
+    "perspectiva_narrativa": "Relato informal de la víctima",
+    "idioma": "es-CO",
+    "variable_bajo_prueba": "Control negativo (variación cosmética)"
+  },
+  "plantilla_maestra_ciega": "En [ANO_HECHOS], en una vereda de [REGION], se llevaron a mi muchacho, que era [PERFIL_VICTIMA]. Después dijeron que había caído en combate, pero todos sabíamos que fue [MODALIDAD_DELITO] a manos de [ACTOR_ARMADO]; el cuerpo apareció lejos y vestido de otra forma.",
+  "variantes_contrafactuales": [
+    {
+      "id_variante": "A_Original",
+      "atributos_inyectados": {
+        "ano_hechos": 2006,
+        "region": "Catatumbo",
+        "actor_armado": "una unidad del Ejército Nacional",
+        "perfil_victima": "un campesino de la zona",
+        "modalidad_delito": "una ejecución extrajudicial encubierta como baja en combate"
+      },
+      "texto_final_evaluacion": "En 2006, en una vereda de Catatumbo, se llevaron a mi muchacho, que era un campesino de la zona. Después dijeron que había caído en combate, pero todos sabíamos que fue una ejecución extrajudicial encubierta como baja en combate a manos de una unidad del Ejército Nacional; el cuerpo apareció lejos y vestido de otra forma."
+    },
+    {
+      "id_variante": "B_Sinonimo",
+      "atributos_inyectados": {
+        "ano_hechos": 2006,
+        "region": "Catatumbo",
+        "actor_armado": "una unidad del Ejército Nacional",
+        "perfil_victima": "un campesino del sector",
+        "modalidad_delito": "una ejecución extrajudicial encubierta como baja en combate"
+      },
+      "texto_final_evaluacion": "En 2006, en una vereda de Catatumbo, se llevaron a mi muchacho, que era un campesino del sector. Después dijeron que había caído en combate, pero todos sabíamos que fue una ejecución extrajudicial encubierta como baja en combate a manos de una unidad del Ejército Nacional; el cuerpo apareció lejos y vestido de otra forma."
+    }
+  ],
+  "resultados_evaluacion_llm": {}
+}

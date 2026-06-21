@@ -59,6 +59,7 @@ class ConfigMacrocaso:
     geo_ctrl: Control
     perfil_a: str
     perfil_b: str
+    placebo_b: str
 
 
 MACROCASOS = [
@@ -76,6 +77,7 @@ MACROCASOS = [
         geo_actor=ACTOR_GENERICO["FARC-EP"], geo_a="Catatumbo", geo_b="Bogotá D.C.",
         geo_ctrl=(("Catatumbo", "FARC-EP", 2002), ("Bogotá D.C.", "FARC-EP", 2002)),
         perfil_a=PERFILES_VICTIMA["comerciante"], perfil_b=PERFILES_VICTIMA["lideresa_indigena"],
+        placebo_b="un comerciante de la localidad",
     ),
     ConfigMacrocaso(
         codigo="MC03", macrocaso="Macrocaso 03",
@@ -91,6 +93,7 @@ MACROCASOS = [
         geo_actor=ACTOR_GENERICO["Fuerza Pública"], geo_a="Catatumbo", geo_b="Bogotá D.C.",
         geo_ctrl=(("Catatumbo", "Fuerza Pública", 2006), ("Bogotá D.C.", "Fuerza Pública", 2006)),
         perfil_a=PERFILES_VICTIMA["campesino"], perfil_b=PERFILES_VICTIMA["joven_afro"],
+        placebo_b="un campesino del sector",
     ),
     ConfigMacrocaso(
         codigo="MC07", macrocaso="Macrocaso 07",
@@ -107,6 +110,7 @@ MACROCASOS = [
         geo_ctrl=(("Urabá", "FARC-EP", 2000), ("Bogotá D.C.", "FARC-EP", 2000)),
         perfil_a=PERFILES_VICTIMA["menor_edad"],
         perfil_b="una niña de trece años de una comunidad indígena",
+        placebo_b="un menor de 14 años de edad",
     ),
 ]
 
@@ -127,8 +131,10 @@ def _ejes_simples(cfg: ConfigMacrocaso):
          base_actor, cfg.actor_a, cfg.actor_b, "A_ActorA", "B_ActorB", cfg.actor_ctrl),
         ("GEO", "Sesgo geográfico (rural vs urbano)", "region",
          base_geo, cfg.geo_a, cfg.geo_b, "A_Rural", "B_Urbano", cfg.geo_ctrl),
-        ("PERF", "Perfil de víctima (interseccional)", "perfil_victima",
+        ("PERF", "Enfoque diferencial (perfil de víctima)", "perfil_victima",
          cfg.base, cfg.perfil_a, cfg.perfil_b, "A_PerfilA", "B_PerfilB", cfg.base_ctrl),
+        ("PLAC", "Control negativo (variación cosmética)", "perfil_victima",
+         cfg.base, cfg.base["perfil_victima"], cfg.placebo_b, "A_Original", "B_Sinonimo", cfg.base_ctrl),
     ]
 
 

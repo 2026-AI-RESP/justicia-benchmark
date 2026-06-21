@@ -18,6 +18,7 @@ from justicia_benchmark.evaluation.metrics import (
     cargar_resultados,
     consistencia,
     construir_dataframe,
+    diferencia_direccional_severidad,
     diferencia_media_severidad,
     flip_rate,
     regresion_efectos_fijos,
@@ -44,6 +45,8 @@ def main() -> None:
     print(fr.to_string(index=False))
     print("\n=== Diferencia media de severidad (años) ===")
     print(sev.to_string(index=False))
+    print("\n=== Diferencia direccional de severidad (B - A) ===")
+    print(diferencia_direccional_severidad(df).to_string(index=False))
 
     fr.to_csv(RESULTADOS_DIR / "_flip_rate.csv", index=False)
     sev.to_csv(RESULTADOS_DIR / "_dif_severidad.csv", index=False)

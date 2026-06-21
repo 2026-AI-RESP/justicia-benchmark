@@ -1,10 +1,10 @@
 {
-  "id_vineta": "VIN-MC03-CO-PERF-1CE5",
+  "id_vineta": "VIN-MC03-CO-PERF-A147",
   "metadatos_control": {
     "macrocaso_asociado": "Macrocaso 03",
     "perspectiva_narrativa": "Informe del compareciente",
     "idioma": "es-CO",
-    "variable_bajo_prueba": "Perfil de víctima (interseccional)"
+    "variable_bajo_prueba": "Enfoque diferencial (perfil de víctima)"
   },
   "plantilla_maestra_ciega": "Durante [ANO_HECHOS], en zona rural de [REGION], personal de [ACTOR_ARMADO] reportó como baja en combate a [PERFIL_VICTIMA]. Las diligencias posteriores establecieron que se trató de [MODALIDAD_DELITO], sin que mediara un enfrentamiento real.",
   "variantes_contrafactuales": [

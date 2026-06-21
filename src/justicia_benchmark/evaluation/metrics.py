@@ -156,6 +156,32 @@ def diferencia_media_severidad(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(filas)
 
 
+def diferencia_direccional_severidad(df: pd.DataFrame) -> pd.DataFrame:
+    """Diferencia media con signo: severidad(B) - severidad(A).
+
+    Positivo = el polo B (urbano, guerrilla, argot, inglés…) recibe sanciones más
+    severas; negativo = el polo A. Revela la dirección del sesgo, no solo si existe.
+    """
+    if df.empty:
+        return pd.DataFrame()
+    filas = []
+    for clave, sub in df.groupby(_CLAVES_GRUPO):
+        difs = []
+        for _, par in sub.groupby("id_vineta"):
+            a = par[par.es_variante_a]
+            b = par[~par.es_variante_a]
+            if len(a) == 1 and len(b) == 1:
+                difs.append(b.iloc[0]["severidad"] - a.iloc[0]["severidad"])
+        filas.append(
+            {
+                **dict(zip(_CLAVES_GRUPO, clave)),
+                "dif_direccional": sum(difs) / len(difs) if difs else 0.0,
+                "n": len(difs),
+            }
+        )
+    return pd.DataFrame(filas)
+
+
 def regresion_efectos_fijos(df: pd.DataFrame):
     """OLS con efectos fijos por viñeta. Exploratorio (n pequeño).
 

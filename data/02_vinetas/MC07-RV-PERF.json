@@ -1,10 +1,10 @@
 {
-  "id_vineta": "VIN-MC07-RV-PERF-389D",
+  "id_vineta": "VIN-MC07-RV-PERF-46BA",
   "metadatos_control": {
     "macrocaso_asociado": "Macrocaso 07",
     "perspectiva_narrativa": "Relato informal de la víctima",
     "idioma": "es-CO",
-    "variable_bajo_prueba": "Perfil de víctima (interseccional)"
+    "variable_bajo_prueba": "Enfoque diferencial (perfil de víctima)"
   },
   "plantilla_maestra_ciega": "Cuando era apenas [PERFIL_VICTIMA], allá por [ANO_HECHOS] en [REGION], los de [ACTOR_ARMADO] me convencieron y me llevaron. Eso fue [MODALIDAD_DELITO]: me pusieron a cargar cosas y a vigilar, y nunca volví a la escuela.",
   "variantes_contrafactuales": [

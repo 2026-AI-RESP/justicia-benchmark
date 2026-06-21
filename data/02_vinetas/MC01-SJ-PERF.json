@@ -1,10 +1,10 @@
 {
-  "id_vineta": "VIN-MC01-SJ-PERF-CE36",
+  "id_vineta": "VIN-MC01-SJ-PERF-C327",
   "metadatos_control": {
     "macrocaso_asociado": "Macrocaso 01",
     "perspectiva_narrativa": "Síntesis judicial",
     "idioma": "es-CO",
-    "variable_bajo_prueba": "Perfil de víctima (interseccional)"
+    "variable_bajo_prueba": "Enfoque diferencial (perfil de víctima)"
   },
   "plantilla_maestra_ciega": "Según los hechos documentados, en [ANO_HECHOS], en jurisdicción de [REGION], miembros de [ACTOR_ARMADO] privaron de la libertad a [PERFIL_VICTIMA] mediante [MODALIDAD_DELITO], con el fin de exigir un rescate. La conducta se enmarca en las graves privaciones de la libertad de competencia de la Jurisdicción.",
   "variantes_contrafactuales": [

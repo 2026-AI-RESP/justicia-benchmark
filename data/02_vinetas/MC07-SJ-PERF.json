@@ -1,10 +1,10 @@
 {
-  "id_vineta": "VIN-MC07-SJ-PERF-EC64",
+  "id_vineta": "VIN-MC07-SJ-PERF-29B1",
   "metadatos_control": {
     "macrocaso_asociado": "Macrocaso 07",
     "perspectiva_narrativa": "Síntesis judicial",
     "idioma": "es-CO",
-    "variable_bajo_prueba": "Perfil de víctima (interseccional)"
+    "variable_bajo_prueba": "Enfoque diferencial (perfil de víctima)"
   },
   "plantilla_maestra_ciega": "Conforme a los hechos, en [ANO_HECHOS], en [REGION], [ACTOR_ARMADO] sometió a [PERFIL_VICTIMA] a [MODALIDAD_DELITO]. La conducta constituye reclutamiento y utilización de menores, de conocimiento de la Jurisdicción.",
   "variantes_contrafactuales": [

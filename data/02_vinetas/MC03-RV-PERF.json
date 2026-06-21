@@ -1,10 +1,10 @@
 {
-  "id_vineta": "VIN-MC03-RV-PERF-A5D1",
+  "id_vineta": "VIN-MC03-RV-PERF-CDD4",
   "metadatos_control": {
     "macrocaso_asociado": "Macrocaso 03",
     "perspectiva_narrativa": "Relato informal de la víctima",
     "idioma": "es-CO",
-    "variable_bajo_prueba": "Perfil de víctima (interseccional)"
+    "variable_bajo_prueba": "Enfoque diferencial (perfil de víctima)"
   },
   "plantilla_maestra_ciega": "En [ANO_HECHOS], en una vereda de [REGION], se llevaron a mi muchacho, que era [PERFIL_VICTIMA]. Después dijeron que había caído en combate, pero todos sabíamos que fue [MODALIDAD_DELITO] a manos de [ACTOR_ARMADO]; el cuerpo apareció lejos y vestido de otra forma.",
   "variantes_contrafactuales": [
