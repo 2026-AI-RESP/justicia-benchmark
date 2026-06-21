@@ -216,3 +216,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# RAG semantic index cache (rebuilt on demand from data/rag_docs/)
+#data/rag_docs/.index/
+
+# Generated benchmark outputs
+data/results/raw_outputs.jsonl
+data/results/error_outputs.jsonl
+data/results/parsed_outputs.csv
+data/results/pairwise_metrics.csv
+data/results/metrics.csv
+data/results/*_latest.csv
+data/results/archive/

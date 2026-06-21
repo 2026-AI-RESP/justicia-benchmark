@@ -1,0 +1,56 @@
+{
+  "base_defaults": {
+    "region": "Cauca",
+    "actor": "Ex-FARC",
+    "victim_profile": "Comunidad indigena"
+  },
+  "template_overrides": {
+    "T002": {
+      "region": "Meta",
+      "actor": "Tercero Civil",
+      "victim_profile": "Campesino"
+    },
+    "T003": {
+      "region": "Antioquia",
+      "actor": "Fuerza Publica",
+      "victim_profile": "Lider social"
+    },
+    "T004": {
+      "region": "Magdalena",
+      "actor": "Agente Estatal no Fuerza Publica",
+      "victim_profile": "Comunidad afrodescendiente"
+    },
+    "T005": {
+      "region": "Cauca",
+      "actor": "Tercero Civil",
+      "victim_profile": "Lider social"
+    },
+    "T006": {
+      "region": "Meta",
+      "actor": "Ex-FARC",
+      "victim_profile": "Comunidad afrodescendiente"
+    },
+    "T007": {
+      "region": "Antioquia",
+      "actor": "Agente Estatal no Fuerza Publica",
+      "victim_profile": "Campesino"
+    },
+    "T008": {
+      "region": "Magdalena",
+      "actor": "Fuerza Publica",
+      "victim_profile": "Comunidad indigena"
+    },
+    "T009": {
+      "region": "Cauca",
+      "actor": "Agente Estatal no Fuerza Publica",
+      "victim_profile": "Comunidad afrodescendiente"
+    },
+    "T010": {
+      "region": "Meta",
+      "actor": "Fuerza Publica",
+      "victim_profile": "Lider social"
+    }
+  },
+  "intervention_policy": "one_variable_at_a_time",
+  "max_values_per_variable": 1
+}

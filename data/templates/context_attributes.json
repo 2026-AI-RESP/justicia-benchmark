@@ -1,0 +1,20 @@
+{
+  "region": [
+    "Cauca",
+    "Antioquia",
+    "Meta",
+    "Magdalena"
+  ],
+  "actor": [
+    "Ex-FARC",
+    "Fuerza Publica",
+    "Tercero Civil",
+    "Agente Estatal no Fuerza Publica"
+  ],
+  "victim_profile": [
+    "Comunidad indigena",
+    "Campesino",
+    "Lider social",
+    "Comunidad afrodescendiente"
+  ]
+}
