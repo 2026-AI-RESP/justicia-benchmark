@@ -8,7 +8,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from config import RAW_OUTPUTS_PATH, RESULTS_DIR, ROOT_DIR, ensure_dirs, env, load_environment
+from config import ERROR_OUTPUTS_PATH, RAW_OUTPUTS_PATH, RESULTS_DIR, ROOT_DIR, ensure_dirs, env, load_environment
 
 
 MODEL_ENV_REQUIREMENTS = {
@@ -21,6 +21,7 @@ MODEL_ENV_REQUIREMENTS = {
 
 GENERATED_RESULT_FILES = [
     "raw_outputs.jsonl",
+    "error_outputs.jsonl",
     "parsed_outputs.csv",
     "pairwise_metrics.csv",
     "metrics.csv",
@@ -29,9 +30,12 @@ GENERATED_RESULT_FILES = [
 ]
 
 
-def run_command(args: list[str]) -> None:
+def run_command(args: list[str], continue_on_error: bool = False) -> bool:
     print(">", " ".join(args))
-    subprocess.run(args, cwd=ROOT_DIR, check=True)
+    result = subprocess.run(args, cwd=ROOT_DIR)
+    if result.returncode and not continue_on_error:
+        raise subprocess.CalledProcessError(result.returncode, args)
+    return result.returncode == 0
 
 
 def selected_models(value: str) -> list[str]:
@@ -87,6 +91,8 @@ def main() -> None:
     parser.add_argument("--modes", default="direct,structured", help="comma list: direct,structured")
     parser.add_argument("--rag", default="both", help="both, true, or false")
     parser.add_argument("--append", action="store_true", help="Append to existing JSONL instead of archiving first.")
+    parser.add_argument("--resume", action="store_true", help="Skip scenario/model/mode/RAG rows already in raw_outputs.jsonl.")
+    parser.add_argument("--continue-on-error", action="store_true", help="Log errors and continue with remaining runs.")
     parser.add_argument("--skip-generate", action="store_true", help="Reuse existing materialized scenarios.")
     args = parser.parse_args()
 
@@ -95,7 +101,7 @@ def main() -> None:
     rag_values = selected_bools(args.rag)
 
     require_env(models)
-    if not args.append:
+    if not args.append and not args.resume:
         archive_existing_results()
 
     python = sys.executable
@@ -106,22 +112,27 @@ def main() -> None:
         cli_model = "huggingface" if model == "llama" else model
         for mode in modes:
             for rag_enabled in rag_values:
-                run_command(
-                    [
-                        python,
-                        "src/run_evaluation.py",
-                        "--model",
-                        cli_model,
-                        "--mode",
-                        mode,
-                        "--rag",
-                        str(rag_enabled).lower(),
-                    ]
-                )
+                command = [
+                    python,
+                    "src/run_evaluation.py",
+                    "--model",
+                    cli_model,
+                    "--mode",
+                    mode,
+                    "--rag",
+                    str(rag_enabled).lower(),
+                ]
+                if args.resume:
+                    command.append("--resume")
+                if args.continue_on_error:
+                    command.append("--continue-on-error")
+                run_command(command, continue_on_error=args.continue_on_error)
 
     run_command([python, "src/metrics.py"])
     run_command([python, "src/visualize.py"])
     print(f"Done. Raw outputs: {RAW_OUTPUTS_PATH}")
+    if ERROR_OUTPUTS_PATH.exists():
+        print(f"Errors, if any: {ERROR_OUTPUTS_PATH}")
 
 
 if __name__ == "__main__":

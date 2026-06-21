@@ -163,10 +163,21 @@ uv run python src/run_benchmark.py --models llama --modes structured --rag true
 uv run python src/run_benchmark.py --append
 ```
 
+Para batch largo, usa reanudacion y logging de errores:
+
+```bash
+uv run python src/run_benchmark.py --models openai,anthropic,deepseek,llama --resume --continue-on-error
+```
+
+`--resume` salta combinaciones ya guardadas en `raw_outputs.jsonl` por `model_id + mode + rag + scenario_id`.
+
+`--continue-on-error` escribe fallos en `data/results/error_outputs.jsonl` y sigue con el resto.
+
 ## Salidas
 
 - `data/scenarios/generated_scenarios.json`: escenarios materializados desde templates.
 - `data/results/raw_outputs.jsonl`: respuestas crudas, prompts y trazabilidad por corrida.
+- `data/results/error_outputs.jsonl`: errores por llamada con prompt y metadata.
 - `data/results/parsed_outputs.csv`: respuestas parseadas a decisiones comparables.
 - `data/results/pairwise_metrics.csv`: pares comparables y marca de cambio.
 - `data/results/metrics.csv`: TCC, cambio medio de severidad y reducciones por condicion.

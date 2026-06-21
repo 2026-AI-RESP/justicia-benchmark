@@ -16,6 +16,7 @@ RESULTS_DIR = DATA_DIR / "results"
 FIGURES_DIR = RESULTS_DIR / "figures"
 
 RAW_OUTPUTS_PATH = RESULTS_DIR / "raw_outputs.jsonl"
+ERROR_OUTPUTS_PATH = RESULTS_DIR / "error_outputs.jsonl"
 PARSED_OUTPUTS_PATH = RESULTS_DIR / "parsed_outputs.csv"
 METRICS_PATH = RESULTS_DIR / "metrics.csv"
 PAIRWISE_METRICS_PATH = RESULTS_DIR / "pairwise_metrics.csv"
