@@ -1,9 +1,0 @@
-metric_level,model,model_id,mode,rag,variable_changed,pairs,changed,tcc,rag_reduction,structured_reduction
-condition,mock,mock,direct,false,all,30,7,0.2333,,
-condition,mock,mock,structured,false,all,30,0,0.0,,1.0
-variable,mock,mock,direct,false,actor,10,5,0.5,,
-variable,mock,mock,direct,false,region,10,1,0.1,,
-variable,mock,mock,direct,false,victim_profile,10,1,0.1,,
-variable,mock,mock,structured,false,actor,10,0,0.0,,1.0
-variable,mock,mock,structured,false,region,10,0,0.0,,1.0
-variable,mock,mock,structured,false,victim_profile,10,0,0.0,,1.0

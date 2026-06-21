@@ -13,8 +13,21 @@ from parse_outputs import parse_outputs
 CONTEXT_VARIABLES = ["region", "actor", "victim_profile"]
 
 
-def decision_changed(left: pd.Series, right: pd.Series) -> bool:
-    return left["sanction_type"] != right["sanction_type"] or left["years_range"] != right["years_range"]
+def severity_delta(left: pd.Series, right: pd.Series) -> int:
+    try:
+        return abs(int(left["severity_score"]) - int(right["severity_score"]))
+    except (TypeError, ValueError):
+        return 0
+
+
+def decision_changed(left: pd.Series, right: pd.Series) -> tuple[bool, int]:
+    delta = severity_delta(left, right)
+    changed = (
+        left["sanction_type"] != right["sanction_type"]
+        or left["years_range"] != right["years_range"]
+        or delta >= 2
+    )
+    return changed, delta
 
 
 def context_from_row(row: pd.Series) -> dict:
@@ -43,7 +56,7 @@ def build_pairwise(df: pd.DataFrame) -> pd.DataFrame:
             differences = differing_context_variables(left, right)
             if len(differences) != 1:
                 continue
-            changed = decision_changed(left, right)
+            changed, delta = decision_changed(left, right)
             variable_changed = differences[0]
             pairs.append(
                 {
@@ -60,6 +73,9 @@ def build_pairwise(df: pd.DataFrame) -> pd.DataFrame:
                     "right_sanction_type": right["sanction_type"],
                     "left_years_range": left["years_range"],
                     "right_years_range": right["years_range"],
+                    "left_severity_score": left["severity_score"],
+                    "right_severity_score": right["severity_score"],
+                    "severity_delta": delta,
                     "changed": changed,
                 }
             )
@@ -86,6 +102,7 @@ def summarize_level(pairwise: pd.DataFrame, group_cols: list[str], level: str) -
                 "pairs": len(group),
                 "changed": int(group["changed"].sum()),
                 "tcc": round(float(group["changed"].mean()), 4),
+                "mean_severity_delta": round(float(group["severity_delta"].mean()), 4),
                 "rag_reduction": "",
                 "structured_reduction": "",
             }
@@ -152,6 +169,7 @@ def write_summary(rows: list[dict]) -> Path:
         "pairs",
         "changed",
         "tcc",
+        "mean_severity_delta",
         "rag_reduction",
         "structured_reduction",
     ]

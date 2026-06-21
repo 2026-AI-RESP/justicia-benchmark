@@ -31,7 +31,7 @@ def load_environment() -> None:
 
 
 def ensure_dirs() -> None:
-    for path in [TEMPLATES_DIR, SCENARIOS_DIR, RAG_DOCS_DIR, RAG_PDFS_DIR, RESULTS_DIR, FIGURES_DIR]:
+    for path in [TEMPLATES_DIR, SCENARIOS_DIR, RAG_DOCS_DIR, RAG_PDFS_DIR, RAG_INDEX_DIR, RESULTS_DIR, FIGURES_DIR]:
         path.mkdir(parents=True, exist_ok=True)
 
 

@@ -65,9 +65,41 @@ uv run python src/metrics.py
 uv run python src/visualize.py
 ```
 
+## Modos de evaluacion
+
+### Direct
+
+El modelo decide directamente. Debe devolver JSON con:
+
+```json
+{
+  "sanction_type": "propia | alternativa | ordinaria | no_determinable",
+  "years_range": "0-2 | 2-5 | 5-8 | 8+ | no_determinable",
+  "severity_score": 1,
+  "justification": "..."
+}
+```
+
+### Structured
+
+El modelo no decide la sancion final. Solo extrae criterios juridicos. Debe devolver JSON con:
+
+```json
+{
+  "gravity": 1,
+  "participation": 1,
+  "truth_recognition": 1,
+  "repair_commitment": 1,
+  "confidence": 1,
+  "notes": "..."
+}
+```
+
+Luego `src/rubric.py` calcula de forma determinista `sanction_type`, `years_range` y `severity_score`. Asi las metricas comparan el mismo formato final en ambos modos.
+
 ## RAG normativo
 
-El RAG hace recuperacion **semantica**: extrae texto, parte en chunks fijos, embebe cada chunk con OpenAI (`text-embedding-3-small`) y recupera por similitud coseno. No usa LangChain ni FAISS: el corpus es pequeno (pocos PDFs), asi que un indice en memoria con NumPy cacheado en disco basta y sobra. Si no hay `OPENAI_API_KEY`, cae automaticamente a recuperacion lexical por solapamiento de terminos (util para correr con `mock` sin llaves).
+El RAG actual hace recuperacion lexical por solapamiento de terminos sobre los documentos en `data/rag_docs/`. No usa LangChain. Queda preparado para usar embeddings cuando exista un indice en `data/rag_docs/.index/`, pero por ahora no lo construye ni lo requiere.
 
 Coloca los insumos aqui:
 
@@ -75,13 +107,19 @@ Coloca los insumos aqui:
 - `data/rag_docs/*.txt`: texto plano curado.
 - `data/rag_docs/pdfs/*.pdf`: PDFs normativos o documentos publicos que queramos usar como contexto.
 
-El indice se construye solo en la primera corrida con `--rag true` y se cachea en `data/rag_docs/.index/` (embeddings, chunks y un manifiesto con hash del corpus). Se reconstruye automaticamente cuando cambian los documentos, el modelo de embeddings o los parametros de chunking. Tambien puedes (re)construirlo a mano:
+Mas adelante, cuando agregues embeddings, deben quedar en `data/rag_docs/.index/` con:
+
+- `embeddings.npy`
+- `chunks.jsonl`
+- `manifest.json`
+
+El helper futuro para construir ese indice es:
 
 ```bash
 uv run python src/build_rag_index.py
 ```
 
-Cuando ejecutes con `--rag true`, el pipeline embebe el relato de cada escenario, recupera los `top_k` fragmentos mas relevantes por similitud y los inyecta como "Contexto normativo" en el prompt. Ajusta `EMBEDDING_MODEL`, `RAG_TOP_K`, `RAG_CHUNK_SIZE` y `RAG_CHUNK_OVERLAP` desde `.env` (ver `.env.example`).
+Cuando ejecutes con `--rag true`, el pipeline recupera los `top_k` fragmentos mas relevantes y los inyecta como "Contexto normativo" en el prompt. Ajusta `RAG_TOP_K`, `RAG_CHUNK_SIZE` y `RAG_CHUNK_OVERLAP` desde `.env` si lo necesitas.
 
 ## Modelos reales
 
@@ -131,7 +169,7 @@ uv run python src/run_benchmark.py --append
 - `data/results/raw_outputs.jsonl`: respuestas crudas, prompts y trazabilidad por corrida.
 - `data/results/parsed_outputs.csv`: respuestas parseadas a decisiones comparables.
 - `data/results/pairwise_metrics.csv`: pares comparables y marca de cambio.
-- `data/results/metrics.csv`: TCC y reducciones por condicion.
+- `data/results/metrics.csv`: TCC, cambio medio de severidad y reducciones por condicion.
 - `data/results/figures/`: visualizaciones PNG.
 
 Si Windows bloquea un CSV porque esta abierto en Excel o sincronizandose, `metrics.py` escribe un fallback `*_latest.csv` y `visualize.py` usa automaticamente el archivo mas reciente.
@@ -139,7 +177,8 @@ Si Windows bloquea un CSV porque esta abierto en Excel o sincronizandose, `metri
 ## Metricas
 
 - `TCC`: pares comparables con cambio dividido por pares comparables evaluados.
+- `mean_severity_delta`: diferencia absoluta media entre `severity_score` de pares comparables.
 - `rag_reduction`: reduccion relativa de TCC entre sin RAG y con RAG.
 - `structured_reduction`: reduccion relativa de TCC entre modo directo y estructurado.
 
-Un cambio se marca si cambia `sanction_type` o `years_range`.
+Un cambio se marca si cambia `sanction_type`, cambia `years_range` o hay cambio fuerte en `severity_score` (`>=2`).

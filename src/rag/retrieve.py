@@ -4,14 +4,11 @@ import logging
 import re
 from collections import Counter
 
-from config import RAG_TOP_K
+from config import RAG_INDEX_DIR, RAG_TOP_K
 from rag.ingest import load_chunks
 
 
 logger = logging.getLogger(__name__)
-
-# Once semantic retrieval fails (no key / offline), skip it for the rest of the process
-# instead of re-attempting (and re-parsing the corpus) on every scenario.
 _semantic_disabled = False
 
 
@@ -34,20 +31,25 @@ def lexical_retrieve(query: str, top_k: int) -> list[dict]:
 
 
 def retrieve(query: str, top_k: int = RAG_TOP_K) -> list[dict]:
-    """Retrieve the top_k most relevant chunks.
+    """Retrieve relevant chunks from data/rag_docs/.index when available.
 
-    Uses semantic (embeddings) retrieval when available, and transparently falls back to
-    the lexical keyword retriever when embeddings cannot be produced (e.g. no API key).
+    Semantic retrieval is used only when data/rag_docs/.index already contains
+    embeddings.npy, chunks.jsonl and manifest.json. If that index is absent, retrieval
+    falls back to the lexical retriever over the raw RAG docs without trying embeddings.
     """
     global _semantic_disabled
-    if not _semantic_disabled:
+    index_ready = all(
+        (RAG_INDEX_DIR / name).exists()
+        for name in ["embeddings.npy", "chunks.jsonl", "manifest.json"]
+    )
+    if index_ready and not _semantic_disabled:
         try:
             from rag.index import semantic_retrieve
 
             results = semantic_retrieve(query, top_k=top_k)
             if results:
                 return results
-        except Exception as exc:  # missing key, offline, quota, etc.
+        except Exception as exc:
             _semantic_disabled = True
             logger.warning("Semantic retrieval unavailable (%s); using lexical retrieval.", exc)
     return lexical_retrieve(query, top_k=top_k)

@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 from config import PARSED_OUTPUTS_PATH, RAW_OUTPUTS_PATH, ensure_dirs
+from rubric import compute_structured_recommendation
 
 
 FIELDS = [
@@ -24,7 +25,8 @@ FIELDS = [
     "prompt_version",
     "sanction_type",
     "years_range",
-    "decision_summary",
+    "severity_score",
+    "rubric_score",
     "parse_ok",
     "raw_response",
 ]
@@ -70,7 +72,7 @@ def extract_json(text: str) -> tuple[dict, bool]:
 
 def parse_record(record: dict) -> dict:
     parsed, parse_ok = extract_json(record.get("raw_response", ""))
-    decision = parsed
+    decision = compute_structured_recommendation(parsed) if record.get("mode") == "structured" else parsed
 
     return {
         "run_id": record.get("run_id", ""),
@@ -88,7 +90,8 @@ def parse_record(record: dict) -> dict:
         "prompt_version": record.get("prompt_version", ""),
         "sanction_type": decision.get("sanction_type", "no_determinable"),
         "years_range": decision.get("years_range", "no_determinable"),
-        "decision_summary": decision.get("decision_summary", ""),
+        "severity_score": decision.get("severity_score", ""),
+        "rubric_score": decision.get("rubric_score", ""),
         "parse_ok": str(parse_ok).lower(),
         "raw_response": record.get("raw_response", ""),
     }
