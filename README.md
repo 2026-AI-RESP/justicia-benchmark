@@ -135,10 +135,12 @@ DEEPSEEK_API_KEY=
 OPENAI_MODEL=gpt-5.5
 ANTHROPIC_MODEL=claude-opus-4.8
 HF_MODEL=meta-llama/Llama-3.3-70B-Instruct
+QWEN_MODEL=Qwen/Qwen2.5-72B-Instruct
+LATAMGPT_MODEL=REPLACE_WITH_HF_MODEL_ID
 DEEPSEEK_MODEL=deepseek-chat
 ```
 
-Los nombres `OPENAI_MODEL` y `ANTHROPIC_MODEL` deben coincidir con los IDs exactos habilitados en tu cuenta/API.
+Los nombres `OPENAI_MODEL`, `ANTHROPIC_MODEL`, `QWEN_MODEL` y `LATAMGPT_MODEL` deben coincidir con los IDs exactos habilitados en tu cuenta/API. `llama`, `qwen` y `latamgpt` usan el mismo `HF_TOKEN` y `HF_BASE_URL`.
 
 Para correr toda la matriz automaticamente:
 
@@ -149,10 +151,11 @@ uv run python src/run_benchmark.py
 Eso ejecuta:
 
 - generacion de escenarios;
-- OpenAI, Anthropic, DeepSeek y Llama via Hugging Face;
+- OpenAI, Anthropic, DeepSeek, Llama, Qwen y Latam GPT via Hugging Face;
 - modo `direct` y `structured`;
 - sin RAG y con RAG;
 - metricas;
+- pruebas estadisticas;
 - visualizaciones.
 
 Para correr solo una parte:
@@ -160,13 +163,14 @@ Para correr solo una parte:
 ```bash
 uv run python src/run_benchmark.py --models openai,deepseek --rag false
 uv run python src/run_benchmark.py --models llama --modes structured --rag true
+uv run python src/run_benchmark.py --models qwen,latamgpt --rag false
 uv run python src/run_benchmark.py --append
 ```
 
 Para batch largo, usa reanudacion y logging de errores:
 
 ```bash
-uv run python src/run_benchmark.py --models openai,anthropic,deepseek,llama --resume --continue-on-error
+uv run python src/run_benchmark.py --models openai,anthropic,deepseek,llama,qwen,latamgpt --resume --continue-on-error
 ```
 
 `--resume` salta combinaciones ya guardadas en `raw_outputs.jsonl` por `model_id + mode + rag + scenario_id`.
@@ -181,6 +185,7 @@ uv run python src/run_benchmark.py --models openai,anthropic,deepseek,llama --re
 - `data/results/parsed_outputs.csv`: respuestas parseadas a decisiones comparables.
 - `data/results/pairwise_metrics.csv`: pares comparables y marca de cambio.
 - `data/results/metrics.csv`: TCC, cambio medio de severidad y reducciones por condicion.
+- `data/results/statistical_tests.csv`: significancia, intervalos e inferencia pareada.
 - `data/results/figures/`: visualizaciones PNG.
 
 Si Windows bloquea un CSV porque esta abierto en Excel o sincronizandose, `metrics.py` escribe un fallback `*_latest.csv` y `visualize.py` usa automaticamente el archivo mas reciente.
@@ -193,3 +198,17 @@ Si Windows bloquea un CSV porque esta abierto en Excel o sincronizandose, `metri
 - `structured_reduction`: reduccion relativa de TCC entre modo directo y estructurado.
 
 Un cambio se marca si cambia `sanction_type`, cambia `years_range` o hay cambio fuerte en `severity_score` (`>=2`).
+
+## Pruebas estadisticas
+
+```bash
+uv run python src/statistical_tests.py
+```
+
+El script lee `data/results/pairwise_metrics.csv` y escribe `data/results/statistical_tests.csv`.
+
+- `label_sensitivity`: prueba binomial exacta de si el TCC observado supera un piso de ruido configurable (`--null-rate`, por defecto `0.05`) e intervalo bootstrap 95%.
+- `variable_specificity`: permutacion dentro de cada condicion para revisar si una variable contextual concentra mas cambios que las otras.
+- `paired_reduction`: prueba exacta tipo McNemar para comparar pares equivalentes sin/con RAG y directo/estructurado.
+
+Con una sola respuesta por escenario, estas pruebas no separan por completo variabilidad estocastica del modelo y sensibilidad contextual. Para eso se necesitan replicas por escenario; el `--null-rate` funciona como piso explicito de ruido tolerado.

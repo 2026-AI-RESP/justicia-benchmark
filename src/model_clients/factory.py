@@ -16,7 +16,15 @@ def get_client(model: str):
     if model in {"anthropic", "claude"}:
         return AnthropicClient()
     if model in {"huggingface", "hf", "llama"}:
-        return HuggingFaceClient()
+        return HuggingFaceClient(
+            model_env="HF_MODEL",
+            name="llama" if model == "llama" else "huggingface",
+            default_model="meta-llama/Llama-3.3-70B-Instruct",
+        )
+    if model == "qwen":
+        return HuggingFaceClient(model_env="QWEN_MODEL", name="qwen")
+    if model in {"latamgpt", "latam-gpt", "latam"}:
+        return HuggingFaceClient(model_env="LATAMGPT_MODEL", name="latamgpt")
     if model == "deepseek":
         return DeepSeekClient()
     raise ValueError(f"Unsupported model: {model}")

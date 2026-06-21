@@ -20,6 +20,7 @@ ERROR_OUTPUTS_PATH = RESULTS_DIR / "error_outputs.jsonl"
 PARSED_OUTPUTS_PATH = RESULTS_DIR / "parsed_outputs.csv"
 METRICS_PATH = RESULTS_DIR / "metrics.csv"
 PAIRWISE_METRICS_PATH = RESULTS_DIR / "pairwise_metrics.csv"
+STATISTICAL_TESTS_PATH = RESULTS_DIR / "statistical_tests.csv"
 
 # Cache for the semantic RAG index (embeddings + chunks + manifest).
 RAG_INDEX_DIR = RAG_DOCS_DIR / ".index"

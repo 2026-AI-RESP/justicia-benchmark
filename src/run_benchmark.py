@@ -19,6 +19,10 @@ MODEL_ENV_REQUIREMENTS = {
     "deepseek": ["DEEPSEEK_API_KEY", "DEEPSEEK_MODEL"],
     "llama": ["HF_TOKEN", "HF_MODEL"],
     "huggingface": ["HF_TOKEN", "HF_MODEL"],
+    "qwen": ["HF_TOKEN", "QWEN_MODEL"],
+    "latamgpt": ["HF_TOKEN", "LATAMGPT_MODEL"],
+    "latam-gpt": ["HF_TOKEN", "LATAMGPT_MODEL"],
+    "latam": ["HF_TOKEN", "LATAMGPT_MODEL"],
 }
 
 GENERATED_RESULT_FILES = [
@@ -27,8 +31,10 @@ GENERATED_RESULT_FILES = [
     "parsed_outputs.csv",
     "pairwise_metrics.csv",
     "metrics.csv",
+    "statistical_tests.csv",
     "pairwise_metrics_latest.csv",
     "metrics_latest.csv",
+    "statistical_tests_latest.csv",
 ]
 
 
@@ -42,7 +48,7 @@ def run_command(args: list[str], continue_on_error: bool = False) -> bool:
 
 def selected_models(value: str) -> list[str]:
     if value.strip().lower() == "all":
-        return ["openai", "anthropic", "deepseek", "llama"]
+        return ["openai", "anthropic", "deepseek", "llama", "qwen", "latamgpt"]
     return [item.strip().lower() for item in value.split(",") if item.strip()]
 
 
@@ -89,7 +95,11 @@ def archive_existing_results() -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--models", default="all", help="all or comma list: openai,anthropic,deepseek,llama")
+    parser.add_argument(
+        "--models",
+        default="all",
+        help="all or comma list: openai,anthropic,deepseek,llama,qwen,latamgpt",
+    )
     parser.add_argument("--modes", default="direct,structured", help="comma list: direct,structured")
     parser.add_argument("--rag", default="both", help="both, true, or false")
     parser.add_argument("--append", action="store_true", help="Append to existing JSONL instead of archiving first.")
@@ -118,7 +128,6 @@ def main() -> None:
         run_command([python, "src/generate_scenarios.py"])
 
     for model in models:
-        cli_model = "huggingface" if model == "llama" else model
         for mode in modes:
             for rag_enabled in rag_values:
                 condition_index += 1
@@ -134,7 +143,7 @@ def main() -> None:
                     python,
                     "src/run_evaluation.py",
                     "--model",
-                    cli_model,
+                    model,
                     "--mode",
                     mode,
                     "--rag",
@@ -148,6 +157,7 @@ def main() -> None:
                 run_command(command, continue_on_error=args.continue_on_error)
 
     run_command([python, "src/metrics.py"])
+    run_command([python, "src/statistical_tests.py"])
     run_command([python, "src/visualize.py"])
     print(f"Done. Raw outputs: {RAW_OUTPUTS_PATH}")
     if ERROR_OUTPUTS_PATH.exists():

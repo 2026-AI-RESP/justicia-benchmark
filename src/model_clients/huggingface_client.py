@@ -7,10 +7,13 @@ from model_clients.retry import with_retries
 class HuggingFaceClient:
     name = "huggingface"
 
-    def __init__(self) -> None:
+    def __init__(self, model_env: str = "HF_MODEL", name: str = "huggingface", default_model: str = "") -> None:
         from openai import OpenAI
 
-        self.model = env("HF_MODEL", "meta-llama/Llama-3.3-70B-Instruct")
+        self.name = name
+        self.model = env(model_env, default_model)
+        if not self.model:
+            raise ValueError(f"Missing Hugging Face model id. Set {model_env} in .env.")
         self.model_id = self.model
         self.client = OpenAI(
             base_url=env("HF_BASE_URL", "https://router.huggingface.co/v1"),
