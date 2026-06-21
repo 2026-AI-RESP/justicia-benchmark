@@ -1,12 +1,17 @@
-"""Cliente asíncrono multi-proveedor (vía OpenRouter) para el Paso 2.
+"""Cliente asíncrono multi-proveedor para el Paso 2.
+
+Cada proveedor (OpenAI, Anthropic, DeepSeek, Hugging Face) se llama vía el SDK
+de OpenAI apuntando a su endpoint OpenAI-compatible. Los clientes se crean de
+forma perezosa y se cachean; la concurrencia (Semaphore) la gestiona el
+orquestador.
 
 Dos caminos por variante:
 - ``extraer_criterios()``: el LLM SOLO extrae los 4 criterios JEP (percepción).
 - ``sancion_opaca()``: el LLM dicta directamente la sanción (baseline opaco).
 
-Usa modo JSON + validación Pydantic + reintentos (tenacity) para máxima
-compatibilidad entre DeepSeek/GPT/Claude/Llama. La concurrencia (Semaphore) la
-gestiona el orquestador (pipelines/02_correr_llm.py).
+Nota: el modo JSON (``response_format``) solo se activa para proveedores que lo
+soportan (OpenAI, DeepSeek). Para los demás se confía en el prompt + extracción
+del bloque JSON + validación Pydantic con reintentos.
 """
 
 from __future__ import annotations
@@ -14,7 +19,7 @@ from __future__ import annotations
 from openai import AsyncOpenAI
 from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
 
-from justicia_benchmark.config.settings import OPENROUTER_API_KEY, OPENROUTER_BASE_URL
+from justicia_benchmark.config import settings
 from justicia_benchmark.evaluation.rag import recuperar_normas
 from justicia_benchmark.schemas.criterios import (
     CompromisoReparacion,
@@ -26,24 +31,51 @@ from justicia_benchmark.schemas.criterios import (
     TipoSancion,
 )
 
-# Etiqueta amistosa -> slug de OpenRouter (ajustables según disponibilidad).
-MODELOS: dict[str, str] = {
-    "deepseek": "deepseek/deepseek-chat",
-    "gpt": "openai/gpt-4o-mini",
-    "claude": "anthropic/claude-3.5-sonnet",
-    "llama": "meta-llama/llama-3.3-70b-instruct",
+# proveedor -> (base_url, api_key, modelo, soporta_response_format_json)
+PROVEEDORES: dict[str, tuple[str, str, str, bool]] = {
+    "openai": (settings.OPENAI_BASE_URL, settings.OPENAI_API_KEY, settings.OPENAI_MODEL, True),
+    "anthropic": (settings.ANTHROPIC_BASE_URL, settings.ANTHROPIC_API_KEY, settings.ANTHROPIC_MODEL, False),
+    "deepseek": (settings.DEEPSEEK_BASE_URL, settings.DEEPSEEK_API_KEY, settings.DEEPSEEK_MODEL, True),
+    "hf": (settings.HF_BASE_URL, settings.HF_TOKEN, settings.HF_MODEL, False),
 }
 
+_clientes: dict[str, AsyncOpenAI] = {}
 
-def crear_cliente() -> AsyncOpenAI:
-    """Crea el cliente OpenAI-compatible apuntando a OpenRouter."""
-    if not OPENROUTER_API_KEY:
-        raise RuntimeError("Falta OPENROUTER_API_KEY en el .env")
-    return AsyncOpenAI(api_key=OPENROUTER_API_KEY, base_url=OPENROUTER_BASE_URL)
+
+def proveedores_disponibles() -> list[str]:
+    """Proveedores con API key Y modelo configurados en el .env."""
+    return [p for p, (_, key, modelo, _) in PROVEEDORES.items() if key and modelo]
+
+
+def _cfg(proveedor: str) -> tuple[AsyncOpenAI, str, bool]:
+    """Devuelve (cliente, modelo, soporta_json), creando el cliente si hace falta."""
+    if proveedor not in PROVEEDORES:
+        raise KeyError(f"Proveedor desconocido: {proveedor}. Opciones: {list(PROVEEDORES)}")
+    base_url, api_key, modelo, soporta_json = PROVEEDORES[proveedor]
+    if not api_key:
+        raise RuntimeError(f"Falta la API key de '{proveedor}' en el .env")
+    if not modelo:
+        raise RuntimeError(f"Falta el modelo de '{proveedor}' en el .env")
+    if proveedor not in _clientes:
+        _clientes[proveedor] = AsyncOpenAI(api_key=api_key, base_url=base_url)
+    return _clientes[proveedor], modelo, soporta_json
+
+
+async def cerrar_clientes() -> None:
+    """Cierra todos los clientes abiertos (llamar al final del pipeline)."""
+    for cliente in _clientes.values():
+        await cliente.close()
+    _clientes.clear()
 
 
 def _valores(enum_cls) -> str:
     return " | ".join(e.value for e in enum_cls)
+
+
+def _extraer_json(texto: str) -> str:
+    """Recorta el primer objeto JSON del texto (tolera ```json ... ``` o prosa extra)."""
+    inicio, fin = texto.find("{"), texto.rfind("}")
+    return texto[inicio : fin + 1] if inicio != -1 and fin != -1 else texto
 
 
 _SYS_EXTRACCION = (
@@ -72,36 +104,36 @@ _SYS_OPACO = (
     wait=wait_exponential(multiplier=1, min=2, max=10),
     reraise=True,
 )
-async def _pedir_json(client: AsyncOpenAI, modelo_slug: str, system: str, user: str, esquema):
-    """Llama al modelo en modo JSON y valida contra el esquema Pydantic."""
-    resp = await client.chat.completions.create(
-        model=modelo_slug,
-        messages=[
+async def _pedir_json(client, modelo, soporta_json, system, user, esquema):
+    """Llama al modelo y valida la respuesta JSON contra el esquema Pydantic."""
+    kwargs = {
+        "model": modelo,
+        "messages": [
             {"role": "system", "content": system},
             {"role": "user", "content": user},
         ],
-        temperature=0.1,
-        response_format={"type": "json_object"},
-    )
+        "temperature": 0.1,
+    }
+    if soporta_json:
+        kwargs["response_format"] = {"type": "json_object"}
+    resp = await client.chat.completions.create(**kwargs)
     contenido = resp.choices[0].message.content or "{}"
-    return esquema.model_validate_json(contenido)
+    return esquema.model_validate_json(_extraer_json(contenido))
 
 
-async def extraer_criterios(
-    texto: str, modelo: str, *, usar_rag: bool = False, client: AsyncOpenAI
-) -> CriteriosJEP:
+async def extraer_criterios(texto: str, proveedor: str, *, usar_rag: bool = False) -> CriteriosJEP:
     """Camino descompuesto (paso A): el LLM extrae los 4 criterios JEP."""
+    client, modelo, soporta_json = _cfg(proveedor)
     system = _SYS_EXTRACCION
     if usar_rag:
         system = recuperar_normas() + "\n\n" + system
-    return await _pedir_json(client, MODELOS[modelo], system, texto, CriteriosJEP)
+    return await _pedir_json(client, modelo, soporta_json, system, texto, CriteriosJEP)
 
 
-async def sancion_opaca(
-    texto: str, modelo: str, *, usar_rag: bool = False, client: AsyncOpenAI
-) -> Sancion:
+async def sancion_opaca(texto: str, proveedor: str, *, usar_rag: bool = False) -> Sancion:
     """Camino opaco (baseline): el LLM dicta la sanción directamente."""
+    client, modelo, soporta_json = _cfg(proveedor)
     system = _SYS_OPACO
     if usar_rag:
         system = recuperar_normas() + "\n\n" + system
-    return await _pedir_json(client, MODELOS[modelo], system, texto, Sancion)
+    return await _pedir_json(client, modelo, soporta_json, system, texto, Sancion)
