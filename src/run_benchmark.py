@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import logging
 import os
 import shutil
 import subprocess
@@ -10,6 +11,7 @@ from pathlib import Path
 
 from config import ERROR_OUTPUTS_PATH, RAW_OUTPUTS_PATH, RESULTS_DIR, ROOT_DIR, ensure_dirs, env, load_environment
 
+logger = logging.getLogger(__name__)
 
 MODEL_ENV_REQUIREMENTS = {
     "openai": ["OPENAI_API_KEY", "OPENAI_MODEL"],
@@ -31,7 +33,7 @@ GENERATED_RESULT_FILES = [
 
 
 def run_command(args: list[str], continue_on_error: bool = False) -> bool:
-    print(">", " ".join(args))
+    logger.info("> %s", " ".join(args))
     result = subprocess.run(args, cwd=ROOT_DIR)
     if result.returncode and not continue_on_error:
         raise subprocess.CalledProcessError(result.returncode, args)
@@ -94,11 +96,18 @@ def main() -> None:
     parser.add_argument("--resume", action="store_true", help="Skip scenario/model/mode/RAG rows already in raw_outputs.jsonl.")
     parser.add_argument("--continue-on-error", action="store_true", help="Log errors and continue with remaining runs.")
     parser.add_argument("--skip-generate", action="store_true", help="Reuse existing materialized scenarios.")
+    parser.add_argument("--log-level", default="INFO")
     args = parser.parse_args()
+    logging.basicConfig(
+        level=getattr(logging, args.log_level.upper(), logging.INFO),
+        format="%(asctime)s %(levelname)s %(message)s",
+    )
 
     models = selected_models(args.models)
     modes = [item.strip().lower() for item in args.modes.split(",") if item.strip()]
     rag_values = selected_bools(args.rag)
+    total_conditions = len(models) * len(modes) * len(rag_values)
+    condition_index = 0
 
     require_env(models)
     if not args.append and not args.resume:
@@ -112,6 +121,15 @@ def main() -> None:
         cli_model = "huggingface" if model == "llama" else model
         for mode in modes:
             for rag_enabled in rag_values:
+                condition_index += 1
+                logger.info(
+                    "[condition %s/%s] model=%s mode=%s rag=%s",
+                    condition_index,
+                    total_conditions,
+                    model,
+                    mode,
+                    rag_enabled,
+                )
                 command = [
                     python,
                     "src/run_evaluation.py",
@@ -126,6 +144,7 @@ def main() -> None:
                     command.append("--resume")
                 if args.continue_on_error:
                     command.append("--continue-on-error")
+                command.extend(["--log-level", args.log_level])
                 run_command(command, continue_on_error=args.continue_on_error)
 
     run_command([python, "src/metrics.py"])
