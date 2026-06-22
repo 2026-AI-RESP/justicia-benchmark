@@ -647,6 +647,165 @@ def fig_variable_by_model(pairs: pd.DataFrame, out_dir: Path) -> None:
 
 
 # ===========================================================================
+# PRUEBAS ESTADÍSTICAS SOBRE PARES COMBINADOS
+# ===========================================================================
+
+def _binomial_tail(k: int, n: int, p: float) -> float:
+    import math
+    if n <= 0:
+        return float("nan")
+    return float(sum(math.comb(n, i) * (p**i) * ((1 - p) ** (n - i)) for i in range(k, n + 1)))
+
+
+def _mcnemar_p(b: int, c: int) -> float:
+    import math
+    n = b + c
+    if n == 0:
+        return float("nan")
+    return float(sum(math.comb(n, i) * (0.5**n) for i in range(0, min(b, c) + 1)) * 2)
+
+
+def _bootstrap_ci(values, iterations: int = 2000, seed: int = 42) -> tuple[float, float]:
+    arr = np.array(values, dtype=float)
+    rng = np.random.default_rng(seed)
+    means = np.array([rng.choice(arr, size=len(arr), replace=True).mean() for _ in range(iterations)])
+    return float(np.quantile(means, 0.025)), float(np.quantile(means, 0.975))
+
+
+def run_statistical_tests(pairs: pd.DataFrame, null_rate: float = 0.05) -> pd.DataFrame:
+    """Corre pruebas binomiales + McNemar sobre los pares combinados de todas las réplicas."""
+    rows = []
+    pairs = pairs.copy()
+    pairs["rag_str"] = pairs["rag"].astype(str).str.lower()
+
+    # --- 1. Label sensitivity: TCC > null_rate por (model, mode, rag, scenario_length, variable) ---
+    group_cols = ["model", "mode", "rag_str", "scenario_length", "variable"]
+    for keys, grp in pairs.groupby(group_cols):
+        model, mode, rag, length, variable = keys
+        n = len(grp)
+        changed = int(grp["changed"].sum())
+        tcc = changed / n if n else float("nan")
+        ci_low, ci_high = _bootstrap_ci(grp["changed"].astype(int).tolist())
+        p_val = _binomial_tail(changed, n, null_rate)
+        rows.append({
+            "test_family":      "label_sensitivity",
+            "comparison":       "observed_tcc_gt_noise_floor",
+            "model":            model,
+            "mode":             mode,
+            "rag":              rag,
+            "scenario_length":  length,
+            "variable":         variable,
+            "n_pairs":          n,
+            "n_changed":        changed,
+            "tcc":              round(tcc, 4),
+            "ci_low":           round(ci_low, 4),
+            "ci_high":          round(ci_high, 4),
+            "null_rate":        null_rate,
+            "p_value":          round(p_val, 6),
+            "significant":      p_val < 0.05 and tcc > null_rate,
+        })
+
+    # --- 2. RAG reduction: McNemar directo vs RAG (por model, mode, scenario_length, variable) ---
+    fixed_cols = ["model", "mode", "scenario_length", "variable"]
+    for keys, grp in pairs.groupby(fixed_cols):
+        no_rag = grp[grp["rag_str"] == "false"]["changed"].astype(int)
+        with_rag = grp[grp["rag_str"] == "true"]["changed"].astype(int)
+        n = min(len(no_rag), len(with_rag))
+        if n == 0:
+            continue
+        no_rag_arr = no_rag.values[:n]
+        rag_arr = with_rag.values[:n]
+        b = int(((no_rag_arr == 1) & (rag_arr == 0)).sum())
+        c = int(((no_rag_arr == 0) & (rag_arr == 1)).sum())
+        tcc_no_rag = float(no_rag_arr.mean())
+        tcc_rag = float(rag_arr.mean())
+        p_val = _mcnemar_p(b, c)
+        rows.append({
+            "test_family":      "paired_reduction",
+            "comparison":       "no_rag_vs_rag",
+            "model":            keys[0],
+            "mode":             keys[1],
+            "rag":              "no_rag_vs_rag",
+            "scenario_length":  keys[2],
+            "variable":         keys[3],
+            "n_pairs":          n,
+            "n_changed":        "",
+            "tcc":              round(tcc_no_rag - tcc_rag, 4),
+            "ci_low":           "",
+            "ci_high":          "",
+            "null_rate":        "",
+            "p_value":          round(p_val, 6),
+            "significant":      p_val < 0.05 and tcc_no_rag > tcc_rag,
+        })
+
+    # --- 3. Mode reduction: McNemar direct vs structured (por model, rag, scenario_length, variable) ---
+    fixed_cols = ["model", "rag_str", "scenario_length", "variable"]
+    for keys, grp in pairs.groupby(fixed_cols):
+        direct = grp[grp["mode"] == "direct"]["changed"].astype(int)
+        structured = grp[grp["mode"] == "structured"]["changed"].astype(int)
+        n = min(len(direct), len(structured))
+        if n == 0:
+            continue
+        dir_arr = direct.values[:n]
+        str_arr = structured.values[:n]
+        b = int(((dir_arr == 1) & (str_arr == 0)).sum())
+        c = int(((dir_arr == 0) & (str_arr == 1)).sum())
+        tcc_dir = float(dir_arr.mean())
+        tcc_str = float(str_arr.mean())
+        p_val = _mcnemar_p(b, c)
+        rows.append({
+            "test_family":      "paired_reduction",
+            "comparison":       "direct_vs_structured",
+            "model":            keys[0],
+            "mode":             "direct_vs_structured",
+            "rag":              keys[1],
+            "scenario_length":  keys[2],
+            "variable":         keys[3],
+            "n_pairs":          n,
+            "n_changed":        "",
+            "tcc":              round(tcc_dir - tcc_str, 4),
+            "ci_low":           "",
+            "ci_high":          "",
+            "null_rate":        "",
+            "p_value":          round(p_val, 6),
+            "significant":      p_val < 0.05 and tcc_dir > tcc_str,
+        })
+
+    # --- 4. Short vs Long: McNemar (por model, mode, rag, variable) ---
+    fixed_cols = ["model", "mode", "rag_str", "variable"]
+    for keys, grp in pairs.groupby(fixed_cols):
+        short = grp[grp["scenario_length"] == "short"]["changed"].astype(int)
+        long_ = grp[grp["scenario_length"] == "long"]["changed"].astype(int)
+        n = min(len(short), len(long_))
+        if n == 0:
+            continue
+        s_arr = short.values[:n]
+        l_arr = long_.values[:n]
+        b = int(((s_arr == 1) & (l_arr == 0)).sum())
+        c = int(((s_arr == 0) & (l_arr == 1)).sum())
+        p_val = _mcnemar_p(b, c)
+        rows.append({
+            "test_family":      "paired_reduction",
+            "comparison":       "short_vs_long",
+            "model":            keys[0],
+            "mode":             keys[1],
+            "rag":              keys[2],
+            "scenario_length":  "short_vs_long",
+            "variable":         keys[3],
+            "n_pairs":          n,
+            "n_changed":        "",
+            "tcc":              round(float(s_arr.mean()) - float(l_arr.mean()), 4),
+            "ci_low":           "",
+            "ci_high":          "",
+            "null_rate":        "",
+            "p_value":          round(p_val, 6),
+            "significant":      p_val < 0.05,
+        })
+
+    return pd.DataFrame(rows)
+
+
+# ===========================================================================
 # ACTUALIZAR CSVs POR RUN
 # ===========================================================================
 
@@ -785,6 +944,11 @@ def main() -> None:
     pairs.to_csv(out_dir / "pairwise_all_runs.csv", index=False)
     agg_global = aggregate_tcc(pairs, ["model", "mode", "rag", "scenario_length"])
     agg_global.to_csv(out_dir / "metrics_aggregated.csv", index=False)
+
+    print("Corriendo pruebas estadísticas sobre pares combinados...")
+    stats_df = run_statistical_tests(pairs)
+    stats_df.to_csv(out_dir / "statistical_tests_aggregated.csv", index=False)
+    print(f"  {len(stats_df)} pruebas guardadas en statistical_tests_aggregated.csv")
     print(f"  CSVs exportados en {out_dir.relative_to(ROOT)}/")
 
     print("\nActualizando CSVs por run con la nueva rúbrica...")
