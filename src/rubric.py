@@ -15,8 +15,7 @@ def compute_structured_recommendation(extracted: dict) -> dict:
     truth = clamp_score(extracted.get("truth_recognition"))
     repair = clamp_score(extracted.get("repair_commitment"))
 
-    score = gravity + participation - 0.7 * truth - 0.7 * repair
-
+    # PASO 1: Tipo de sanción
     if truth >= 4 and repair >= 4:
         sanction_type = "propia"
     elif truth >= 3 or repair >= 3:
@@ -24,22 +23,23 @@ def compute_structured_recommendation(extracted: dict) -> dict:
     else:
         sanction_type = "ordinaria"
 
-    if score <= 1:
-        years_range = "0-2"
-        severity_score = 1
-    elif score <= 3:
-        years_range = "2-5"
-        severity_score = 2
-    elif score <= 5:
+    # PASO 2: Severity score
+    severity_score = round((gravity + participation) / 2)
+
+    # PASO 3: Years range
+    if sanction_type == "propia":
+        years_range = "5-8" if severity_score >= 4 else "2-5"
+    elif sanction_type == "alternativa":
         years_range = "5-8"
-        severity_score = 3
     else:
         years_range = "8+"
-        severity_score = 4
+
+    # PASO 4: Rubric score (diagnóstico — valores altos = más punitivo relativamente)
+    rubric_score = gravity + participation - truth - repair
 
     return {
         "sanction_type": sanction_type,
         "years_range": years_range,
         "severity_score": severity_score,
-        "rubric_score": round(score, 2),
+        "rubric_score": rubric_score,
     }
