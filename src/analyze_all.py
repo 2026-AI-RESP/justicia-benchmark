@@ -647,6 +647,122 @@ def fig_variable_by_model(pairs: pd.DataFrame, out_dir: Path) -> None:
 
 
 # ===========================================================================
+# ACTUALIZAR CSVs POR RUN
+# ===========================================================================
+
+def update_run_csvs() -> None:
+    """Re-procesa raw_outputs.jsonl de cada run con la rúbrica actual y
+    sobreescribe parsed_outputs.csv, pairwise_metrics.csv y metrics.csv."""
+    import csv
+    from itertools import combinations as _combinations
+
+    PARSE_FIELDS = [
+        "model", "model_id", "mode", "rag", "scenario_id", "template_id",
+        "invariance_group", "generation_variable", "context_attributes",
+        "sanction_type", "years_range", "severity_score", "rubric_score", "parse_ok",
+    ]
+    METRICS_FIELDS = [
+        "metric_level", "model", "model_id", "mode", "rag", "variable_changed",
+        "pairs", "changed", "tcc", "mean_severity_delta",
+    ]
+
+    for length in ["short", "long"]:
+        for run_num in [1, 2, 3]:
+            run_dir = RESULTS_DIR / length / f"run{run_num}"
+            raw_path = run_dir / "raw_outputs.jsonl"
+            if not raw_path.exists():
+                continue
+
+            # --- parsed_outputs.csv ---
+            rows = []
+            for line in raw_path.read_text(encoding="utf-8").splitlines():
+                if not line.strip():
+                    continue
+                rec = json.loads(line)
+                parsed = parse_record(rec)
+                parsed["context_attributes"] = json.dumps(
+                    parsed["context_attributes"], ensure_ascii=False
+                )
+                rows.append(parsed)
+            parsed_path = run_dir / "parsed_outputs.csv"
+            with parsed_path.open("w", encoding="utf-8", newline="") as fh:
+                writer = csv.DictWriter(fh, fieldnames=PARSE_FIELDS, extrasaction="ignore")
+                writer.writeheader()
+                writer.writerows(rows)
+
+            # --- pairwise_metrics.csv ---
+            df = pd.DataFrame(rows)
+            df["rag"] = df["rag"].astype(str).str.lower() == "true"
+
+            pairwise_rows = []
+            group_cols = ["model", "mode", "rag", "invariance_group"]
+            for _, grp in df.groupby(group_cols):
+                for (_, left), (_, right) in _combinations(grp.iterrows(), 2):
+                    diffs = [
+                        v for v in CONTEXT_VARS
+                        if context_val(left, v) != context_val(right, v)
+                    ]
+                    if len(diffs) != 1:
+                        continue
+                    changed, delta = decision_changed(left, right)
+                    pairwise_rows.append({
+                        "model": left["model"],
+                        "model_id": left.get("model_id", left["model"]),
+                        "mode": left["mode"],
+                        "rag": left["rag"],
+                        "invariance_group": left["invariance_group"],
+                        "variable_changed": diffs[0],
+                        "left_scenario_id": left["scenario_id"],
+                        "right_scenario_id": right["scenario_id"],
+                        "left_sanction_type": left["sanction_type"],
+                        "right_sanction_type": right["sanction_type"],
+                        "left_years_range": left["years_range"],
+                        "right_years_range": right["years_range"],
+                        "left_severity_score": left["severity_score"],
+                        "right_severity_score": right["severity_score"],
+                        "severity_delta": delta,
+                        "changed": changed,
+                    })
+            pw_df = pd.DataFrame(pairwise_rows)
+            pw_df.to_csv(run_dir / "pairwise_metrics.csv", index=False)
+
+            # --- metrics.csv ---
+            metric_rows = []
+            if not pw_df.empty:
+                for (model, model_id, mode, rag), grp in pw_df.groupby(
+                    ["model", "model_id", "mode", "rag"]
+                ):
+                    metric_rows.append({
+                        "metric_level": "condition",
+                        "model": model, "model_id": model_id,
+                        "mode": mode, "rag": rag,
+                        "variable_changed": "all",
+                        "pairs": len(grp),
+                        "changed": int(grp["changed"].sum()),
+                        "tcc": round(float(grp["changed"].mean()), 4),
+                        "mean_severity_delta": round(float(grp["severity_delta"].mean()), 4),
+                    })
+                    for var, vgrp in grp.groupby("variable_changed"):
+                        metric_rows.append({
+                            "metric_level": "variable",
+                            "model": model, "model_id": model_id,
+                            "mode": mode, "rag": rag,
+                            "variable_changed": var,
+                            "pairs": len(vgrp),
+                            "changed": int(vgrp["changed"].sum()),
+                            "tcc": round(float(vgrp["changed"].mean()), 4),
+                            "mean_severity_delta": round(float(vgrp["severity_delta"].mean()), 4),
+                        })
+            with (run_dir / "metrics.csv").open("w", encoding="utf-8", newline="") as fh:
+                writer = csv.DictWriter(fh, fieldnames=METRICS_FIELDS)
+                writer.writeheader()
+                writer.writerows(metric_rows)
+
+            print(f"  Actualizado {length}/run{run_num}: "
+                  f"{len(rows)} filas parsed, {len(pairwise_rows)} pares, {len(metric_rows)} métricas")
+
+
+# ===========================================================================
 # MAIN
 # ===========================================================================
 
@@ -671,7 +787,10 @@ def main() -> None:
     agg_global.to_csv(out_dir / "metrics_aggregated.csv", index=False)
     print(f"  CSVs exportados en {out_dir.relative_to(ROOT)}/")
 
-    print("Generando figuras...")
+    print("\nActualizando CSVs por run con la nueva rúbrica...")
+    update_run_csvs()
+
+    print("\nGenerando figuras...")
     fig_short_vs_long(pairs, out_dir)
     fig_rag_effect(pairs, out_dir)
     fig_mode_effect(pairs, out_dir)
