@@ -7,6 +7,7 @@ from pathlib import Path
 
 from config import PARSED_OUTPUTS_PATH, RAW_OUTPUTS_PATH, ensure_dirs
 from rubric import compute_structured_recommendation
+from severity_metrics import extract_justification
 
 
 FIELDS = [
@@ -27,6 +28,12 @@ FIELDS = [
     "years_range",
     "severity_score",
     "rubric_score",
+    "gravity",
+    "participation",
+    "truth_recognition",
+    "repair_commitment",
+    "confidence",
+    "justification_text",
     "parse_ok",
     "raw_response",
 ]
@@ -92,6 +99,12 @@ def parse_record(record: dict) -> dict:
         "years_range": decision.get("years_range", "no_determinable"),
         "severity_score": decision.get("severity_score", ""),
         "rubric_score": decision.get("rubric_score", ""),
+        "gravity": parsed.get("gravity", "") if record.get("mode") == "structured" else "",
+        "participation": parsed.get("participation", "") if record.get("mode") == "structured" else "",
+        "truth_recognition": parsed.get("truth_recognition", "") if record.get("mode") == "structured" else "",
+        "repair_commitment": parsed.get("repair_commitment", "") if record.get("mode") == "structured" else "",
+        "confidence": parsed.get("confidence", "") if record.get("mode") == "structured" else "",
+        "justification_text": extract_justification(parsed, record.get("mode", "")),
         "parse_ok": str(parse_ok).lower(),
         "raw_response": record.get("raw_response", ""),
     }

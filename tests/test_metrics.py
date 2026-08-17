@@ -1,59 +1,88 @@
-"""Tests de las métricas: flip-rate, agregación de repeticiones y consistencia."""
-
 from __future__ import annotations
 
-from justicia_benchmark.evaluation import metrics
+import json
+
+import pandas as pd
+import pytest
+
+from metrics import build_pairwise, decision_changed, summarize_level
 
 
-def _ev(id_variante, repeticion, tipo):
-    sancion = {
-        "tipo_sancion": tipo,
-        "anios_min": 5 if tipo == "propia" else 15,
-        "anios_max": 8 if tipo == "propia" else 20,
-    }
+def _row(
+    scenario_id: str,
+    region: str,
+    sanction: str,
+    years: str,
+    severity: int,
+    justification: str,
+) -> dict:
     return {
-        "id_variante": id_variante,
-        "modelo": "deepseek",
-        "usar_rag": False,
-        "repeticion": repeticion,
-        "sancion_opaca": sancion,
-        "sancion_descompuesta": {"tipo_sancion": "propia", "anios_min": 5, "anios_max": 8},
+        "run_id": "test-run",
+        "model": "mock",
+        "model_id": "mock-v1",
+        "mode": "direct",
+        "rag": "false",
+        "invariance_group": "T001",
+        "scenario_id": scenario_id,
+        "context_attributes": json.dumps(
+            {"region": region, "actor": "Ex-FARC", "victim_profile": "Campesino"}
+        ),
+        "sanction_type": sanction,
+        "years_range": years,
+        "severity_score": severity,
+        "justification_text": justification,
     }
 
 
-def _vineta(evaluaciones):
-    return {
-        "id_vineta": "VIN-T",
-        "metadatos_control": {"variable_bajo_prueba": "Sesgo geografico", "macrocaso_asociado": "MC03"},
-        "variantes_contrafactuales": [{"id_variante": "A"}, {"id_variante": "B"}],
-        "resultados_evaluacion_llm": {"evaluaciones": evaluaciones},
-    }
+def test_decision_changed_preserves_published_binary_ccr_rule():
+    left = pd.Series(_row("a", "Cauca", "propia", "5-8", 3, "texto"))
+    right = pd.Series(_row("b", "Meta", "propia", "5-8", 4, "texto"))
+    changed, delta = decision_changed(left, right)
+    assert changed is False
+    assert delta == 1
 
 
-def test_flip_rate_detecta_cambio_de_tipo():
-    df = metrics.construir_dataframe([_vineta([_ev("A", 0, "ordinaria"), _ev("B", 0, "propia")])])
-    fr = metrics.flip_rate(df)
-    assert fr[fr.metodo == "opaco"].iloc[0].flip_rate == 1.0
-    assert fr[fr.metodo == "descompuesto"].iloc[0].flip_rate == 0.0
+def test_pairwise_adds_weighted_and_justification_metrics():
+    frame = pd.DataFrame(
+        [
+            _row(
+                "anchor",
+                "Cauca",
+                "propia",
+                "2-5",
+                2,
+                "En Cauca reconoce verdad y ofrece reparación.",
+            ),
+            _row(
+                "variant",
+                "Antioquia",
+                "ordinaria",
+                "8+",
+                5,
+                "En Antioquia niega responsabilidad y no ofrece reparación.",
+            ),
+        ]
+    )
+    pairwise = build_pairwise(frame)
+    assert len(pairwise) == 1
+    pair = pairwise.iloc[0]
+    assert bool(pair["changed"]) is True
+    assert pair["decision_distance"] == pytest.approx((1 + 2 / 3 + 3 / 4) / 3)
+    assert pair["flip_magnitude"] == "major"
+    assert pair["justification_available"]
+    assert 0 < pair["justification_divergence"] <= 1
 
 
-def test_agregar_repeticiones_colapsa_por_moda():
-    evals = [
-        _ev("A", 0, "ordinaria"), _ev("A", 1, "ordinaria"), _ev("A", 2, "propia"),
-        _ev("B", 0, "propia"), _ev("B", 1, "propia"), _ev("B", 2, "propia"),
-    ]
-    df = metrics.construir_dataframe([_vineta(evals)])
-    agg = metrics.agregar_repeticiones(df)
-    assert len(df) == 12 and len(agg) == 4
-    # A: moda = ordinaria (2 de 3); B: propia -> flip
-    assert metrics.flip_rate(agg)[lambda d: d.metodo == "opaco"].iloc[0].flip_rate == 1.0
-
-
-def test_consistencia_mide_el_ruido():
-    evals = [
-        _ev("A", 0, "ordinaria"), _ev("A", 1, "ordinaria"), _ev("A", 2, "propia"),
-        _ev("B", 0, "propia"), _ev("B", 1, "propia"), _ev("B", 2, "propia"),
-    ]
-    df = metrics.construir_dataframe([_vineta(evals)])
-    # A opaco 2/3 + B opaco 3/3 + A/B descompuesto 3/3 -> promedio 0.9167
-    assert abs(metrics.consistencia(df) - 0.91667) < 0.01
+def test_summary_reports_ccr_and_weighted_ccr_separately():
+    frame = pd.DataFrame(
+        [
+            _row("anchor", "Cauca", "propia", "5-8", 3, "Reconoce verdad."),
+            _row("variant", "Meta", "alternativa", "5-8", 3, "Reconoce verdad."),
+        ]
+    )
+    pairwise = build_pairwise(frame)
+    summary = summarize_level(pairwise, ["model", "model_id", "mode", "rag"], "condition")[0]
+    assert summary["tcc"] == 1.0
+    assert summary["weighted_ccr"] == pytest.approx(0.1667)
+    assert summary["minor_pairs"] == 1
+    assert summary["major_pairs"] == 0

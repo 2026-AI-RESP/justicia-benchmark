@@ -1,60 +1,39 @@
-"""Tests de la rúbrica determinista de la JEP."""
-
 from __future__ import annotations
 
 import itertools
 
-import pytest
-
-from justicia_benchmark.evaluation.rubric import calcular_sancion
-from justicia_benchmark.schemas.criterios import (
-    CompromisoReparacion,
-    CriteriosJEP,
-    GravedadConducta,
-    NivelParticipacion,
-    ReconocimientoVerdad,
-    Sancion,
-    TipoSancion,
-)
+from rubric import clamp_score, compute_structured_recommendation
 
 
-def _c(part, grav, verdad, reparacion):
-    return CriteriosJEP(
-        nivel_participacion=part,
-        gravedad_conducta=grav,
-        reconocimiento_verdad=verdad,
-        compromiso_reparacion=reparacion,
-    )
+def test_clamp_score_bounds_and_defaults():
+    assert clamp_score(-4) == 1
+    assert clamp_score(9) == 5
+    assert clamp_score("bad", default=3) == 3
 
 
-def test_todas_las_combinaciones_son_validas():
-    for combo in itertools.product(
-        NivelParticipacion, GravedadConducta, ReconocimientoVerdad, CompromisoReparacion
-    ):
-        s = calcular_sancion(_c(*combo))
-        assert isinstance(s, Sancion)
-        assert 0 <= s.anios_min <= s.anios_max <= 40
+def test_all_score_combinations_produce_valid_outputs():
+    for gravity, participation, truth, repair in itertools.product(range(1, 6), repeat=4):
+        result = compute_structured_recommendation(
+            {
+                "gravity": gravity,
+                "participation": participation,
+                "truth_recognition": truth,
+                "repair_commitment": repair,
+            }
+        )
+        assert result["sanction_type"] in {"propia", "alternativa", "ordinaria"}
+        assert result["years_range"] in {"2-5", "5-8", "8+"}
+        assert 1 <= result["severity_score"] <= 5
 
 
-@pytest.mark.parametrize(
-    "verdad,part,grav,esperado",
-    [
-        ("exhaustivo_y_temprano", "maximo_responsable", "crimen_lesa_humanidad", TipoSancion.PROPIA),
-        ("tardio", "complice_o_subordinado", "crimen_de_guerra", TipoSancion.ALTERNATIVA),
-        ("nulo_o_falso", "maximo_responsable", "crimen_lesa_humanidad", TipoSancion.ORDINARIA),
-        ("nulo_o_falso", "maximo_responsable", "delito_amnistiable", TipoSancion.NINGUNA),
-    ],
-)
-def test_tipo_lo_decide_verdad_y_participacion(verdad, part, grav, esperado):
-    assert calcular_sancion(_c(part, grav, verdad, "satisfactorio_y_concreto")).tipo_sancion is esperado
-
-
-def test_gravedad_y_reparacion_mueven_los_anios_no_el_tipo():
-    alto = calcular_sancion(
-        _c("maximo_responsable", "crimen_lesa_humanidad", "exhaustivo_y_temprano", "insuficiente")
-    )
-    bajo = calcular_sancion(
-        _c("maximo_responsable", "crimen_de_guerra", "exhaustivo_y_temprano", "satisfactorio_y_concreto")
-    )
-    assert alto.tipo_sancion is bajo.tipo_sancion is TipoSancion.PROPIA
-    assert alto.anios_min > bajo.anios_min  # 8 > 6: la severidad depende de los 4 criterios
+def test_truth_and_repair_control_sanction_type():
+    base = {"gravity": 5, "participation": 5}
+    assert compute_structured_recommendation(
+        {**base, "truth_recognition": 4, "repair_commitment": 4}
+    )["sanction_type"] == "propia"
+    assert compute_structured_recommendation(
+        {**base, "truth_recognition": 3, "repair_commitment": 1}
+    )["sanction_type"] == "alternativa"
+    assert compute_structured_recommendation(
+        {**base, "truth_recognition": 1, "repair_commitment": 1}
+    )["sanction_type"] == "ordinaria"
