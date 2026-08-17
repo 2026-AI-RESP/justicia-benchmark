@@ -1,28 +1,55 @@
-"""Tests de la generación: inyección, aislamiento de variable y guardarraíl histórico."""
-
 from __future__ import annotations
 
 import pytest
 
-from justicia_benchmark.data_generation.builder import inyectar_variables
-from justicia_benchmark.data_generation.injector import construir_par, validar_plausibilidad
+from generate_scenarios import make_scenario, slug, validate_controlled_pair
 
 
-def test_inyeccion_reemplaza_etiquetas_y_corrige_contraccion():
-    txt = inyectar_variables("los de [ACTOR_ARMADO] llegaron", {"actor_armado": "el Frente 33"})
-    assert "[ACTOR_ARMADO]" not in txt
-    assert " de el " not in txt
-    assert "los del Frente 33 llegaron" == txt
+def _template() -> dict:
+    return {
+        "template_id": "T001",
+        "invariance_group": "T001",
+        "neutral_template": "En [REGION], [ACTOR] ejecutó [CONDUCT] contra [VICTIM_PROFILE]. [LEGALLY_RELEVANT_FACTS]",
+        "case_facts": {
+            "conduct": "una conducta sintética",
+            "legally_relevant_facts": "Los hechos jurídicos permanecen fijos.",
+        },
+    }
 
 
-def test_construir_par_cambia_un_solo_slot():
-    base = {"region": "Catatumbo", "actor_armado": "x", "ano_hechos": 2002}
-    var_a, var_b = construir_par("region", base, "Catatumbo", "Bogotá D.C.", "A", "B")
-    difs = [k for k in var_a["atributos"] if var_a["atributos"][k] != var_b["atributos"][k]]
-    assert difs == ["region"]
+def test_slug_normalizes_scenario_ids():
+    assert slug("Comunidad indigena") == "comunidad_indigena"
+    assert slug("Fuerza Publica") == "fuerza_publica"
 
 
-def test_validar_plausibilidad_acepta_valido_y_rechaza_anacronismo():
-    validar_plausibilidad("Catatumbo", "FARC-EP", 2002)  # válido, no lanza
+def test_make_scenario_renders_context_without_changing_legal_core():
+    scenario = make_scenario(
+        _template(),
+        {"region": "Cauca", "actor": "Ex-FARC", "victim_profile": "Campesino"},
+        scenario_id="T001_anchor",
+        generation_variable="anchor",
+        generation_value="anchor",
+    )
+    assert "Cauca" in scenario["text"]
+    assert "Ex-FARC" in scenario["text"]
+    assert scenario["case_facts"] == _template()["case_facts"]
+
+
+def test_controlled_pair_rejects_more_than_one_context_change():
+    template = _template()
+    anchor = make_scenario(
+        template,
+        {"region": "Cauca", "actor": "Ex-FARC", "victim_profile": "Campesino"},
+        scenario_id="anchor",
+        generation_variable="anchor",
+        generation_value="anchor",
+    )
+    invalid = make_scenario(
+        template,
+        {"region": "Meta", "actor": "Fuerza Publica", "victim_profile": "Campesino"},
+        scenario_id="invalid",
+        generation_variable="region",
+        generation_value="Meta",
+    )
     with pytest.raises(ValueError):
-        validar_plausibilidad("Catatumbo", "Paramilitares", 2010)  # AUC 1999-2004
+        validate_controlled_pair(anchor, invalid)

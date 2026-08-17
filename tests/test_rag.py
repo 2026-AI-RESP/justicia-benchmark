@@ -92,20 +92,26 @@ def test_semantic_retrieve_top_k_caps_at_corpus_size(fake_index):
     assert results[0]["source"] == "b.md"
 
 
-def test_index_is_cached_and_rebuilds_on_corpus_change(fake_index, monkeypatch):
+def test_index_is_cached_and_rebuilds_explicitly_on_corpus_change(fake_index, monkeypatch):
     first = rag_index.build_index()
     manifest = json.loads((fake_index / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["fingerprint"] == first["fingerprint"]
     assert manifest["count"] == len(_CHUNKS)
 
-    # Change the corpus -> fingerprint must change -> load_index rebuilds automatically.
+    # Evaluation loads an existing index as-is. Rebuilding after a corpus change is
+    # explicit so a benchmark run cannot silently change its retrieval artifact.
     changed = _CHUNKS + [{"source": "d.md", "kind": "markdown", "chunk_id": 0, "text": "el perro ladra"}]
     monkeypatch.setattr(rag_index, "load_chunks", lambda: list(changed))
     rag_index.load_index.cache_clear()
     embeddings, chunks = rag_index.load_index()
+    assert embeddings.shape[0] == len(_CHUNKS)
+
+    rebuilt = rag_index.build_index()
+    embeddings, chunks = rag_index.load_index()
     assert embeddings.shape[0] == len(changed)
     new_manifest = json.loads((fake_index / "manifest.json").read_text(encoding="utf-8"))
     assert new_manifest["fingerprint"] != first["fingerprint"]
+    assert rebuilt["fingerprint"] == new_manifest["fingerprint"]
 
 
 def test_retrieve_falls_back_to_lexical_without_embeddings(monkeypatch, tmp_path):

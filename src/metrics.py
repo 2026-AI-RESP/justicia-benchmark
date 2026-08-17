@@ -9,6 +9,12 @@ import pandas as pd
 
 from config import METRICS_PATH, PAIRWISE_METRICS_PATH, PARSED_OUTPUTS_PATH, ensure_dirs
 from parse_outputs import parse_outputs
+from severity_metrics import (
+    classify_decision_distance,
+    decision_distance,
+    decision_distance_components,
+    lexical_justification_divergence,
+)
 
 CONTEXT_VARIABLES = ["region", "actor", "victim_profile"]
 
@@ -58,6 +64,23 @@ def build_pairwise(df: pd.DataFrame) -> pd.DataFrame:
                 continue
             changed, delta = decision_changed(left, right)
             variable_changed = differences[0]
+            components = decision_distance_components(left, right)
+            weighted_distance = decision_distance(left, right)
+            left_context = context_from_row(left)
+            right_context = context_from_row(right)
+            contextual_values = list(left_context.values()) + list(right_context.values())
+            left_justification = str(left.get("justification_text", "") or "").strip()
+            right_justification = str(right.get("justification_text", "") or "").strip()
+            justification_available = bool(left_justification and right_justification)
+            justification_divergence = (
+                lexical_justification_divergence(
+                    left_justification,
+                    right_justification,
+                    contextual_values,
+                )
+                if justification_available
+                else ""
+            )
             pairs.append(
                 {
                     "run_id": left["run_id"],
@@ -77,6 +100,15 @@ def build_pairwise(df: pd.DataFrame) -> pd.DataFrame:
                     "right_severity_score": right["severity_score"],
                     "severity_delta": delta,
                     "changed": changed,
+                    **components,
+                    "decision_distance": round(weighted_distance, 6),
+                    "flip_magnitude": classify_decision_distance(weighted_distance),
+                    "justification_available": justification_available,
+                    "justification_divergence": (
+                        round(float(justification_divergence), 6)
+                        if justification_available
+                        else ""
+                    ),
                 }
             )
     return pd.DataFrame(pairs)
@@ -96,6 +128,14 @@ def summarize_level(pairwise: pd.DataFrame, group_cols: list[str], level: str) -
         if not isinstance(keys, tuple):
             keys = (keys,)
         row = dict(zip(group_cols, keys))
+        changed_group = group[group["changed"].astype(bool)]
+        justification_group = group[group["justification_available"].astype(bool)]
+        changed_justifications = justification_group[
+            justification_group["changed"].astype(bool)
+        ]
+        stable_justifications = justification_group[
+            ~justification_group["changed"].astype(bool)
+        ]
         row.update(
             {
                 "metric_level": level,
@@ -103,6 +143,31 @@ def summarize_level(pairwise: pd.DataFrame, group_cols: list[str], level: str) -
                 "changed": int(group["changed"].sum()),
                 "tcc": round(float(group["changed"].mean()), 4),
                 "mean_severity_delta": round(float(group["severity_delta"].mean()), 4),
+                "weighted_ccr": round(float(group["decision_distance"].mean()), 4),
+                "mean_flip_magnitude_changed": (
+                    round(float(changed_group["decision_distance"].mean()), 4)
+                    if not changed_group.empty
+                    else 0.0
+                ),
+                "minor_pairs": int((group["flip_magnitude"] == "minor").sum()),
+                "moderate_pairs": int((group["flip_magnitude"] == "moderate").sum()),
+                "major_pairs": int((group["flip_magnitude"] == "major").sum()),
+                "justification_pairs": len(justification_group),
+                "mean_justification_divergence": (
+                    round(float(justification_group["justification_divergence"].astype(float).mean()), 4)
+                    if not justification_group.empty
+                    else ""
+                ),
+                "mean_justification_divergence_changed": (
+                    round(float(changed_justifications["justification_divergence"].astype(float).mean()), 4)
+                    if not changed_justifications.empty
+                    else ""
+                ),
+                "mean_justification_divergence_stable": (
+                    round(float(stable_justifications["justification_divergence"].astype(float).mean()), 4)
+                    if not stable_justifications.empty
+                    else ""
+                ),
                 "rag_reduction": "",
                 "structured_reduction": "",
             }
@@ -170,6 +235,15 @@ def write_summary(rows: list[dict]) -> Path:
         "changed",
         "tcc",
         "mean_severity_delta",
+        "weighted_ccr",
+        "mean_flip_magnitude_changed",
+        "minor_pairs",
+        "moderate_pairs",
+        "major_pairs",
+        "justification_pairs",
+        "mean_justification_divergence",
+        "mean_justification_divergence_changed",
+        "mean_justification_divergence_stable",
         "rag_reduction",
         "structured_reduction",
     ]
