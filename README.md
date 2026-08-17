@@ -199,6 +199,29 @@ Si Windows bloquea un CSV porque esta abierto en Excel o sincronizandose, `metri
 
 Un cambio se marca si cambia `sanction_type`, cambia `years_range` o hay cambio fuerte en `severity_score` (`>=2`).
 
+## Analisis complementario de magnitud (reviewer task ii)
+
+La CCR/TCC binaria se conserva para mantener comparabilidad con el paper. El proyecto agrega dos diagnosticos que responden a la limitacion de tratar todos los cambios como equivalentes:
+
+1. `weighted_ccr`: promedio de una distancia normalizada entre las decisiones del par. La distancia combina, con pesos iguales por defecto, el desplazamiento en `sanction_type`, `years_range` y `severity_score`. Tambien se reporta la magnitud media condicionada a los pares que activan la CCR binaria y las categorias operacionales `minor`, `moderate` y `major`.
+2. `justification_divergence`: distancia coseno lexical entre la justificacion del escenario base y la variante. Antes de comparar, se normaliza el texto y se enmascaran los valores contextuales explicitos del par para que un reemplazo como `Cauca -> Antioquia` no produzca divergencia por si solo.
+
+Estas metricas describen distancia en el espacio de decision del benchmark; no son una escala de gravedad juridica ni doctrina de la JEP. El orden y los pesos se someten a un analisis de sensibilidad.
+
+Prueba pequena, usando una sola replica corta:
+
+```bash
+uv run python src/analyze_task_ii.py --lengths short --runs 1 --out tmp/task_ii_smoke
+```
+
+Analisis completo de las replicas guardadas:
+
+```bash
+uv run python src/analyze_task_ii.py
+```
+
+Las salidas quedan en `data/results/task_ii/`: pares enriquecidos, resumenes por modelo/condicion/variable, diagnosticos, sensibilidad a los pesos y tres figuras. La metodologia, los resultados y las limitaciones se documentan en `docs/TASK_II_SEVERITY_WEIGHTED_CCR.md`.
+
 ## Pruebas estadisticas
 
 ```bash
